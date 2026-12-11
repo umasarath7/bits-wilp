@@ -55,6 +55,8 @@ export const subjects = [
       { n: 16, title: "Data & ML Observability", file: "./dmml/l16.js" },
       { n: "summary", icon: "📋", short: "Summary", group: "Exam practice", title: "Exam Summary (read before the exam)", file: "./dmml/exam-summary.js" },
       { n: "pyq", icon: "📌", short: "PYQ", group: "Exam practice", title: "Previous Comprehensive Paper (solved)", file: "./dmml/pyq.js" },
+      { n: "predicted", icon: "🔮", short: "Predicted", group: "Exam practice", title: "Predicted Paper: Sure-shot Topics (3 mock papers)", file: "./dmml/predicted.js" },
+      { n: "predicted-topics", icon: "🗂️", short: "By topic", group: "Exam practice", title: "Predicted Paper: by Topic (3 questions each)", file: "./dmml/predicted-topics.js" },
       { n: "mock", icon: "🧪", short: "Mock", group: "Exam practice", title: "Mock Comprehensive Paper", file: "./dmml/mock.js" },
       { n: "guide", icon: "✍️", short: "Guide", group: "Exam practice", title: "How to Write 5-Mark Answers", file: "./dmml/guide.js" },
     ],
