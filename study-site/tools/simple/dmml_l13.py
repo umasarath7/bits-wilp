@@ -22,41 +22,41 @@ SECTIONS = [
    P("**Real examples:** Amazon (recommendations, dynamic pricing, fraud), Ginger.io (predicts mental-health episodes from phone habits), KIA (sensor data for predictive maintenance)."),
    WARN("Not a replacement", "Big-data analytics doesn't replace databases or warehouses, and isn't just about size."),
    P("**Challenges:** clear goals, huge volumes, integration and quality, infrastructure, skilled people, privacy and compliance."),
- ], "4–25"),
+ ], "1059–1080"),
  SEC(3, "dp", "Distributed vs parallel", [
    T(["", "Parallel", "Distributed"],
      [["Picture", "Many cooks in **one kitchen**, one shared fridge", "Many **kitchens in different buildings**, talking by phone"],
       ["Memory", "Shared", "Each has its own"], ["Talk speed", "Very fast (nanoseconds)", "Slower (milliseconds)"],
       ["Grow by", "Bigger machine (up)", "More machines (out)"], ["If one fails", "Everything stops", "Others carry on"]]),
    CHK("Which design keeps working when one machine dies?", ["Parallel system", "Distributed system", "Single server", "Shared-memory system"], 1, "Distributed systems reassign the work to other nodes."),
- ], "26–35"),
+ ], "1081–1090"),
  SEC(4, "mem", "Disk vs memory", [
    P("**Disk-based:** a chef walking to the **basement storeroom** for every ingredient (milliseconds). **In-memory:** the ingredients sit in a **pantry next to the stove** (microseconds). Cheaper RAM made in-memory computing practical."),
- ], "36–39"),
+ ], "1091–1094"),
  SEC(5, "hadoop", "The Hadoop family", [
    T(["Job", "Tool"],
      [["Store files", "**HDFS**"], ["Manage resources", "**YARN**"], ["Process", "**MapReduce**, **Spark**"], ["Query", "**Hive** (SQL), Drill, Pig"],
       ["NoSQL database", "**HBase**"], ["Bring data in", "**Flume** (logs), **Sqoop** (from SQL databases)"], ["Stream", "**Kafka**, Storm"],
       ["ML", "MLlib, Mahout"], ["Coordinate / schedule / manage", "ZooKeeper, Oozie, Ambari"]]),
- ], "40–45"),
+ ], "1095–1100"),
  SEC(6, "hdfs", "HDFS: one file, many machines", [
    P("```flow\nBig file -> Cut into blocks -> Spread across DataNodes -> Copy each block to 2 more nodes -> NameNode keeps the map\n```"),
    T(["Part", "Like…"], [["**NameNode**", "A librarian's catalogue: knows which shelf holds each chapter"], ["**DataNodes**", "The shelves that hold the chapters"]]),
    P("Three copies mean a dead server loses nothing, and work can run on whichever machine already holds the data (**data locality**)."),
- ], "46–49"),
+ ], "1101–1104"),
  SEC(7, "mr", "MapReduce: sort the laundry, then fold", [
    P("```flow\nInput files -> Split -> Map: label each item -> Shuffle: one pile per label -> Reduce: process each pile -> Result\n```"),
    EX("Lecturer's example: hottest day per city", "Map turns each record into a pair like ⟨Tokyo, 37⟩. Shuffle sends every Tokyo pair to one reducer, every London pair to another. Each reducer keeps the maximum."),
    ANS("Tokyo 38 · London 27 · New York 33 · Toronto 32", "A 10-hour single-machine job could take about an hour split into 10 parallel tasks."),
    CHK("Which step makes sure all values for ‘London’ end up in the same place?", ["Split", "Map", "Shuffle", "Reduce"], 2, "Shuffling groups pairs by key."),
- ], "50–56"),
+ ], "1105–1111"),
  SEC(8, "spark", "Spark: keep it in memory", [
    P("MapReduce writes to disk after every step, which is slow when ML reads the same data again and again. **Spark** loads data into memory **once** and reuses it, for fast **repeated queries** and **iterative training**."),
    T(["Spark word", "Simple meaning"],
      [["**RDD / DataFrame**", "Data split into fault-tolerant pieces / the same with column names"], ["**Lazy + DAG**", "Writes down the plan first, runs it all when you ask for a result"],
       ["**Driver**", "The boss (your program)"], ["**Cluster manager**", "Hands out the work"], ["**Workers**", "Do the work and cache data"]]),
    P("Library family: **Core**, **Streaming**, **MLlib**, **SQL**, **GraphX**."),
- ], "57–68"),
+ ], "1112–1123"),
  SEC(9, "frameworks", "Modern frameworks in one line each", [
    T(["Framework", "Remember it as…"],
      [["**Spark**", "Big batches; streams as tiny batches (seconds)"], ["**Structured Streaming**", "Your batch code, now running as a stream"],
@@ -67,12 +67,12 @@ SECTIONS = [
       ["**BigQuery**", "Serverless; pay per query; ML in SQL", "Google Cloud users; huge ad-hoc queries"],
       ["**Databricks**", "Lakehouse (Spark + Delta Lake)", "Data engineering + ML on any data"]]),
    CHK("A bank must flag fraud within milliseconds, event by event. Best engine?", ["Batch MapReduce", "Apache Flink", "Hive", "Dask"], 1, "Flink is streaming-first with millisecond latency."),
- ], "69–87"),
+ ], "1124–1142"),
  SEC(10, "bs", "Batch or streaming for ML?", [
    T(["Ask", "If yes…"], [["Does the data lose value within minutes?", "Streaming"], ["Is budget tight?", "Batch (cheaper)"]]),
    T(["", "Batch", "Streaming"],
      [["Training", "First model on years of history", "Keep updating on fresh data"], ["Prediction", "Nightly / monthly scoring of everyone", "Instant: fraud, live recommendations"]]),
- ], "88–93"),
+ ], "1143–1148"),
  SEC(11, "remember", "What to remember for your exam", [
    REM("- **5 V's:** Volume, Velocity, Variety, Veracity, Value.\n"
        "- **Parallel** = one kitchen; **distributed** = many kitchens.\n"

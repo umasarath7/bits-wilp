@@ -4,7 +4,7 @@
 
 export default {
   title: "ML Lifecycle & Workflow",
-  source: "L6-ML lifecycle and Workflow.pptx · 121 slides",
+  source: "Consolidated exam PDF (Final Curated Watermark DMML.pdf) pp. 320–442 · all page numbers on this page are PDF pages",
   overview:
     "This is the biggest lecture, and it contains a previous-paper question (**PYQ Q5**: the data engineering pipeline, with a diagram). It follows an ML project from **idea to production and back**. **Why** is ML a *cycle* rather than a straight line? **Why** does everything start with the business goal? **How** is data collected and prepared, **how** is a model trained, evaluated and packaged, and **how** is it released safely and served? **What** are the three levels of ML software: Data, Model, Code? And **why** do so many ML deployments fail? Running example: an online grocery (like BigBasket) that wants to forecast demand for each product so it stocks enough without wasting fresh food.",
 
@@ -12,7 +12,7 @@ export default {
     {
       id: "lifecycle",
       heading: "Lesson 1: Why is ML a lifecycle and not a one-off project?",
-      slides: "5–8",
+      slides: "324–327",
       blocks: [
         {
           type: "p",
@@ -20,7 +20,7 @@ export default {
         },
         {
           type: "p",
-          text: "**The phases are not strictly sequential** (slide 6). Feedback loops can send you back at any point: monitoring spots drift, so you go back to data processing; evaluation shows the model is weak, so you go back to feature engineering.",
+          text: "**The phases are not strictly sequential** (PDF p. 325). Feedback loops can send you back at any point: monitoring spots drift, so you go back to data processing; evaluation shows the model is weak, so you go back to feature engineering.",
         },
         { type: "diagram", name: "d6-cycle" },
         {
@@ -41,11 +41,11 @@ export default {
     {
       id: "goal",
       heading: "Lesson 2: Why start with the business goal? Framing the problem",
-      slides: "9–15",
+      slides: "328–334",
       blocks: [
         {
           type: "p",
-          text: "**The business goal is the most important phase** (slide 9). A brilliant model that answers the wrong question is worthless. Before touching data, the team should:",
+          text: "**The business goal is the most important phase** (PDF p. 328). A brilliant model that answers the wrong question is worthless. Before touching data, the team should:",
         },
         {
           type: "list",
@@ -62,7 +62,7 @@ export default {
         },
         {
           type: "p",
-          text: "**ML problem framing (slides 11–14)** turns the business goal into a precise ML task:",
+          text: "**ML problem framing (PDF pp. 330–333)** turns the business goal into a precise ML task:",
         },
         {
           type: "list",
@@ -78,7 +78,7 @@ export default {
         {
           type: "callout",
           kind: "example",
-          title: "One goal, many ML problems (slide 15)",
+          title: "One goal, many ML problems (PDF p. 334)",
           text: "A manufacturer wants **more profit**. That single goal could be framed as: forecast demand for **existing products**; forecast **input materials** to cut capital locked up in stock; or predict sales of a **new product**. Each is a *different* ML problem, with different data, labels and metrics. Framing is a choice, not a given.",
         },
       ],
@@ -86,7 +86,7 @@ export default {
     {
       id: "arch",
       heading: "Lesson 3: What machinery supports the lifecycle?",
-      slides: "16–21",
+      slides: "335–340",
       blocks: [
         {
           type: "p",
@@ -110,19 +110,19 @@ export default {
     {
       id: "data",
       heading: "Lesson 4: How is data collected and prepared?",
-      slides: "22–36",
+      slides: "341–355",
       blocks: [
         {
           type: "p",
-          text: "**Why data matters so much in ML (slide 22).** Data **defines the goal** (the input–output pairs the model must learn); it **trains** the algorithm; it's used to **measure performance** as data drifts; and it forms the **baseline dataset** against which future drift is detected.",
+          text: "**Why data matters so much in ML (PDF p. 341).** Data **defines the goal** (the input–output pairs the model must learn); it **trains** the algorithm; it's used to **measure performance** as data drifts; and it forms the **baseline dataset** against which future drift is detected.",
         },
         {
           type: "p",
-          text: "**Step 1: Collection (slides 23–25).** **Label** the data (manually or automatically). **Ingest and aggregate** from many sources: time series, events, sensors, IoT, social media. Ingestion is **real-time** (streaming) or **historical** (batch). Store it in SQL databases, lakes, warehouses or lakehouses, with ETL automating the movement.",
+          text: "**Step 1: Collection (PDF pp. 342–344).** **Label** the data (manually or automatically). **Ingest and aggregate** from many sources: time series, events, sensors, IoT, social media. Ingestion is **real-time** (streaming) or **historical** (batch). Store it in SQL databases, lakes, warehouses or lakehouses, with ETL automating the movement.",
         },
         {
           type: "p",
-          text: "**Step 2: Pre-processing (slides 26–31).** The slides use a small example: a class register where **one student was entered three times**, **one age is 100 instead of 10**, and **some students are missing**. Pre-processing fixes such problems:",
+          text: "**Step 2: Pre-processing (PDF pp. 345–350).** The slides use a small example: a class register where **one student was entered three times**, **one age is 100 instead of 10**, and **some students are missing**. Pre-processing fixes such problems:",
         },
         {
           type: "list",
@@ -136,7 +136,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Step 3: Feature engineering (slides 32–36).** Turn cleaned data into inputs the model can learn from:",
+          text: "**Step 3: Feature engineering (PDF pp. 351–355).** Turn cleaned data into inputs the model can learn from:",
         },
         {
           type: "list",
@@ -151,16 +151,17 @@ export default {
           type: "p",
           text: "Exploratory data analysis (EDA), visualisation, data-wrangling tools, low/no-code tools and GenAI code assistants can all speed up preparation.",
         },
+        { type: "callout", kind: "tip", title: "Sure-shot topic 3 links here", text: "Clean (impute, remove outliers and duplicates), partition and scale (PDF pp. 348–350), and the missing-value ratio (PDF p. 388) feed **topic 3: missing values and outliers in customer purchase data**. Full answer and numericals (impute, IQR, scaling, deletion cost) on **L11 Lesson 5**." },
       ],
     },
     {
       id: "model",
       heading: "Lesson 5: How is a model trained, shipped and watched?",
-      slides: "37–54",
+      slides: "356–373",
       blocks: [
         {
           type: "p",
-          text: "**Training and tuning (slides 37–43).** The ingredients: the features; **versioned code** under CI; **algorithm selection** (based on the success metric, how explainable it must be, and compute cost). Big models are trained in a distributed way:",
+          text: "**Training and tuning (PDF pp. 356–362).** The ingredients: the features; **versioned code** under CI; **algorithm selection** (based on the success metric, how explainable it must be, and compute cost). Big models are trained in a distributed way:",
         },
         {
           type: "list",
@@ -175,19 +176,19 @@ export default {
         },
         {
           type: "p",
-          text: "**Pre-production pipelines (slide 44):** a **data-prepare pipeline**, a **feature pipeline** (writes to and reads from the feature store), and a **CI/CD/CT pipeline**.",
+          text: "**Pre-production pipelines (PDF p. 363):** a **data-prepare pipeline**, a **feature pipeline** (writes to and reads from the feature store), and a **CI/CD/CT pipeline**.",
         },
         {
           type: "p",
-          text: "**Evaluation (slide 45):** **offline**, on a holdout set never used for training or validation; and **online**, on live data after deployment.",
+          text: "**Evaluation (PDF p. 364):** **offline**, on a holdout set never used for training or validation; and **online**, on live data after deployment.",
         },
         {
           type: "p",
-          text: "**Deployment (slides 46–48)** passes governance and quality gates. At runtime the app sends a request (payload) to an **endpoint**; the model is fetched from the **registry**, features from the **feature store**, and code from the **container repository**. Two production pipelines follow: an **inference pipeline** (prepare data → predict → post-process; batch or real-time) and a **scheduler pipeline** (retrain at intervals to limit drift).",
+          text: "**Deployment (PDF pp. 365–367)** passes governance and quality gates. At runtime the app sends a request (payload) to an **endpoint**; the model is fetched from the **registry**, features from the **feature store**, and code from the **container repository**. Two production pipelines follow: an **inference pipeline** (prepare data → predict → post-process; batch or real-time) and a **scheduler pipeline** (retrain at intervals to limit drift).",
         },
         {
           type: "p",
-          text: "**Monitoring (slides 49–54):** capture live data, compare it with the training data, apply rules, raise alerts. What can go wrong: **data quality**, **model quality**, **bias drift** (predictions becoming unfair to a group), and **feature-attribution drift** (the model starts relying on different features). Two kinds of drift to know precisely:",
+          text: "**Monitoring (PDF pp. 368–373):** capture live data, compare it with the training data, apply rules, raise alerts. What can go wrong: **data quality**, **model quality**, **bias drift** (predictions becoming unfair to a group), and **feature-attribution drift** (the model starts relying on different features). Two kinds of drift to know precisely:",
         },
         {
           type: "callout",
@@ -201,11 +202,11 @@ export default {
     {
       id: "deploy",
       heading: "Lesson 6: How do we release a new model safely? Deployment strategies",
-      slides: "55–58",
+      slides: "374–377",
       blocks: [
         {
           type: "p",
-          text: "Replacing a live model is risky: if the new one is worse, customers suffer immediately. Four strategies reduce that risk (slides 55–58):",
+          text: "Replacing a live model is risky: if the new one is worse, customers suffer immediately. Four strategies reduce that risk (PDF pp. 374–377):",
         },
         {
           type: "table",
@@ -223,11 +224,11 @@ export default {
     {
       id: "three",
       heading: "Lesson 7: The three levels of ML software, and the data engineering pipeline (PYQ Q5)",
-      slides: "59–72",
+      slides: "378–391",
       blocks: [
         {
           type: "p",
-          text: "Every ML-based product manages **three assets**, each with its own engineering discipline (slides 59–62):",
+          text: "Every ML-based product manages **three assets**, each with its own engineering discipline (PDF pp. 378–381):",
         },
         {
           type: "list",
@@ -247,19 +248,19 @@ export default {
         },
         {
           type: "p",
-          text: "**Step 1: Data ingestion (slides 63–65).** Collect data from internal and external sources: databases, data marts, OLAP cubes, warehouses, OLTP systems, Spark, HDFS; possibly synthetic data or enrichment. Key activities: identify the sources and their **provenance** (where the data came from); estimate the storage space needed; create a workspace; obtain the data and convert it to a usable format **without changing its content**; **back it up** (work on a copy); ensure **privacy compliance** (anonymise; GDPR); record a **metadata catalogue** (size, format, aliases, last modified time, access-control lists). And crucially: **set a test set aside now and never look at it**. Peeking at it while choosing models introduces **data-snooping bias**.",
+          text: "**Step 1: Data ingestion (PDF pp. 382–384).** Collect data from internal and external sources: databases, data marts, OLAP cubes, warehouses, OLTP systems, Spark, HDFS; possibly synthetic data or enrichment. Key activities: identify the sources and their **provenance** (where the data came from); estimate the storage space needed; create a workspace; obtain the data and convert it to a usable format **without changing its content**; **back it up** (work on a copy); ensure **privacy compliance** (anonymise; GDPR); record a **metadata catalogue** (size, format, aliases, last modified time, access-control lists). And crucially: **set a test set aside now and never look at it**. Peeking at it while choosing models introduces **data-snooping bias**.",
         },
         {
           type: "p",
-          text: "**Step 2: Exploration and validation (slides 66–68).** **Profiling** produces metadata about the content: maximum, minimum, average and so on. **Validation** runs user-defined error-detection routines: are the address components consistent, is the postcode correct, are values missing? Use notebooks (rapid application development tools); profile each attribute (name, record count, data type, numerical measures, **missing-value ratio** = missing values ÷ records, distribution type); identify the label attribute(s); visualise; look at correlations; identify any extra data needed.",
+          text: "**Step 2: Exploration and validation (PDF pp. 385–387).** **Profiling** produces metadata about the content: maximum, minimum, average and so on. **Validation** runs user-defined error-detection routines: are the address components consistent, is the postcode correct, are values missing? Use notebooks (rapid application development tools); profile each attribute (name, record count, data type, numerical measures, **missing-value ratio** = missing values ÷ records, distribution type); identify the label attribute(s); visualise; look at correlations; identify any extra data needed.",
         },
         {
           type: "p",
-          text: "**Step 3: Data wrangling / cleaning (slides 69–71).** Programmatically reformat or restructure the data (which may change the schema). **Write reusable scripts or functions**, because the same cleaning will run again on new data. Typical work: transformations; fix or remove outliers; fill missing values (with 0, the mean or the median) or drop the rows or columns; drop irrelevant attributes; restructure (reorder, extract or combine fields, filter records, change granularity by aggregating or pivoting).",
+          text: "**Step 3: Data wrangling / cleaning (PDF pp. 388–390).** Programmatically reformat or restructure the data (which may change the schema). **Write reusable scripts or functions**, because the same cleaning will run again on new data. Typical work: transformations; fix or remove outliers; fill missing values (with 0, the mean or the median) or drop the rows or columns; drop irrelevant attributes; restructure (reorder, extract or combine fields, filter records, change granularity by aggregating or pivoting).",
         },
         {
           type: "p",
-          text: "**Step 4: Data splitting (slide 72).** Split into **training (≈80%)**, **validation** and **test** sets for the model stages that follow.",
+          text: "**Step 4: Data splitting (PDF p. 391).** Split into **training (≈80%)**, **validation** and **test** sets for the model stages that follow.",
         },
         {
           type: "callout",
@@ -272,11 +273,11 @@ export default {
     {
       id: "mlpipe",
       heading: "Lesson 8: How is a model built and packaged for production?",
-      slides: "73–84",
+      slides: "392–403",
       blocks: [
         {
           type: "p",
-          text: "**Model engineering (slides 73–77)** has two halves:",
+          text: "**Model engineering (PDF pp. 392–396)** has two halves:",
         },
         {
           type: "list",
@@ -287,11 +288,11 @@ export default {
         },
         {
           type: "p",
-          text: "**Evaluation and testing (slide 78):** check the model meets the **business objective**; then the final **model acceptance test** on the held-back test set estimates the generalisation error. This is the one and only time the test set is used.",
+          text: "**Evaluation and testing (PDF p. 397):** check the model meets the **business objective**; then the final **model acceptance test** on the held-back test set estimates the generalisation error. This is the one and only time the test set is used.",
         },
         {
           type: "p",
-          text: "**Packaging (slides 79–84).** The model must run **outside the environment where it was trained**: a scikit-learn model trained in a notebook might need to run inside a Spark job or a Java service. So it's exported to a portable format:",
+          text: "**Packaging (PDF pp. 398–403).** The model must run **outside the environment where it was trained**: a scikit-learn model trained in a notebook might need to run inside a Spark job or a Java service. So it's exported to a portable format:",
         },
         {
           type: "table",
@@ -310,11 +311,11 @@ export default {
     {
       id: "workflows",
       heading: "Lesson 9: How are models trained and served in production?",
-      slides: "85–110",
+      slides: "404–429",
       blocks: [
         {
           type: "p",
-          text: "Two independent choices shape any ML system in production (slides 85–88):",
+          text: "Two independent choices shape any ML system in production (PDF pp. 404–407):",
         },
         {
           type: "table",
@@ -326,7 +327,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Four architecture patterns from combining them (slides 89–93)",
+          caption: "Four architecture patterns from combining them (PDF pp. 408–412)",
           head: ["Pattern", "Training", "Prediction", "Notes"],
           rows: [
             ["**Forecast**", "Offline", "Batch", "Academic/Kaggle-style; the easiest; rare in production. *Grocery nightly forecast fits here*"],
@@ -337,11 +338,11 @@ export default {
         },
         {
           type: "p",
-          text: "**Model serving (slides 94–95)** means making the model available in production. Making a prediction (inference) needs three things: **a model, an interpreter to run it, and input data**. Two aspects matter: the automated **retraining and deployment pipeline**, and the **prediction API**.",
+          text: "**Model serving (PDF pp. 413–414)** means making the model available in production. Making a prediction (inference) needs three things: **a model, an interpreter to run it, and input data**. Two aspects matter: the automated **retraining and deployment pipeline**, and the **prediction API**.",
         },
         {
           type: "table",
-          caption: "Model serving patterns (slides 96–104)",
+          caption: "Model serving patterns (PDF pp. 415–423)",
           head: ["Pattern", "Idea", "Example"],
           rows: [
             ["**Model-as-Service**", "The model + interpreter wrapped in its own web service (REST or gRPC)", "Gemini or Copilot APIs"],
@@ -358,18 +359,18 @@ export default {
         { type: "diagram", name: "d6-federated" },
         {
           type: "p",
-          text: "**How serving is usually built (slides 105–110):** **Docker containers**. Inference is stateless, lightweight and idempotent, so wrap the whole stack plus the prediction code in a container, orchestrate many containers with **Kubernetes** (or AWS Fargate), and expose a REST API (e.g. with Flask). This is the de-facto standard. Alternatively, **serverless functions**: package code and dependencies as a .zip with one entry point on AWS Lambda, Azure Functions or Google Cloud Functions, or use managed ML platforms (SageMaker, Vertex AI, Azure ML, Watson). Watch the **size limits** on deployment artifacts.",
+          text: "**How serving is usually built (PDF pp. 424–429):** **Docker containers**. Inference is stateless, lightweight and idempotent, so wrap the whole stack plus the prediction code in a container, orchestrate many containers with **Kubernetes** (or AWS Fargate), and expose a REST API (e.g. with Flask). This is the de-facto standard. Alternatively, **serverless functions**: package code and dependencies as a .zip with one entry point on AWS Lambda, Azure Functions or Google Cloud Functions, or use managed ML platforms (SageMaker, Vertex AI, Azure ML, Watson). Watch the **size limits** on deployment artifacts.",
         },
       ],
     },
     {
       id: "mlops",
       heading: "Lesson 10: Why do so many ML deployments fail? The MLOps loop",
-      slides: "111–121",
+      slides: "430–440",
       blocks: [
         {
           type: "p",
-          text: "**MLOps (slides 111–113)** chains three “Ops” disciplines, one per asset from Lesson 7, with monitoring feeding back to the start:",
+          text: "**MLOps (PDF pp. 430–432)** chains three “Ops” disciplines, one per asset from Lesson 7, with monitoring feeding back to the start:",
         },
         {
           type: "p",
@@ -377,7 +378,7 @@ export default {
         },
         {
           type: "p",
-          text: "**The reality check (slides 114–121).** A survey found it takes **8–90 days to deploy a single model**, and many deployments fail for lack of expertise, data bias or high costs. The challenges, phase by phase, with real company stories:",
+          text: "**The reality check (PDF pp. 433–440).** A survey found it takes **8–90 days to deploy a single model**, and many deployments fail for lack of expertise, data bias or high costs. The challenges, phase by phase, with real company stories:",
         },
         {
           type: "table",

@@ -4,7 +4,7 @@
 
 export default {
   title: "Data Representations",
-  source: "L1-Data Representations.pptx · 49 slides",
+  source: "Consolidated exam PDF (Final Curated Watermark DMML.pdf) pp. 1–49 · all page numbers on this page are PDF pages",
   overview:
     "Before any machine learning happens, data has to be **stored, shaped and moved**, and those choices decide what's easy or hard later. This lecture asks: **why** does data management matter for ML? **What** shapes does data come in? **Why** are there so many kinds of database, and how do they change the way we query? **Why** does it matter whether a table is stored row by row or column by column? **How** does data travel between systems? And **what's the difference** between recording business events and analysing them? Our running example is a food-delivery app like Swiggy or Zomato, because it needs almost every idea in the lecture.",
 
@@ -16,21 +16,21 @@ export default {
       blocks: [
         {
           type: "p",
-          text: "Slide 6 lists things you've probably heard at work: *“Connection to source data failed.” “Oh no, that's old data.” “The information is in emails, what do we do now?” “Lots of nulls, what should we do?”* Every one of these is a **data management** problem, and every one of them would break an ML model.",
+          text: "PDF p. 6 lists things you've probably heard at work: *“Connection to source data failed.” “Oh no, that's old data.” “The information is in emails, what do we do now?” “Lots of nulls, what should we do?”* Every one of these is a **data management** problem, and every one of them would break an ML model.",
         },
         {
           type: "callout",
           kind: "formula",
-          title: "Definition (slide 7)",
+          title: "Definition (PDF p. 7)",
           text: "**Data management** is the practice of **ingesting, processing, securing and storing** an organisation's data, where it is then utilised for **strategic decision-making to improve business outcomes**.\n\nLearn the four verbs (*ingest, process, secure, store*) and the purpose (*decisions → better outcomes*). They are the keywords examiners look for.",
         },
         {
           type: "p",
-          text: "**Why has it become urgent? (slide 8).** Hybrid cloud, AI, the Internet of Things (IoT) and edge computing have made data volumes explode. That growth creates **data silos** (each team hoards its own copy), **security risks** and **bottlenecks to decision-making**. Businesses need clean, usable data to make better decisions.",
+          text: "**Why has it become urgent? (PDF p. 8).** Hybrid cloud, AI, the Internet of Things (IoT) and edge computing have made data volumes explode. That growth creates **data silos** (each team hoards its own copy), **security risks** and **bottlenecks to decision-making**. Businesses need clean, usable data to make better decisions.",
         },
         {
           type: "p",
-          text: "**Why it matters especially for ML (slide 9).** An ML system is *essentially a data-processing pipeline* whose purpose is to *extract usable and repeatable insights from data*. But unlike an ordinary reporting pipeline, three things make ML fragile:",
+          text: "**Why it matters especially for ML (PDF p. 9).** An ML system is *essentially a data-processing pipeline* whose purpose is to *extract usable and repeatable insights from data*. But unlike an ordinary reporting pipeline, three things make ML fragile:",
         },
         {
           type: "list",
@@ -55,7 +55,7 @@ export default {
       blocks: [
         {
           type: "p",
-          text: "The first question about any data is: **does it follow a fixed structure?** That structure is called a **schema**: the blueprint that defines how data is organised, stored and related, including its rules, format and constraints (slide 11). For example, “every order has an order-id (number), a customer-id (number), an amount (decimal) and a timestamp”.",
+          text: "The first question about any data is: **does it follow a fixed structure?** That structure is called a **schema**: the blueprint that defines how data is organised, stored and related, including its rules, format and constraints (PDF p. 11). For example, “every order has an order-id (number), a customer-id (number), an amount (decimal) and a timestamp”.",
         },
         {
           type: "list",
@@ -67,7 +67,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Slide 12 comparison",
+          caption: "PDF p. 12 comparison",
           head: ["", "Structured", "Semi-structured", "Unstructured"],
           rows: [
             ["Schema", "Definite, predefined", "Flexible; self-describing tags/keys", "None"],
@@ -91,12 +91,12 @@ export default {
       blocks: [
         {
           type: "p",
-          text: "A **data model** is *the way data is structured, stored and organised* (slide 14). Why not use one model for everything? Because each model makes some questions **easy** and others **hard**. Picking a model is really picking which questions you want to be fast. The slides cover five.",
+          text: "A **data model** is *the way data is structured, stored and organised* (PDF p. 14). Why not use one model for everything? Because each model makes some questions **easy** and others **hard**. Picking a model is really picking which questions you want to be fast. The slides cover five.",
         },
         { type: "p", text: "#### 1. Relational: tables and rows" },
         {
           type: "p",
-          text: "Data is organised into **relations** (tables); each relation is a set of **tuples** (rows). Rows and columns are unordered: you can shuffle them without changing the meaning (slide 15). Slide 15 shows a single big table with repeated information: the same customer's name and address typed on every order row. That causes problems (slide 16): **no data integrity** (update the address in one row and not another, and now you have two addresses), it's **difficult to interpret**, **highly redundant**, and **not expandable**.",
+          text: "Data is organised into **relations** (tables); each relation is a set of **tuples** (rows). Rows and columns are unordered: you can shuffle them without changing the meaning (PDF p. 15). PDF p. 15 shows a single big table with repeated information: the same customer's name and address typed on every order row. That causes problems (PDF p. 16): **no data integrity** (update the address in one row and not another, and now you have two addresses), it's **difficult to interpret**, **highly redundant**, and **not expandable**.",
         },
         {
           type: "p",
@@ -105,27 +105,27 @@ export default {
         { type: "p", text: "#### 2. Hierarchical: a tree" },
         {
           type: "p",
-          text: "Data forms a **tree of parent–child records**. Type `regedit` in Windows to see one: the Windows Registry (slide 17). Also used for organisation charts and database indexes (slide 18). Queries are **navigational**: you walk down the tree (e.g. IBM IMS with its DL/I language). *Food app:* a category tree, Cuisine → North Indian → Biryani.",
+          text: "Data forms a **tree of parent–child records**. Type `regedit` in Windows to see one: the Windows Registry (PDF p. 17). Also used for organisation charts and database indexes (PDF p. 18). Queries are **navigational**: you walk down the tree (e.g. IBM IMS with its DL/I language). *Food app:* a category tree, Cuisine → North Indian → Biryani.",
         },
         { type: "p", text: "#### 3. Graph: nodes and edges" },
         {
           type: "p",
-          text: "Built around a **graph**: **nodes** (entities) connected by **edges** (relationships). The key line from slide 19: *“In a document database, the content of each document is the priority. In a graph database, the relationships between data items are the priority.”* Because relationships are stored directly, following them is **fast**. Examples: Neo4j, Amazon Neptune, Gephi. Used by LinkedIn and Facebook (who knows whom), and slide 20 suggests mapping **projects to business objectives** to see which projects align, overlap or duplicate each other. *Food app:* customer → ordered → dish ← ordered ← other customers, for recommendations and for spotting fraud rings sharing phones or addresses.",
+          text: "Built around a **graph**: **nodes** (entities) connected by **edges** (relationships). The key line from PDF p. 19: *“In a document database, the content of each document is the priority. In a graph database, the relationships between data items are the priority.”* Because relationships are stored directly, following them is **fast**. Examples: Neo4j, Amazon Neptune, Gephi. Used by LinkedIn and Facebook (who knows whom), and PDF p. 20 suggests mapping **projects to business objectives** to see which projects align, overlap or duplicate each other. *Food app:* customer → ordered → dish ← ordered ← other customers, for recommendations and for spotting fraud rings sharing phones or addresses.",
         },
         { type: "diagram", name: "d1-graph" },
         { type: "p", text: "#### 4. Document: self-contained JSON" },
         {
           type: "p",
-          text: "Built around **documents**: each record is a single self-contained piece of text, encoded as **JSON** (JavaScript Object Notation) or **XML** (eXtensible Markup Language), with a **unique key** to retrieve it (slide 21). A **collection** of documents is like a table and a **document** is like a row, but far more flexible: each document can have different fields and nested lists. Slide 21's book example has a “Sold as” list with a paperback price and an e-book price inside one record. Examples: MongoDB, Amazon DocumentDB, Apache CouchDB, Firebase Firestore. Used for **semi-structured** content: emails kept as evidence, device and event logs, photos with metadata (slide 22). *Food app:* the menu catalogue, where a pizza has sizes and crusts but a thali has a list of items.",
+          text: "Built around **documents**: each record is a single self-contained piece of text, encoded as **JSON** (JavaScript Object Notation) or **XML** (eXtensible Markup Language), with a **unique key** to retrieve it (PDF p. 21). A **collection** of documents is like a table and a **document** is like a row, but far more flexible: each document can have different fields and nested lists. PDF p. 21's book example has a “Sold as” list with a paperback price and an e-book price inside one record. Examples: MongoDB, Amazon DocumentDB, Apache CouchDB, Firebase Firestore. Used for **semi-structured** content: emails kept as evidence, device and event logs, photos with metadata (PDF p. 22). *Food app:* the menu catalogue, where a pizza has sizes and crusts but a thali has a list of items.",
         },
         { type: "p", text: "#### 5. Key-value: the simplest of all" },
         {
           type: "p",
-          text: "A collection of **key → value** pairs; you can only look things up **by key** (slide 23). That limitation makes it **extremely fast**. Used for **caching** (keeping copies of data in temporary storage for faster retrieval) and session storage (slide 24). Examples: Redis, Amazon DynamoDB. *Food app:* your live cart, stored under your session-id.",
+          text: "A collection of **key → value** pairs; you can only look things up **by key** (PDF p. 23). That limitation makes it **extremely fast**. Used for **caching** (keeping copies of data in temporary storage for faster retrieval) and session storage (PDF p. 24). Examples: Redis, Amazon DynamoDB. *Food app:* your live cart, stored under your session-id.",
         },
         {
           type: "table",
-          caption: "Comparison of data models (slide 26)",
+          caption: "Comparison of data models (PDF p. 26)",
           head: ["", "Relational", "Hierarchical", "Graph", "Document", "Key-value"],
           rows: [
             ["Structure", "Strict schema (tables, rows, columns)", "Tree (parent–child)", "Nodes and edges (flexible)", "Semi-structured (JSON/XML)", "Simple key → value"],
@@ -138,7 +138,7 @@ export default {
         { type: "diagram", name: "d1-models" },
         {
           type: "p",
-          text: "**SQL vs NoSQL (slide 25).** Relational databases are the **SQL** family. The other four are grouped as **NoSQL** (“not only SQL”). A real company usually uses several at once, one per job. This is called **polyglot persistence**.",
+          text: "**SQL vs NoSQL (PDF p. 25).** Relational databases are the **SQL** family. The other four are grouped as **NoSQL** (“not only SQL”). A real company usually uses several at once, one per job. This is called **polyglot persistence**.",
         },
       ],
     },
@@ -149,7 +149,7 @@ export default {
       blocks: [
         {
           type: "p",
-          text: "You have data stored. Now how do you get it back out, especially from several tables or databases at once (slide 28)? There are two styles of asking, and the slides explain them with a lovely analogy.",
+          text: "You have data stored. Now how do you get it back out, especially from several tables or databases at once (PDF p. 28)? There are two styles of asking, and the slides explain them with a lovely analogy.",
         },
         {
           type: "callout",
@@ -208,7 +208,7 @@ export default {
         { type: "diagram", name: "d1-rowcol" },
         {
           type: "table",
-          caption: "Slides 32–34 summary",
+          caption: "PDF pp. 32–34 summary",
           head: ["", "Row-major", "Column-major"],
           rows: [
             ["Stores together", "All columns of one row", "All values of one column"],
@@ -226,7 +226,7 @@ export default {
       blocks: [
         {
           type: "p",
-          text: "Inside a running program, data lives as objects in memory: a Python dictionary, a Java object. But memory disappears when the program stops, and you can't send a Python object directly to a Java service over the network. So we convert it to a sequence of text or bytes that can be **stored** or **sent**. That conversion is **serialization**; turning it back into objects is **deserialization** (slides 36–38).",
+          text: "Inside a running program, data lives as objects in memory: a Python dictionary, a Java object. But memory disappears when the program stops, and you can't send a Python object directly to a Java service over the network. So we convert it to a sequence of text or bytes that can be **stored** or **sent**. That conversion is **serialization**; turning it back into objects is **deserialization** (PDF pp. 36–38).",
         },
         {
           type: "p",
@@ -244,7 +244,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Serialization formats (slides 39–41)",
+          caption: "Serialization formats (PDF pp. 39–41)",
           head: ["Type", "Format", "What it's good for"],
           rows: [
             ["Text", "**CSV** (Comma Separated Values)", "Simple tables; no nesting"],
@@ -258,7 +258,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Text vs binary.** Text formats are **human-readable** and easy to debug, but larger and slower to parse. Binary formats are **compact and fast**, and schema-based ones (Protobuf, Avro) catch type errors, but you can't read them by eye. **Slide 40's example:** a program's JSON → JSON-to-BSON serializer → BSON stored in MongoDB → BSON-to-JSON deserializer → JSON back in the program.",
+          text: "**Text vs binary.** Text formats are **human-readable** and easy to debug, but larger and slower to parse. Binary formats are **compact and fast**, and schema-based ones (Protobuf, Avro) catch type errors, but you can't read them by eye. **PDF p. 40's example:** a program's JSON → JSON-to-BSON serializer → BSON stored in MongoDB → BSON-to-JSON deserializer → JSON back in the program.",
         },
       ],
     },
@@ -273,7 +273,7 @@ export default {
         },
         {
           type: "table",
-          caption: "OLTP vs OLAP (slides 42–43)",
+          caption: "OLTP vs OLAP (PDF pp. 42–43)",
           head: ["", "OLTP", "OLAP"],
           rows: [
             ["Stands for", "OnLine **Transaction** Processing", "OnLine **Analytical** Processing"],
@@ -301,7 +301,7 @@ export default {
         {
           type: "callout",
           kind: "example",
-          title: "Slide 44's story: why OLAP turns data into insight",
+          title: "PDF p. 44's story: why OLAP turns data into insight",
           text: "A company sees a **sharp dip in profitability**. An analyst **drills down** by region → Europe stands out → drills into EU countries → then into products → finds **indirect costs** rising → root cause: an **additional tax on some products in the EU**. Five clicks from “profits are down” to “here's exactly why”.",
         },
         {
@@ -483,7 +483,7 @@ RETURN DISTINCT suspect
 \`\`\`
 *Relational equivalent:* three or more self-JOINs on the accounts, devices and transfers tables, or a recursive CTE. The cost grows with **table size** at each hop. In a graph DB the cost grows only with the **neighbourhood visited**, because each node points directly at its neighbours.
 
-Other examples: LinkedIn "people you may know" (2nd and 3rd-degree connections), recommendation engines (users → bought → product ← bought ← users), and mapping projects to business objectives (slide 20).
+Other examples: LinkedIn "people you may know" (2nd and 3rd-degree connections), recommendation engines (users → bought → product ← bought ← users), and mapping projects to business objectives (PDF p. 20).
 
 **4. Conclusion**
 The graph model makes *relationships* the unit of storage, so its query languages are built around *patterns and traversals*. That makes deep, multi-hop relationship queries concise to write and efficient to run, which relational SQL handles poorly.

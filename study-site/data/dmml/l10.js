@@ -4,9 +4,9 @@
 
 export default {
   title: "Workflow Orchestration & Automation",
-  source: "L10-Workflow Orchestration and Automation.pptx · 77 slides",
+  source: "Consolidated exam PDF (Final Curated Watermark DMML.pdf) pp. 749–825 · all page numbers on this page are PDF pages",
   overview:
-    "Five pipelines can be run by hand. Five hundred cannot. This lecture is about the **conductor** that runs them: an **orchestrator** decides **what runs, in which order, when, and what happens if something fails**. It starts with why manual pipelines break at scale (slides 4–12), separates **orchestration** from **choreography**, **automation**, **data pipelines** and **workflows** (slides 13–21), then teaches the core ideas: **DAGs, tasks, operators, sensors, dependencies, scheduler, executor, logging, SLAs, retries** (slides 22–31). It surveys the tools (**Airflow, Prefect, Dagster, Argo, Kubeflow**…, slides 32–42), designs an orchestrated ML workflow and an AWS case study (slides 43–50), shows how orchestration powers **DataOps** (CI/CD, automation, observability, slides 51–58), and ends with best practices, above all **idempotent and atomic tasks** (slides 60–75).",
+    "Five pipelines can be run by hand. Five hundred cannot. This lecture is about the **conductor** that runs them: an **orchestrator** decides **what runs, in which order, when, and what happens if something fails**. It starts with why manual pipelines break at scale (PDF pp. 752–760), separates **orchestration** from **choreography**, **automation**, **data pipelines** and **workflows** (PDF pp. 761–769), then teaches the core ideas: **DAGs, tasks, operators, sensors, dependencies, scheduler, executor, logging, SLAs, retries** (PDF pp. 770–779). It surveys the tools (**Airflow, Prefect, Dagster, Argo, Kubeflow**…, PDF pp. 780–790), designs an orchestrated ML workflow and an AWS case study (PDF pp. 791–798), shows how orchestration powers **DataOps** (CI/CD, automation, observability, PDF pp. 799–806), and ends with best practices, above all **idempotent and atomic tasks** (PDF pp. 808–823).",
 
   simpleIntro: "Picture an orchestra. Fifty musicians, each excellent, but without a **conductor** they'd start at different times and drown each other out. A company's data pipelines are the musicians: extract here, transform there, train a model, send a report. **Orchestration** is the conductor: it decides **what runs, in which order, at what time, and what to do when something goes wrong**. Airflow is the most famous conductor.",
 
@@ -44,7 +44,7 @@ export default {
     {
       "id": "s-why",
       "heading": "2. Why manual pipelines break",
-      "slides": "4–12",
+      "slides": "752–760",
       "blocks": [
         {
           "type": "table",
@@ -86,7 +86,7 @@ export default {
     {
       "id": "s-words",
       "heading": "3. Similar words, different meanings",
-      "slides": "13–21",
+      "slides": "761–769",
       "blocks": [
         {
           "type": "table",
@@ -126,7 +126,7 @@ export default {
     {
       "id": "s-dag",
       "heading": "4. The DAG: a recipe card for the conductor",
-      "slides": "22–31",
+      "slides": "770–779",
       "blocks": [
         {
           "type": "p",
@@ -194,7 +194,7 @@ export default {
     {
       "id": "s-tools",
       "heading": "5. Which conductor? The tools",
-      "slides": "32–42",
+      "slides": "780–790",
       "blocks": [
         {
           "type": "table",
@@ -234,7 +234,7 @@ export default {
     {
       "id": "s-design",
       "heading": "6. Designing a workflow",
-      "slides": "43–50",
+      "slides": "791–798",
       "blocks": [
         {
           "type": "p",
@@ -255,7 +255,7 @@ export default {
     {
       "id": "s-dataops",
       "heading": "7. Orchestration in DataOps",
-      "slides": "51–58",
+      "slides": "799–806",
       "blocks": [
         {
           "type": "p",
@@ -270,7 +270,7 @@ export default {
     {
       "id": "s-golden",
       "heading": "8. The golden rule: idempotent and atomic",
-      "slides": "60–75",
+      "slides": "808–823",
       "blocks": [
         {
           "type": "table",
@@ -358,15 +358,15 @@ export default {
     {
       id: "need",
       heading: "Lesson 1: Why can't we keep running pipelines by hand?",
-      slides: "4–12",
+      slides: "752–760",
       blocks: [
         {
           type: "p",
-          text: "**The story (slide 5).** A data engineer at an e-commerce company does four things by hand every day: extract data from several sources, transform it, load it into the warehouse, and generate reports. Then the company grows: new channels (a **mobile app**, **experience stores**), many more customers, many new reports (“peak buying hours for happy-hour offers”), and some analyses must run **every 30 minutes** with an ML engine. Doing that by hand falls apart.",
+          text: "**The story (PDF p. 753).** A data engineer at an e-commerce company does four things by hand every day: extract data from several sources, transform it, load it into the warehouse, and generate reports. Then the company grows: new channels (a **mobile app**, **experience stores**), many more customers, many new reports (“peak buying hours for happy-hour offers”), and some analyses must run **every 30 minutes** with an ML engine. Doing that by hand falls apart.",
         },
         {
           type: "table",
-          caption: "Four problems with manual pipelines (slides 6–7)",
+          caption: "Four problems with manual pipelines (PDF pp. 754–755)",
           head: ["Problem", "What goes wrong"],
           rows: [
             ["**Time-consuming**", "What works for 5 pipelines is unmanageable for 50 or 500"],
@@ -378,12 +378,12 @@ export default {
         {
           type: "callout",
           kind: "formula",
-          title: "Definitions (slide 8)",
+          title: "Definitions (PDF p. 756)",
           text: "**Data pipeline orchestration** *automates the movement and transformation of data between systems, so data is accurate, up to date and ready for analysis.* It is **context-aware**: it understands the events inside the pipeline.\n**Data orchestration** is the **wider** term: coordinating *any* data-related computing task: job sequencing, metadata sync, cataloguing results, triggering loads and quality checks, detecting when one task ends and starting the next, timing scripts.",
         },
         {
           type: "table",
-          caption: "Why orchestrate? (slide 9)",
+          caption: "Why orchestrate? (PDF p. 757)",
           head: ["Benefit", "Meaning"],
           rows: [
             ["**Efficiency**", "Less manual effort, streamlined workflows"],
@@ -395,7 +395,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Use cases (slides 10–12):** **real-time analytics** (finance, e-commerce, telecom: instant insights, anomaly detection); **integration across applications** (consistent, synchronised data); **ML/AI pipelines** (preprocessing → features → training → serving, end to end); **governance & compliance** (privacy, access control, masking, GDPR/HIPAA built into the workflow); **data-science experimentation** (rapid iteration).",
+          text: "**Use cases (PDF pp. 758–760):** **real-time analytics** (finance, e-commerce, telecom: instant insights, anomaly detection); **integration across applications** (consistent, synchronised data); **ML/AI pipelines** (preprocessing → features → training → serving, end to end); **governance & compliance** (privacy, access control, masking, GDPR/HIPAA built into the workflow); **data-science experimentation** (rapid iteration).",
         },
         {
           type: "callout",
@@ -408,17 +408,17 @@ export default {
     {
       id: "vs",
       heading: "Lesson 2: Orchestration vs choreography, automation, pipelines and workflows",
-      slides: "13–21",
+      slides: "761–769",
       blocks: [
         {
           type: "callout",
           kind: "idea",
-          title: "The picture on slide 15",
+          title: "The picture on PDF p. 763",
           text: "**Orchestration = an orchestra with a conductor**: one central controller tells every musician when to play. **Choreography = a dance troupe**: no conductor; each dancer reacts to the others.",
         },
         {
           type: "table",
-          caption: "Choreography vs orchestration (slide 16)",
+          caption: "Choreography vs orchestration (PDF p. 764)",
           head: ["", "Choreography", "Orchestration"],
           rows: [
             ["**Control**", "Services call each other point-to-point (A ↔ B ↔ C ↔ D)", "A central **orchestrator** invokes each service and collects replies"],
@@ -428,7 +428,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Automation vs orchestration (slide 17)",
+          caption: "Automation vs orchestration (PDF p. 765)",
           head: ["Category", "Automation", "Orchestration"],
           rows: [
             ["**Scope**", "Executes a **single, repetitive** task", "Coordinates many systems, services and teams into one synchronised flow"],
@@ -439,11 +439,11 @@ export default {
         },
         {
           type: "p",
-          text: "**Example (slide 54): IT service requests.** *Automation* resets a password or categorises a ticket. *Orchestration* links automations into a complete flow: a request for application access is routed, permissions verified, directories updated, approvers notified, completion confirmed, all in the correct order.",
+          text: "**Example (PDF p. 802): IT service requests.** *Automation* resets a password or categorises a ticket. *Orchestration* links automations into a complete flow: a request for application access is routed, permissions verified, directories updated, approvers notified, completion confirmed, all in the correct order.",
         },
         {
           type: "table",
-          caption: "Data pipeline vs data workflow (slides 19–20)",
+          caption: "Data pipeline vs data workflow (PDF pp. 767–768)",
           head: ["", "Data pipeline", "Data workflow"],
           rows: [
             ["**What**", "Automated steps that **move** data: extract → transform → load", "The **whole process** of working with data, including decisions and actions"],
@@ -453,7 +453,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Data pipeline vs workflow orchestration (slide 21)",
+          caption: "Data pipeline vs workflow orchestration (PDF p. 769)",
           head: ["Category", "Data pipeline", "Workflow orchestration"],
           rows: [
             ["**Scope**", "Movement and transformation of data", "Coordinates and manages execution of tasks **within** pipelines"],
@@ -466,27 +466,27 @@ export default {
           type: "callout",
           kind: "tip",
           title: "Note on parallelism",
-          text: "Slide 21 says orchestrators run tasks “sequentially by default”. Read this as *they enforce order where dependencies exist*: tools like Airflow still run **independent** branches of a DAG in parallel.",
+          text: "PDF p. 769 says orchestrators run tasks “sequentially by default”. Read this as *they enforce order where dependencies exist*: tools like Airflow still run **independent** branches of a DAG in parallel.",
         },
       ],
     },
     {
       id: "dag",
       heading: "Lesson 3: The core ideas: DAGs, tasks and who runs them",
-      slides: "22–31",
+      slides: "770–779",
       blocks: [
         {
           type: "p",
-          text: "**Directed (slide 24).** Every arrow has a direction, so each task is clearly **upstream**, **downstream** or **parallel** to another. A two-way arrow (undirected) leaves the order ambiguous ✗.",
+          text: "**Directed (PDF p. 772).** Every arrow has a direction, so each task is clearly **upstream**, **downstream** or **parallel** to another. A two-way arrow (undirected) leaves the order ambiguous ✗.",
         },
         {
           type: "p",
-          text: "**Acyclic (slide 25).** No loops: a task can't depend on itself, or on a task that ultimately depends on it. A cycle (1 → 2 → 4 → 1) would run forever and never finish ✗.",
+          text: "**Acyclic (PDF p. 773).** No loops: a task can't depend on itself, or on a task that ultimately depends on it. A cycle (1 → 2 → 4 → 1) would run forever and never finish ✗.",
         },
         {
           type: "callout",
           kind: "formula",
-          title: "DAG = Directed Acyclic Graph (slide 26)",
+          title: "DAG = Directed Acyclic Graph (PDF p. 774)",
           text: "A graph of **nodes = tasks** and **edges = dependencies**, with arrows that have a direction and no cycles. DAGs are the central concept behind orchestration tools, and drawing a workflow as a DAG makes it easy to see and reason about.",
         },
         {
@@ -495,7 +495,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Building blocks (slides 27–31, Airflow terms)",
+          caption: "Building blocks (PDF pp. 775–779, Airflow terms)",
           head: ["Concept", "Meaning"],
           rows: [
             ["**Task**", "The basic unit of execution; tasks are arranged into DAGs"],
@@ -515,20 +515,81 @@ export default {
           title: "Memory hook",
           text: "**Scheduler decides *when*, executor decides *how*, sensor *waits*, operator *does*.**",
         },
+        {
+          type: "callout",
+          kind: "exam",
+          title: "Sure-shot topic 6: DAG: Task A ingest data, Task B process the ingested data, Task C … Construct the DAG and explain the benefits of DAGs for managing and automating such workflows",
+          text: `**1. What the question is really asking.** Draw the tasks as **nodes** and the dependencies as **arrows**, show the **trigger**, the **failure path** and **retries**, then explain *why* a DAG-based orchestrator is better than running scripts by hand. In this QP's style (Q6), also expect **execution order, total time, the critical path, a rejected cycle and which tasks re-run after a failure**.
+**Assumption for Task C** (the question text is incomplete): the PDF's own workflow is *Ingestion → Validate → Transformation → **Model Training** → Deployment* (PDF pp. 792–793). So the main answer uses **Task C = Train the model on the processed data**; the alternative uses **Task C = Load the processed data into the warehouse / feature store**. State your assumption in the exam.`,
+        },
+        {
+          type: "table",
+          caption: "2. Core concepts from the PDF",
+          head: ["Concept", "What the PDF says", "PDF p."],
+          rows: [
+            ["DAG", "**Directed** (clear flow; upstream, downstream, parallel) and **acyclic** (no circular dependency, otherwise the pipeline could run endlessly); nodes = tasks, edges = dependencies", "772–774"],
+            ["Task", "Basic unit of execution, with upstream/downstream dependencies that set the run order", "775"],
+            ["Operators / sensors", "Operators = predefined task templates; **sensors** wait for an external event (time, file) and then succeed", "776"],
+            ["Dependencies", "Declare tasks first, then dependencies; upstream = directly preceding task", "777"],
+            ["Executor / scheduler", "Executors run task instances; the **scheduler** monitors DAGs and triggers tasks once dependencies complete (checks about once per minute by default)", "778"],
+            ["Logging, SLAs, retries", "Logs for monitoring/debugging/audit; SLA = time limit with alerts; **retries** re-run a failed task automatically for transient errors", "779"],
+            ["Tool responsibilities", "Scheduling, starting tasks, **saving state**, monitoring, generating alerts", "781"],
+            ["Workflow design", "Trigger (event or schedule) → ingestion → validation (fail → alert & stop) → transformation → training → deployment only if better", "792–794"],
+            ["Idempotency & atomicity", "Re-running gives the same effect; each task does one operation and succeeds or fails completely", "811–812, 817–818"],
+            ["Trigger rules", "Default **all_success**; use **all_done** only for e.g. final notifications", "821"],
+          ],
+        },
+        {
+          type: "p",
+          text: "**3. The DAG (main answer: Task C = Train).**\n```flow\nTrigger: schedule 01:00 or sensor on new file -> Task A: Ingest data from sources -> Task B: Process data: validate, clean, transform -> Task C: Train model on processed data -> Evaluate: better than production? -> Register and deploy\nTask B: Process data: validate, clean, transform -> Validation fails: alert and stop\n```\n**Alternative (Task C = Load):**\n```flow\nTask A: Ingest raw data -> Task B: Process and transform -> Task C: Load into warehouse or feature store -> Downstream: reports and model training\n```\n**Rules:** A → B → C are **directed**; there is no path from C back to A (**acyclic**). B starts only when A **succeeds** (all_success, PDF p. 821). Each task is **atomic** and **idempotent** (e.g. A writes to the partition for its run date, overwriting on re-run; PDF pp. 811–812). Retries handle transient failures (PDF p. 779).",
+        },
+        {
+          type: "callout",
+          kind: "example",
+          title: "4. Applied: nightly retail-demand pipeline",
+          text: "- **A** ingests yesterday's sales from 3 stores' databases (three parallel tasks A1, A2, A3: independent, so they run together).\n- **B** waits for all three, validates and builds features.\n- **C** retrains the demand model.\n- A sensor starts the run when the last file lands (PDF p. 776).\n- If B finds bad data, the run stops and on-call gets an alert with the DAG ID, task ID and log link (PDF p. 823).\n- If A2 times out, it is retried twice before failing (PDF p. 779).\n\nTimes: see *T6-N1*.",
+        },
+        {
+          type: "table",
+          caption: "5. Benefits of DAGs for managing and automating workflows",
+          head: ["Benefit", "Why the DAG gives it", "PDF p."],
+          rows: [
+            ["Correct order", "Dependencies encode what must finish first; the scheduler enforces it", "777–778"],
+            ["Parallelism", "Independent branches (A1, A2, A3) run together → shorter end-to-end time", "772"],
+            ["Guaranteed termination", "Acyclic → the run always finishes; cycles are rejected", "773–774"],
+            ["Automation", "Schedules/sensors start runs with no human; orchestration links automations into workflows", "776, 801"],
+            ["Failure handling", "Retries, alerts, stop-on-validation-failure; re-run only failed tasks", "779, 793, 823"],
+            ["Observability and audit", "Logs, SLAs, saved state, lineage of each run; distinguishes a retried transient error from a halting one", "779, 781, 805–806"],
+            ["Reproducibility and CI/CD", "DAG definitions in version control, tested in CI", "815"],
+            ["Trade-off", "Needs an orchestrator to run and maintain; bad design (monster DAGs, all_done) causes problems", "819, 821"],
+          ],
+        },
+        {
+          type: "callout",
+          kind: "exam",
+          title: "6. Model answer outline (3 + 2 marks)",
+          text: "**(a) 3 marks:** state the Task C assumption; draw the DAG with trigger, A → B → C and the failure branch (1.5); compute order/time/critical path if durations are given (1.5).\n**(b) 2 marks:** 4 benefits (order, parallelism, retries/alerts, observability/reproducibility), ½ mark each, or the retry/idempotency argument if the question has a failure part.",
+        },
+        {
+          type: "callout",
+          kind: "remember",
+          title: "7. Quick reference: open during the exam",
+          text: "**Directed / acyclic** pp. 772–774 · **tasks, operators, sensors** pp. 775–777 · **executor, scheduler** p. 778 · **logging, SLAs, retries** p. 779 · **orchestrator duties** p. 781 · **workflow design** pp. 792–794 · **orchestration & DataOps** p. 800 · **idempotency / atomicity** pp. 811–812, 817–818 · **trigger rules** p. 821 · **alerts** pp. 822–823.\n🧮 **Numericals:** ✍️ Solved Questions → *T6-N1* (A/B/C timings, parallel ingestion, retry), *QP Q6* (critical path, cycle, retry), *T6-N3* (limited workers and SLA), *QP Q5* (non-idempotent reload). ⚠️ *Critical path* is **not named in the PDF**: it is the exam method (longest dependency chain).",
+        },
       ],
     },
     {
       id: "tools",
       heading: "Lesson 4: Which tool? The orchestration landscape",
-      slides: "32–42",
+      slides: "780–790",
       blocks: [
         {
           type: "p",
-          text: "An orchestration tool **stitches tasks into a DAG** where each task consumes an input and produces an output, and it is responsible for **scheduling, starting tasks, saving state, monitoring workflows and generating alerts** (slide 33).",
+          text: "An orchestration tool **stitches tasks into a DAG** where each task consumes an input and produces an output, and it is responsible for **scheduling, starting tasks, saving state, monitoring workflows and generating alerts** (PDF p. 781).",
         },
         {
           type: "table",
-          caption: "Ways to classify tools (slides 34–36)",
+          caption: "Ways to classify tools (PDF pp. 782–784)",
           head: ["Dimension", "Options"],
           rows: [
             ["**How tasks are defined**", "**Operator-native** (predefined templates: Airflow, Luigi, Prefect, Dagster, Metaflow) vs **container-native** (each task is a container orchestrated by Kubernetes: Flyte, Union)"],
@@ -538,7 +599,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Five tools to know (slides 37–41)",
+          caption: "Five tools to know (PDF pp. 785–789)",
           head: ["Tool", "Identity", "Ideal use", "Real-world example"],
           rows: [
             ["**Apache Airflow**", "Open-source, Python DAGs; dynamic pipeline generation, scalable, scheduling, monitoring & logging", "ETL and large-scale data workflows", "**Netflix** schedules thousands of tasks"],
@@ -550,14 +611,14 @@ export default {
         },
         {
           type: "p",
-          text: "**Comparison (slide 42):** **Airflow** (Airbnb, Python, scheduling + backfilling), **Argo** (Applatix, YAML, Kubernetes), **Azkaban** (LinkedIn, YAML), **Conductor** (Netflix, JSON), **Luigi** (Spotify, Python), **Metaflow** (Netflix, Python), **NiFi** (NSA, UI-based), **Oozie** (XML, Hadoop). **Backfilling** = re-running a DAG for past dates.",
+          text: "**Comparison (PDF p. 790):** **Airflow** (Airbnb, Python, scheduling + backfilling), **Argo** (Applatix, YAML, Kubernetes), **Azkaban** (LinkedIn, YAML), **Conductor** (Netflix, JSON), **Luigi** (Spotify, Python), **Metaflow** (Netflix, Python), **NiFi** (NSA, UI-based), **Oozie** (XML, Hadoop). **Backfilling** = re-running a DAG for past dates.",
         },
       ],
     },
     {
       id: "design",
       heading: "Lesson 5: Designing an orchestrated ML workflow",
-      slides: "43–50",
+      slides: "791–798",
       blocks: [
         {
           type: "p",
@@ -566,13 +627,13 @@ export default {
         {
           type: "list",
           items: [
-            "**Start:** triggered by an **event** (new data file detected) or a **schedule** (daily at 1 AM) (slide 44).",
-            "**Sequential rules (slide 45):** validation runs only after ingestion succeeds; if validation **fails**, the workflow **stops and alerts**; transformation runs only after validation passes; training only after transformation; deployment only if the new model **beats the one in production**.",
+            "**Start:** triggered by an **event** (new data file detected) or a **schedule** (daily at 1 AM) (PDF p. 792).",
+            "**Sequential rules (PDF p. 793):** validation runs only after ingestion succeeds; if validation **fails**, the workflow **stops and alerts**; transformation runs only after validation passes; training only after transformation; deployment only if the new model **beats the one in production**.",
           ],
         },
         {
           type: "table",
-          caption: "What does this design have, hide, and miss? (slide 46)",
+          caption: "What does this design have, hide, and miss? (PDF p. 794)",
           head: ["Has", "Hidden", "Missing"],
           rows: [
             ["Tasks, dependencies, executors", "Validator, scheduler", "**Logger, continuous monitoring, resource allocation, security**"],
@@ -581,7 +642,7 @@ export default {
         {
           type: "callout",
           kind: "example",
-          title: "Case study (slides 47–50): taxi fares on AWS",
+          title: "Case study (PDF pp. 795–798): taxi fares on AWS",
           text: "**Amazon MWAA** (Managed Workflows for Apache Airflow) inside **SageMaker Unified Studio** orchestrates three notebook tasks: **(1)** ingest and preprocess hourly **weather** data (time, temperature, rain, precipitation, wind); **(2)** ingest NYC **taxi** rides (pickup/drop-off, distance, passengers, fare), transform and **join** with weather, write to S3; **(3)** train a **regression** model of how rain and distance affect fares, and predict fares for new trips. One governed workflow gives visibility and reproducibility across ETL and ML.",
         },
       ],
@@ -589,42 +650,42 @@ export default {
     {
       id: "dataops",
       heading: "Lesson 6: How orchestration powers DataOps",
-      slides: "51–58",
+      slides: "799–806",
       blocks: [
         {
           type: "callout",
           kind: "formula",
-          title: "Orchestration is the bridge (slide 52)",
+          title: "Orchestration is the bridge (PDF p. 800)",
           text: "**CI/CD** (Git, tests, deploy) defines **what should change** → **Orchestration** (DAGs, scheduling & triggers, dependencies, retries & SLAs, state & metadata) → **Automation** **runs it reliably** → **Observability** tells you **what happened and why**.",
         },
         {
           type: "p",
-          text: "**Enables automation (slides 53–54).** Automation is efficient at the task level; orchestration chains automations through shared triggers, data and workflow logic so the whole process runs end to end across departments.",
+          text: "**Enables automation (PDF pp. 801–802).** Automation is efficient at the task level; orchestration chains automations through shared triggers, data and workflow logic so the whole process runs end to end across departments.",
         },
         {
           type: "p",
-          text: "**Enables CI/CD for data (slides 55–56).** Real organisations have tens or hundreds of pipelines spread across edge, on-premises and several clouds, with many failure points (network, servers) and forked dependencies. The orchestrator's scheduling and workflow engine **triggers jobs, enforces dependencies, tracks what has happened and what still must happen, and logs traces for audit**.",
+          text: "**Enables CI/CD for data (PDF pp. 803–804).** Real organisations have tens or hundreds of pipelines spread across edge, on-premises and several clouds, with many failure points (network, servers) and forked dependencies. The orchestrator's scheduling and workflow engine **triggers jobs, enforces dependencies, tracks what has happened and what still must happen, and logs traces for audit**.",
         },
         {
           type: "p",
-          text: "**Enables observability (slides 57–58).** Ordinary monitoring says “each component is up”. Orchestration observability follows the **whole run** (e.g. a nightly ETL that takes hours) and can tell a **transient error that was retried** from one that **halted** the workflow. It gives **end-to-end visibility**, **root-cause analysis** (lineage + logs pinpoint the failed task), **proactive alerting** (predict SLA breaches) and **built-in quality gates** (stop bad data from moving downstream).",
+          text: "**Enables observability (PDF pp. 805–806).** Ordinary monitoring says “each component is up”. Orchestration observability follows the **whole run** (e.g. a nightly ETL that takes hours) and can tell a **transient error that was retried** from one that **halted** the workflow. It gives **end-to-end visibility**, **root-cause analysis** (lineage + logs pinpoint the failed task), **proactive alerting** (predict SLA breaches) and **built-in quality gates** (stop bad data from moving downstream).",
         },
       ],
     },
     {
       id: "best",
       heading: "Lesson 7: Best practices: the golden rule and friends",
-      slides: "60–75",
+      slides: "808–823",
       blocks: [
         {
           type: "callout",
           kind: "formula",
-          title: "The golden rule: idempotent and atomic tasks (slides 63–64, 69–70)",
+          title: "The golden rule: idempotent and atomic tasks (PDF pp. 811–812, 817–818)",
           text: "**Idempotent:** running it **many times = running it once**. Light switch “ON” is idempotent; “volume +1” is not. Pipelines fail and get **retried**; a non-idempotent task would create duplicate rows or wrong totals.\n**Atomic:** a task **either completes fully or fails completely**, with no half-done state. Moving a file: *copy to processed, and only if that succeeds, delete from staging*, never delete first.\nSplit Extract, Transform and Load into **separate tasks** so each can be re-run independently.",
         },
         {
           type: "table",
-          caption: "More best practices (slides 61–75)",
+          caption: "More best practices (PDF pp. 809–823)",
           head: ["Area", "Practice"],
           rows: [
             ["**DAG design**", "**Modular** DAGs and reusable components/templates; **one DAG per business outcome** (`ingest_customer_events_dag`, not a “monster DAG”)"],
@@ -711,6 +772,118 @@ export default {
     "For tool choice, justify with the scenario: data quality → Dagster; Kubernetes containers → Argo; ML lifecycle → Kubeflow; general ETL → Airflow.",
   ],
 
+  problems: [
+    {
+      title: "🎯 T6-N1 · DAG A → B → C: timing, parallel ingestion and a retry",
+      marks: 5,
+      question: `Task A ingests data (30 min), Task B processes it (20 min), Task C trains the model (40 min).
+(a) Draw the DAG and give the end-to-end time. Ingestion is then split into three independent tasks: A1 CRM (30 min), A2 clickstream (25 min), A3 bureau file (45 min); B needs all three. Draw the new DAG, find the longest path and the time with unlimited workers vs running everything one after another. (3)
+(b) In one run, B fails after 12 minutes on a transient error; the retry starts 5 minutes later and succeeds. When does the run finish? It must finish within 2 hours of its 01:00 start. What must be true of B for the retry to be safe? (2)`,
+      solution: `### (a)
+\`\`\`flow
+Task A: Ingest 30 -> Task B: Process 20 -> Task C: Train 40
+\`\`\`
+Sequential chain → 30 + 20 + 40 = **90 min**.
+\`\`\`flow
+A1 CRM 30 -> Task B: Process 20
+A2 Clickstream 25 -> Task B: Process 20
+A3 Bureau 45 -> Task B: Process 20 -> Task C: Train 40
+\`\`\`
+- B starts when the **slowest** ingestion ends: max(30, 25, 45) = 45.
+- Longest path (critical path) = A3 → B → C = 45 + 20 + 40 = **105 min**.
+- One after another: 30 + 25 + 45 + 20 + 40 = **160 min**. Parallel ingestion saves 55 min (1.52× faster).
+### (b)
+Finish = 45 + 12 (failed attempt) + 5 (retry delay) + 20 (successful B) + 40 (C) = **122 min → 03:02**. That **misses the 2-hour SLA by 2 minutes**, so an SLA alert fires (PDF p. 779).
+Only **B** is retried; A1–A3 are already successful and are not re-run.
+B must be **idempotent and atomic**: its partial output from the failed attempt must be overwritten, not appended (PDF pp. 811–812, 817–818).
+*(Critical path = longest chain: exam method, not named in the PDF.)*`,
+    },
+    {
+      title: "📌 QP Q6 · Hospital readmission DAG: critical path, cycle, retry",
+      marks: 5,
+      qp: 6,
+      pyq: "EC-3 question paper (past week), Q6",
+      question: `Tasks (minutes) and dependencies: A ingest EHR (20, –); B ingest labs (15, –); C ingest vitals (25, –); D de-identify EHR (10, A); E normalise lab units (10, B); F aggregate vitals hourly (15, C); G join & build features (20, D, E, F); H validate features (5, G); I train (40, H); J evaluate & register (10, I).
+(a) Draw the DAG; compute the critical path and minimum end-to-end time with unlimited workers. A colleague adds "D depends on H". Show why the scheduler rejects it. (3)
+(b) D fails at its first attempt and succeeds on retry. Which tasks are re-run? What must be true of D for the retry to be safe, given it handles patient identifiers? (2)`,
+      solution: `### (a) DAG
+\`\`\`flow
+A Ingest EHR 20 -> D De-identify 10 -> G Join features 20
+B Ingest labs 15 -> E Normalise units 10 -> G Join features 20
+C Ingest vitals 25 -> F Aggregate hourly 15 -> G Join features 20 -> H Validate 5 -> I Train 40 -> J Evaluate and register 10
+\`\`\`
+**Earliest finish times** (a task starts when its slowest parent finishes):
+| Task | Start | Finish |
+|---|---|---|
+| A, B, C | 0 | 20, 15, 25 |
+| D (after A) | 20 | 30 |
+| E (after B) | 15 | 25 |
+| F (after C) | 25 | 40 |
+| G (after D, E, F) | max(30, 25, 40) = 40 | 60 |
+| H | 60 | 65 |
+| I | 65 | 105 |
+| J | 105 | **115** |
+
+**Critical path: C → F → G → H → I → J = 25 + 15 + 20 + 5 + 40 + 10 = 115 min** (minimum time with unlimited workers). Slack: A 10, D 10, B 15, E 15 min; the critical tasks have 0. Running all tasks one by one would take 170 min.
+
+**"D depends on H":** H already depends on G, and G depends on D. Adding D ← H creates the loop **D → G → H → D**: a **cycle**. A DAG must be **acyclic**: no task may depend on a task that ultimately depends on it, or the pipeline could run endlessly (PDF pp. 773–774). The scheduler cannot find a start task, so it **rejects** the DAG. To use validated data, validate **before** D (e.g. a validation task on raw EHR between A and D).
+### (b)
+Only **D** is re-run. Its downstream tasks (G, H, I, J) had not started, because they wait for D's success (all_success, PDF p. 821), and they run once after the retry. A, B, C, E, F are not re-run.
+D must be:
+- **Idempotent:** re-running with the same input gives the same output, e.g. the same pseudonym for the same patient, overwriting rather than appending (PDF pp. 811, 817).
+- **Atomic:** it either completes fully or leaves nothing (PDF p. 818). A half-finished run must **never leave identifiable patient data** in the output or temporary storage: write to a staging location and publish only on success, like copy-then-delete (PDF p. 818).
+
+> Critical path and slack are the exam method; the PDF covers DAGs, dependencies, retries, idempotency and atomicity.`,
+    },
+    {
+      title: "🎯 T6-N3 · Same DAG with limited workers and an SLA window",
+      marks: 5,
+      question: `Using the QP Q6 DAG (A 20, B 15, C 25, D 10, E 10, F 15, G 20, H 5, I 40, J 10), the run starts at 04:30 and must finish by 06:30.
+(a) Find the end-to-end time with 1 worker, with 2 workers (schedule the longest-remaining-path task first) and with unlimited workers. Which meet the SLA? (3)
+(b) Which tasks would you speed up to finish sooner, and why not the others? (2)`,
+      solution: `### (a)
+- **1 worker:** the sum of all durations = **170 min → 07:20 ✗**.
+- **2 workers** (priority = longest remaining path):
+
+| Time | Worker 1 | Worker 2 |
+|---|---|---|
+| 0–25 | C | A (0–20), then B (20–35) |
+| 25–40 | F | B |
+| 35–45 | | D |
+| 40–50 | E | |
+| 50–70 | G | |
+| 70–75 | H | |
+| 75–115 | I | |
+| 115–125 | J | |
+
+  G must wait for D, E and F. The 95 minutes of work before G can't finish before minute 50 on 2 workers, so the total is **125 min → 06:35 ✗** (5 min late).
+- **Unlimited (or 3) workers:** the critical path = **115 min → 06:25 ✓**.
+### (b)
+Speed up **critical-path tasks**: C, F, G, H, I (40 min, the biggest) or J. Shortening I by 10 min gives 105 min.
+Speeding up A, B, D or E doesn't help, because they have **slack** (10–15 min): they are not on the longest chain.
+*(Exam method; the PDF covers task dependencies and parallel runs, pp. 772, 777.)*`,
+    },
+    {
+      title: "📌 QP Q5 · Retried append doubles rows: revenue inflation and an idempotent fix",
+      marks: 5,
+      qp: 5,
+      pyq: "EC-3 question paper (past week), Q5",
+      question: `A nightly pipeline appends daily purchase files from four marketplaces into a warehouse table. One night a 2,000,000-row file failed after loading 1,200,000 rows; the orchestrator retried and appended all 2,000,000 rows again. Revenue features (spend_30d) are built from this table.
+(a) Compute the rows now present for that day and the inflation of that day's revenue. Assuming spend is uniform across days, estimate the inflation of an average customer's spend_30d, and explain why customers who bought that day are hit much harder. (3)
+(b) Redesign the load step so it is idempotent and can scale to 10× volume during a sale, and explain how to deduplicate when marketplaces resend corrected orders. (2)`,
+      solution: `### (a)
+Rows for that day = 1,200,000 (partial) + 2,000,000 (retry) = **3,200,000** instead of 2,000,000.
+Day's revenue inflation = (3.2 M − 2 M) ÷ 2 M = **+60%** (uniform rows).
+spend_30d covers 30 days, and one day is inflated by 60% → average inflation ≈ 0.6 ÷ 30 = **+2%**.
+Why buyers of that day suffer much more: the extra 1.2 M rows are **exact duplicates of specific orders**. A customer whose order was among the first 1.2 M rows has that purchase counted **twice (+100% of it)**. If it was their only purchase in 30 days, their spend_30d **doubles**. The 2% is an average over everybody, mostly people who weren't affected at all.
+### (b) Idempotent, scalable load
+- **Idempotent:** load each (marketplace, date) **partition** into a staging table, then **atomically replace** that partition, i.e. delete-and-insert or overwrite in one transaction. A retry overwrites instead of appending, so running once equals running many times (PDF pp. 811, 817). Each task does one thing and succeeds or fails completely (atomic, PDF pp. 812, 818).
+- **Scale ×10:** partition by date and marketplace so the 4 marketplaces load **in parallel**; use **bulk loads**, not many small inserts (PDF p. 505); add workers/partitions for the sale.
+- **Resent corrected orders:** **merge (upsert)** on the natural key (marketplace, order_id), keeping the latest version by update time. Delta-style tables support merge/update/delete (PDF p. 737). Keep history with valid_from / valid_to if needed (PDF p. 725).
+- Add a **row-count check** against the file (validation before publishing, PDF pp. 650–651).`,
+    },
+  ],
+
   theory: [
     {
       title: "Design an orchestrated ML workflow",
@@ -721,27 +894,27 @@ export default {
 A DAG with clear dependencies and a trigger, the roles of scheduler/executor/sensor/operators, failure handling (alert, stop, retries), and the missing pieces (logging, monitoring, resources, security).
 
 ### Model answer
-**Why orchestrate:** doing ingest → transform → train → deploy by hand fails on **time, dependencies, compliance (no audit trail) and error recovery** (slide 7).
+**Why orchestrate:** doing ingest → transform → train → deploy by hand fails on **time, dependencies, compliance (no audit trail) and error recovery** (PDF p. 755).
 
 \`\`\`flow
 Sensor: new sales file in S3 or 1 AM schedule -> Ingest sales -> Validate data -> Transform features -> Train model -> Evaluate vs production -> Deploy if better
 Validate data fails -> Alert on-call via Slack -> Stop execution
 \`\`\`
 
-**The DAG (slides 24–26):** nodes are tasks, edges are dependencies; **directed** (clear upstream/downstream) and **acyclic** (no loops, so the run finishes).
+**The DAG (PDF pp. 772–774):** nodes are tasks, edges are dependencies; **directed** (clear upstream/downstream) and **acyclic** (no loops, so the run finishes).
 
-**Components (slides 27–31):**
+**Components (PDF pp. 775–779):**
 - **Trigger:** a **sensor** waits for the new file, or the **scheduler** starts the run at 1 AM.
 - **Operators** implement each task (Python, SQL, S3 copy).
 - **Scheduler** triggers each task once its upstream tasks succeed; **executor** actually runs them.
 - **Retries** handle transient errors (e.g. a network timeout during ingestion); **SLA**: “model must be deployed by 6 AM”, alert if missed.
 - **Logging** records each run (when, parameters, outcome) for debugging and audit.
 
-**When validation fails (slide 45):** downstream tasks don't run (default trigger rule \`all_success\`); an **on_failure_callback** sends an actionable alert (DAG ID, task ID, log URL, cause); the bad data never reaches training.
+**When validation fails (PDF p. 793):** downstream tasks don't run (default trigger rule \`all_success\`); an **on_failure_callback** sends an actionable alert (DAG ID, task ID, log URL, cause); the bad data never reaches training.
 
-**Make it reliable (slides 63–70):** tasks are **idempotent** (re-running the 2025-03-01 load overwrites that day's partition instead of appending duplicates) and **atomic** (write the model to the registry, then switch the pointer). Add the **missing components** (slide 46): logger, continuous monitoring, resource allocation, security.
+**Make it reliable (PDF pp. 811–818):** tasks are **idempotent** (re-running the 2025-03-01 load overwrites that day's partition instead of appending duplicates) and **atomic** (write the model to the registry, then switch the pointer). Add the **missing components** (PDF p. 794): logger, continuous monitoring, resource allocation, security.
 
-**Tool:** Apache Airflow (or Amazon MWAA as managed Airflow), as in the AWS taxi-fare case study (slides 47–50).`,
+**Tool:** Apache Airflow (or Amazon MWAA as managed Airflow), as in the AWS taxi-fare case study (PDF pp. 795–798).`,
     },
     {
       title: "Orchestration vs choreography vs automation",
@@ -749,7 +922,7 @@ Validate data fails -> Alert on-call via Slack -> Stop execution
       question: "Differentiate orchestration from choreography and from automation, with examples. Why is orchestration preferred for data pipelines?",
       solution: `
 ### Model answer
-**Analogy (slide 15):** orchestration is an **orchestra with a conductor**; choreography is a **dance troupe** where each dancer reacts to the others.
+**Analogy (PDF p. 763):** orchestration is an **orchestra with a conductor**; choreography is a **dance troupe** where each dancer reacts to the others.
 
 | | Choreography | Orchestration |
 |---|---|---|
@@ -764,13 +937,13 @@ Validate data fails -> Alert on-call via Slack -> Stop execution
 | Flexibility | Rigid | Adaptable |
 | Integration | One application | Organisation-wide |
 
-**Example (slide 54):** automation resets a password; orchestration runs the whole access request: verify permissions → update directory → notify approver → confirm.
+**Example (PDF p. 802):** automation resets a password; orchestration runs the whole access request: verify permissions → update directory → notify approver → confirm.
 
 \`\`\`flow
 Orchestrator -> Extract job -> Transform job -> Load job -> Quality check -> Report
 \`\`\`
 
-**Why orchestration for data pipelines:** pipelines have many **dependencies**, need **retries, SLAs and audit logs**, must stop bad data (quality gates), and must be observable end to end. A central controller gives one place to see state, re-run failed steps and enforce order, giving **efficiency, reliability, scalability, flexibility and monitoring** (slide 9).`,
+**Why orchestration for data pipelines:** pipelines have many **dependencies**, need **retries, SLAs and audit logs**, must stop bad data (quality gates), and must be observable end to end. A central controller gives one place to see state, re-run failed steps and enforce order, giving **efficiency, reliability, scalability, flexibility and monitoring** (PDF p. 757).`,
     },
     {
       title: "Idempotency and atomicity in pipelines",
@@ -778,10 +951,10 @@ Orchestrator -> Extract job -> Transform job -> Load job -> Quality check -> Rep
       question: "Explain idempotency and atomicity with examples. Why are they called the ‘golden rule’ for orchestrated pipelines, and list other best practices for DAG design.",
       solution: `
 ### Model answer
-**Idempotent** (slides 63, 69): running a task many times has the **same effect as running it once**. A light switch set to ON is idempotent; “increase volume by 1” is not.
+**Idempotent** (PDF pp. 811, 817): running a task many times has the **same effect as running it once**. A light switch set to ON is idempotent; “increase volume by 1” is not.
 *Pipeline example:* a daily load that **overwrites** the partition for 2025-03-01 is idempotent; one that **appends** rows creates duplicates every time it is retried.
 
-**Atomic** (slides 64, 70): a task **either completes fully or fails completely**.
+**Atomic** (PDF pp. 812, 818): a task **either completes fully or fails completely**.
 *Example:* moving a file from staging to processed: **copy first, delete only after the copy succeeds**. Deleting first risks losing the file forever.
 
 **Why the golden rule:** pipelines fail (network timeouts), and orchestrators **retry** automatically. Idempotent + atomic tasks make retries and re-runs **safe**: no duplicates, no corrupted state, faster recovery, no data loss.
@@ -790,7 +963,7 @@ Orchestrator -> Extract job -> Transform job -> Load job -> Quality check -> Rep
 Task fails midway -> Orchestrator retries -> Atomic: no partial output left -> Idempotent: same final result -> Downstream continues safely
 \`\`\`
 
-**Other best practices (slides 61–75):** separate Extract/Transform/Load tasks; **modular, single-purpose DAGs**; descriptive task names; **TaskGroups**; no hard-coded values (variables, connections, templates); avoid casual \`all_done\` trigger rules; informative logs; actionable alerts (\`on_failure_callback\` with DAG/task ID and log URL); DAGs in Git with pytest unit tests and CI checks.`,
+**Other best practices (PDF pp. 809–823):** separate Extract/Transform/Load tasks; **modular, single-purpose DAGs**; descriptive task names; **TaskGroups**; no hard-coded values (variables, connections, templates); avoid casual \`all_done\` trigger rules; informative logs; actionable alerts (\`on_failure_callback\` with DAG/task ID and log URL); DAGs in Git with pytest unit tests and CI checks.`,
     },
     {
       title: "Orchestration as the backbone of DataOps",
@@ -798,32 +971,72 @@ Task fails midway -> Orchestrator retries -> Atomic: no partial output left -> I
       question: "How does workflow orchestration enable DataOps practices such as CI/CD, automation and observability? Illustrate with a nightly ETL example.",
       solution: `
 ### Model answer
-**Orchestration is the bridge (slide 52):** **CI/CD** defines *what should change* (code in Git, tests, deployment); **orchestration** (DAGs, schedules, triggers, dependencies, retries, SLAs, state and metadata) turns it into runs; **automation** *runs things reliably*; **observability** tells *what happened and why*.
+**Orchestration is the bridge (PDF p. 800):** **CI/CD** defines *what should change* (code in Git, tests, deployment); **orchestration** (DAGs, schedules, triggers, dependencies, retries, SLAs, state and metadata) turns it into runs; **automation** *runs things reliably*; **observability** tells *what happened and why*.
 
 \`\`\`flow
 Git commit to DAG -> CI: lint, tests -> Deploy DAG -> Scheduler triggers nightly ETL -> Extract -> Transform -> Quality gate -> Load warehouse -> Logs, lineage, metrics -> Dashboards and alerts
 \`\`\`
 
-- **CI/CD for data (slides 55–56):** organisations run hundreds of pipelines across edge, on-premises and multiple clouds; the orchestrator triggers jobs, enforces dependencies, tracks what has run and what remains, and keeps audit traces.
-- **Automation (slides 53–54):** chains automated tasks through shared triggers and data so the process runs end to end.
-- **Observability (slides 57–58):** for a multi-hour nightly ETL, traditional monitoring only says each service is up; orchestration observability follows the whole run, distinguishes a **retried transient error** from a **halting error**, enables **root-cause analysis**, **proactive alerts** before SLA breaches, and **quality gates** that stop bad data moving downstream.
+- **CI/CD for data (PDF pp. 803–804):** organisations run hundreds of pipelines across edge, on-premises and multiple clouds; the orchestrator triggers jobs, enforces dependencies, tracks what has run and what remains, and keeps audit traces.
+- **Automation (PDF pp. 801–802):** chains automated tasks through shared triggers and data so the process runs end to end.
+- **Observability (PDF pp. 805–806):** for a multi-hour nightly ETL, traditional monitoring only says each service is up; orchestration observability follows the whole run, distinguishes a **retried transient error** from a **halting error**, enables **root-cause analysis**, **proactive alerts** before SLA breaches, and **quality gates** that stop bad data moving downstream.
 
 **Result:** faster, safer changes; fewer data incidents; auditable runs.`,
+    },
+    {
+      title: "🎯 Topic 6 model answer: DAG for ingest → process → train, and benefits of DAGs",
+      marks: 5,
+      question: "Task A: ingest data. Task B: process the ingested data. Task C: train a model on the processed data. Construct the DAG and explain the benefits of DAGs to manage and automate such workflows.",
+      solution: `### What the examiner wants
+State the assumption for Task C, draw the DAG with a trigger and failure path, define DAG, name the components, then the benefits.
+### Model answer
+**Assumption:** Task C = model training (as in the PDF's workflow, pp. 792–793). If C is instead *load to warehouse/feature store*, the DAG is the same shape.
+
+\`\`\`flow
+Schedule or sensor -> A: Ingest data -> B: Process: validate, clean, transform -> C: Train model -> Evaluate and deploy if better
+B: Process: validate, clean, transform -> On validation failure: alert and stop
+\`\`\`
+
+**DAG** (PDF pp. 772–774): **directed**, so tasks are upstream/downstream with a clear flow; **acyclic**, so there are no circular dependencies and the run always ends. Nodes are tasks; edges are dependencies (A → B → C).
+
+**Components** (PDF pp. 775–779):
+- tasks/operators;
+- a **sensor** waits for the new file;
+- the **scheduler** triggers a task when its dependencies are complete;
+- the **executor** runs it;
+- **logging**, **SLAs** and **retries**.
+
+**Design rules** (PDF pp. 811–812, 821):
+- each task is **atomic** and **idempotent**, so a retried task gives the same result;
+- B runs only on A's success (all_success).
+
+**Benefits.**
+1. **Correct order and automation:** no human runs the scripts; triggers and dependencies handle it (PDF p. 801).
+2. **Parallelism:** independent ingestions run together, so the run is shorter (e.g. 105 vs 160 min).
+3. **Failure handling:** retries for transient errors, stop and alert on bad data, re-run only the failed task (PDF pp. 779, 793).
+4. **Observability:** logs, SLAs, saved state, end-to-end visibility and root-cause analysis (PDF pp. 781, 805–806).
+5. **Reproducibility and CI/CD:** DAGs in version control and tested (PDF p. 815).
+
+**Trade-off.** An orchestrator must be run and maintained, and DAGs should stay focused and single-purpose (PDF p. 819).`,
     },
   ],
 
   quiz: [
-    { q: "Which is NOT one of the four problems of manual pipelines listed in the lecture?", options: ["Dependencies", "Compliance gaps", "Error recovery", "Too many dashboards"], answer: 3, why: "Time, dependencies, compliance, error recovery (slide 7)." },
-    { q: "A central controller invoking each service and collecting replies is:", options: ["Choreography", "Orchestration", "Automation", "Replication"], answer: 1, why: "Slide 16." },
-    { q: "Resetting a user's password automatically is an example of:", options: ["Orchestration", "Automation", "Choreography", "Lineage"], answer: 1, why: "A single repetitive task (slide 54)." },
-    { q: "Why must a pipeline graph be acyclic?", options: ["To run faster", "Otherwise it could loop forever and never finish", "To use less memory", "Because tasks can't run in parallel"], answer: 1, why: "Slide 26." },
-    { q: "In Airflow, a task that only waits for a file to arrive is a:", options: ["Executor", "Sensor", "Scheduler", "TaskGroup"], answer: 1, why: "Slide 28." },
-    { q: "Which component triggers task instances once their dependencies are complete?", options: ["Executor", "Scheduler", "Operator", "Logger"], answer: 1, why: "Slide 30." },
-    { q: "Which tool emphasises type-safe pipelines, data quality and lineage?", options: ["Dagster", "Argo", "Luigi", "Oozie"], answer: 0, why: "Slide 39." },
-    { q: "A container-native workflow engine running on Kubernetes is:", options: ["Airflow", "Argo Workflows", "Prefect", "Dagster"], answer: 1, why: "Slide 40." },
-    { q: "Which is the ‘golden rule’ for reliable Airflow tasks?", options: ["Use all_done everywhere", "Make tasks idempotent and atomic", "Put everything in one DAG", "Hard-code paths"], answer: 1, why: "Slides 69–70." },
-    { q: "Moving a file atomically means:", options: ["Delete from staging, then copy", "Copy to processed, then delete from staging only if the copy succeeded", "Copy twice", "Rename randomly"], answer: 1, why: "Slide 70." },
-    { q: "Why is a casual `all_done` trigger rule dangerous?", options: ["It never runs", "A cleanup task may run and delete data even after a failure", "It slows the scheduler", "It disables retries"], answer: 1, why: "Slide 73." },
-    { q: "In the lecture's workflow, what happens if validation fails?", options: ["Training continues", "An alert is sent and execution stops", "Data is deleted", "The model is deployed anyway"], answer: 1, why: "Slides 44–45." },
+    { q: "Which is NOT one of the four problems of manual pipelines listed in the lecture?", options: ["Dependencies", "Compliance gaps", "Error recovery", "Too many dashboards"], answer: 3, why: "Time, dependencies, compliance, error recovery (PDF p. 755)." },
+    { q: "A central controller invoking each service and collecting replies is:", options: ["Choreography", "Orchestration", "Automation", "Replication"], answer: 1, why: "PDF p. 764." },
+    { q: "Resetting a user's password automatically is an example of:", options: ["Orchestration", "Automation", "Choreography", "Lineage"], answer: 1, why: "A single repetitive task (PDF p. 802)." },
+    { q: "Why must a pipeline graph be acyclic?", options: ["To run faster", "Otherwise it could loop forever and never finish", "To use less memory", "Because tasks can't run in parallel"], answer: 1, why: "PDF p. 774." },
+    { q: "In Airflow, a task that only waits for a file to arrive is a:", options: ["Executor", "Sensor", "Scheduler", "TaskGroup"], answer: 1, why: "PDF p. 776." },
+    { q: "Which component triggers task instances once their dependencies are complete?", options: ["Executor", "Scheduler", "Operator", "Logger"], answer: 1, why: "PDF p. 778." },
+    { q: "Which tool emphasises type-safe pipelines, data quality and lineage?", options: ["Dagster", "Argo", "Luigi", "Oozie"], answer: 0, why: "PDF p. 787." },
+    { q: "A container-native workflow engine running on Kubernetes is:", options: ["Airflow", "Argo Workflows", "Prefect", "Dagster"], answer: 1, why: "PDF p. 788." },
+    { q: "Which is the ‘golden rule’ for reliable Airflow tasks?", options: ["Use all_done everywhere", "Make tasks idempotent and atomic", "Put everything in one DAG", "Hard-code paths"], answer: 1, why: "PDF pp. 817–818." },
+    { q: "Moving a file atomically means:", options: ["Delete from staging, then copy", "Copy to processed, then delete from staging only if the copy succeeded", "Copy twice", "Rename randomly"], answer: 1, why: "PDF p. 818." },
+    { q: "Why is a casual `all_done` trigger rule dangerous?", options: ["It never runs", "A cleanup task may run and delete data even after a failure", "It slows the scheduler", "It disables retries"], answer: 1, why: "PDF p. 821." },
+    { q: "In the lecture's workflow, what happens if validation fails?", options: ["Training continues", "An alert is sent and execution stops", "Data is deleted", "The model is deployed anyway"], answer: 1, why: "PDF pp. 792–793." },
+    { topic: "Topic 6", type: "num", q: "A1 30, A2 25, A3 45 min run in parallel, then B 20, then C 40. Minimum end-to-end time (min)?", answer: 105, tol: 0.01, why: "max(30, 25, 45) + 20 + 40 = 105." },
+    { topic: "Topic 6", type: "num", q: "QP Q6 DAG: minimum end-to-end time with unlimited workers (min)?", answer: 115, tol: 0.01, why: "Critical path C → F → G → H → I → J = 115." },
+    { topic: "Topic 6", q: "Adding 'D depends on H' when H depends (via G) on D creates…", options: ["a faster DAG", "a cycle, so the DAG is rejected", "a sensor", "an idempotent task"], answer: 1, why: "DAGs must be acyclic (PDF p. 773).", wrong: ["No.", null, "No.", "No."] },
+    { topic: "Topic 6", type: "num", q: "QP Q5: rows present for the failed day after the retried append?", answer: 3200000, tol: 1, why: "1,200,000 + 2,000,000." },
   ],
 };

@@ -4,7 +4,7 @@
 
 export default {
   title: "Data Architectures",
-  source: "L3-Data Architectures.pptx · 50 slides",
+  source: "Consolidated exam PDF (Final Curated Watermark DMML.pdf) pp. 89–140 · all page numbers on this page are PDF pages",
   overview:
     "A data architecture is the **blueprint** for how an organisation's data flows from its sources to the people and models that use it. The slides classify architectures along **four questions**: **who controls** the data (centralisation), **where** it lives (warehouse, mart, lake, lakehouse), **who owns and governs** it in a large organisation (data mesh, data fabric), and **how** it's processed (batch and stream: Lambda, Kappa). We finish with the general big-data architecture. Running example: a **global bank** with subsidiaries in India, the UK and Singapore, which is exactly the situation of the previous paper's architecture question (**PYQ Q3**).",
 
@@ -12,7 +12,7 @@ export default {
     {
       id: "intro",
       heading: "Lesson 1: What is data architecture, and why do we need one?",
-      slides: "3–6",
+      slides: "91–94",
       blocks: [
         {
           type: "p",
@@ -20,7 +20,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Three definitions (slides 3–4)**, each adding something:",
+          text: "**Three definitions (PDF pp. 91–92)**, each adding something:",
         },
         {
           type: "list",
@@ -32,11 +32,11 @@ export default {
         },
         {
           type: "p",
-          text: "**Why it matters (slide 5).** Requirements change quickly and new tools appear almost daily. A good architecture helps you **understand the business goals**, **translate them into designs**, and **know the trade-offs** at every stage: source → ingestion → storage → transformation → serving. The slides' summary: *successful data engineering is built on a rock-solid architecture.*",
+          text: "**Why it matters (PDF p. 93).** Requirements change quickly and new tools appear almost daily. A good architecture helps you **understand the business goals**, **translate them into designs**, and **know the trade-offs** at every stage: source → ingestion → storage → transformation → serving. The slides' summary: *successful data engineering is built on a rock-solid architecture.*",
         },
         {
           type: "table",
-          caption: "Two sides of architecture (slide 6)",
+          caption: "Two sides of architecture (PDF p. 94)",
           head: ["", "Operational architecture", "Technical architecture"],
           rows: [
             ["Describes", "**What** needs to happen: people, processes, technology", "**How** it will happen"],
@@ -48,7 +48,7 @@ export default {
     {
       id: "central",
       heading: "Lesson 2: Who controls the data? Centralised, decentralised or hybrid",
-      slides: "7–12",
+      slides: "95–100",
       blocks: [
         {
           type: "p",
@@ -56,15 +56,15 @@ export default {
         },
         {
           type: "p",
-          text: "**Centralised (slides 8–9).** A **single point of control**. Data flows from authoritative sources into **one intelligent landing area**, then **one aggregation layer** across all business units, feeding **simplified enterprise reporting**. Like a head office that insists every branch sends its paperwork to one central registry. **Good for:** governance, auditing, consistent reporting, one version of the truth. **Risks:** the central team becomes a **bottleneck**, it's slower to adapt, and it's a **single point of failure**. **Typical of highly regulated industries: banking and healthcare.**",
+          text: "**Centralised (PDF pp. 96–97).** A **single point of control**. Data flows from authoritative sources into **one intelligent landing area**, then **one aggregation layer** across all business units, feeding **simplified enterprise reporting**. Like a head office that insists every branch sends its paperwork to one central registry. **Good for:** governance, auditing, consistent reporting, one version of the truth. **Risks:** the central team becomes a **bottleneck**, it's slower to adapt, and it's a **single point of failure**. **Typical of highly regulated industries: banking and healthcare.**",
         },
         {
           type: "p",
-          text: "**Decentralised (slide 10).** **Each business unit organises its data front to back** in its own silo: its own sources, aggregation and BU-level reporting. Separate platforms then aggregate across units for enterprise reporting. **Good for:** autonomy and fitting each unit's diverse customers and core systems. **Risks:** duplicated data, **inconsistent definitions** (is a “customer” an account or a person?), and a hard-to-assemble enterprise view. **Typical of insurance**, where master data and domain data are decentralised.",
+          text: "**Decentralised (PDF p. 98).** **Each business unit organises its data front to back** in its own silo: its own sources, aggregation and BU-level reporting. Separate platforms then aggregate across units for enterprise reporting. **Good for:** autonomy and fitting each unit's diverse customers and core systems. **Risks:** duplicated data, **inconsistent definitions** (is a “customer” an account or a person?), and a hard-to-assemble enterprise view. **Typical of insurance**, where master data and domain data are decentralised.",
         },
         {
           type: "p",
-          text: "**Hybrid (slides 11–12).** Data and platforms are organised **by data domain** (customers, accounts, payments, risk), with **single golden sources** and **no duplication across domains**. Central standards and master data, plus domain-level agility. **Good for:** balance, and handling rapidly updated data streams. **Cost:** more coordination and design complexity. **Typical of telecom:** centralised master data management plus federated storage by domain.",
+          text: "**Hybrid (PDF pp. 99–100).** Data and platforms are organised **by data domain** (customers, accounts, payments, risk), with **single golden sources** and **no duplication across domains**. Central standards and master data, plus domain-level agility. **Good for:** balance, and handling rapidly updated data streams. **Cost:** more coordination and design complexity. **Typical of telecom:** centralised master data management plus federated storage by domain.",
         },
         { type: "diagram", name: "d3-central" },
         {
@@ -89,11 +89,11 @@ export default {
     {
       id: "warehouse",
       heading: "Lesson 3: Where should analytical data live? Warehouses, schemas and marts",
-      slides: "13–19",
+      slides: "101–107",
       blocks: [
         {
           type: "p",
-          text: "**Data warehouse (slides 13–14).** Data is extracted from operational systems, transformed into a **defined structure** (ETL), and loaded for **business analytics**. The structure is a **schema** built from two kinds of table:",
+          text: "**Data warehouse (PDF pp. 101–102).** Data is extracted from operational systems, transformed into a **defined structure** (ETL), and loaded for **business analytics**. The structure is a **schema** built from two kinds of table:",
         },
         {
           type: "list",
@@ -108,7 +108,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Star vs snowflake (slides 15–17).** Two ways to arrange the dimensions around the fact table:",
+          text: "**Star vs snowflake (PDF pp. 103–105).** Two ways to arrange the dimensions around the fact table:",
         },
         {
           type: "table",
@@ -123,14 +123,14 @@ export default {
         { type: "diagram", name: "d3-starsnow" },
         {
           type: "p",
-          text: "**Data mart (slides 18–19).** A **smaller, refined subset of the warehouse** for one department or line of business: HR recruitment, IT tickets, the credit-card division. Why? Querying the whole warehouse for one team's needs is slow and complicated. A mart adds a transformation stage with **pre-joined and pre-aggregated** data, which **greatly speeds up** that team's complex joins and aggregations.",
+          text: "**Data mart (PDF pp. 106–107).** A **smaller, refined subset of the warehouse** for one department or line of business: HR recruitment, IT tickets, the credit-card division. Why? Querying the whole warehouse for one team's needs is slow and complicated. A mart adds a transformation stage with **pre-joined and pre-aggregated** data, which **greatly speeds up** that team's complex joins and aggregations.",
         },
       ],
     },
     {
       id: "lake",
       heading: "Lesson 4: What about raw, messy data? Lakes and lakehouses",
-      slides: "20–24",
+      slides: "108–112",
       blocks: [
         {
           type: "p",
@@ -138,17 +138,17 @@ export default {
         },
         {
           type: "p",
-          text: "**Data lake (slides 20–22).** Used with **ELT**: load raw data **as it is**, and transform it later depending on its format and purpose. Storage is **near-limitless and cheap**, holds **any size and type** of data, and compute is spun up only when needed.",
+          text: "**Data lake (PDF pp. 108–110).** Used with **ELT**: load raw data **as it is**, and transform it later depending on its format and purpose. Storage is **near-limitless and cheap**, holds **any size and type** of data, and compute is spun up only when needed.",
         },
         {
           type: "callout",
           kind: "warn",
-          title: "How lakes go wrong (slide 23)",
+          title: "How lakes go wrong (PDF p. 111)",
           text: "Without discipline, a lake becomes a **data swamp**: a dumping ground nobody can navigate. It fills with **dark data** (collected but never used) and **WORN data** (Write Once, Read Never). It grows unmanageable, which has happened even at Facebook and Netflix. The root cause is no schema, no metadata, no ownership.",
         },
         {
           type: "p",
-          text: "**Data lakehouse (slide 24, from Databricks).** Keep the lake's cheap object storage, but add the warehouse's **controls, data management and structures** on top: tables with schemas, **ACID transactions** (Atomicity, Consistency, Isolation, Durability: updates happen fully or not at all, and readers never see half-written data), and support for **multiple query engines**. One copy of the data serves both BI dashboards and ML.",
+          text: "**Data lakehouse (PDF p. 112, from Databricks).** Keep the lake's cheap object storage, but add the warehouse's **controls, data management and structures** on top: tables with schemas, **ACID transactions** (Atomicity, Consistency, Isolation, Durability: updates happen fully or not at all, and readers never see half-written data), and support for **multiple query engines**. One copy of the data serves both BI dashboards and ML.",
         },
         {
           type: "table",
@@ -162,12 +162,18 @@ export default {
             ["Best for", "BI, reporting", "ML, exploration, raw archive", "BI and ML on one copy"],
           ],
         },
+        {
+          type: "callout",
+          kind: "tip",
+          title: "📌 Asked in the EC-3 paper (Q3): score lake vs warehouse vs lakehouse",
+          text: "The past-week paper asked for a **0/1/2 scoring matrix** of data lake, data warehouse and lakehouse against five hospital requirements, then how a **deletion** works in an open table format while still answering an **audit** question. Full worked answer: ✍️ Solved Questions → *QP Q3*. Key pages: warehouse p. 102, lake pp. 110–111, lakehouse (ACID, many engines) p. 112, Delta Lake (versioning, audit trails, delete/merge) p. 737, medallion layers pp. 686–688, DPDPA erasure p. 1259.",
+        },
       ],
     },
     {
       id: "gov",
       heading: "Lesson 5: Who owns the data in a big organisation? Data mesh and data fabric",
-      slides: "25–28",
+      slides: "113–116",
       blocks: [
         {
           type: "p",
@@ -175,7 +181,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Data mesh (Zhamak Dehghani, slides 25–26)** is an **organisational** idea: **decentralise** the monolithic central platform. Instead of every domain pushing its data into a central lake for a central team to clean, **each domain owns, hosts and serves its own data as a product**. Four principles:",
+          text: "**Data mesh (Zhamak Dehghani, PDF pp. 113–114)** is an **organisational** idea: **decentralise** the monolithic central platform. Instead of every domain pushing its data into a central lake for a central team to clean, **each domain owns, hosts and serves its own data as a product**. Four principles:",
         },
         {
           type: "list",
@@ -193,7 +199,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Data fabric (slides 27–28)** is a **technology** idea: a **unified data layer** that connects all the organisation's stores (lakes, warehouses, databases, SaaS apps) through APIs, CDC (Change Data Capture) and **data virtualisation**, so users can query across them as if they were one. Features: unified access, seamless integration and orchestration, security/governance/compliance, scalability, real-time insight, multi-cloud. *Example:* a **360° customer view** combining Salesforce sales data, data-lake transactions and social-media sentiment via APIs.",
+          text: "**Data fabric (PDF pp. 115–116)** is a **technology** idea: a **unified data layer** that connects all the organisation's stores (lakes, warehouses, databases, SaaS apps) through APIs, CDC (Change Data Capture) and **data virtualisation**, so users can query across them as if they were one. Features: unified access, seamless integration and orchestration, security/governance/compliance, scalability, real-time insight, multi-cloud. *Example:* a **360° customer view** combining Salesforce sales data, data-lake transactions and social-media sentiment via APIs.",
         },
         {
           type: "callout",
@@ -207,15 +213,15 @@ export default {
     {
       id: "proc",
       heading: "Lesson 6: How do we process both history and live data? Lambda and Kappa",
-      slides: "29–32, 43–50",
+      slides: "117–120, 131–138",
       blocks: [
         {
           type: "p",
-          text: "**The motivating problem (slide 29): fraud at our bank.** The bank needs two things from the same transactions: **batch analysis** of months of history to discover fraud patterns and produce reports, and **real-time alerts** on each new card swipe within milliseconds. Batch is accurate but slow; streaming is fast but sees only recent data. How do we get both?",
+          text: "**The motivating problem (PDF p. 117): fraud at our bank.** The bank needs two things from the same transactions: **batch analysis** of months of history to discover fraud patterns and produce reports, and **real-time alerts** on each new card swipe within milliseconds. Batch is accurate but slow; streaming is fast but sees only recent data. How do we get both?",
         },
         {
           type: "p",
-          text: "**Lambda architecture (slides 30–31, 43–46).** Send every incoming event, kept in an **immutable, append-only** store, down **two paths**:",
+          text: "**Lambda architecture (PDF pp. 118–119, 131–134).** Send every incoming event, kept in an **immutable, append-only** store, down **two paths**:",
         },
         {
           type: "list",
@@ -231,7 +237,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Kappa architecture (Jay Kreps, slides 32, 47–50)** asks: *why not treat everything as a stream?* Keep one **unified, immutable, ordered log** of events (e.g. in Kafka), and process it with a **single stream-processing** codebase. To recompute history (after fixing a bug, say), simply **replay the log from the start** through the new code.",
+          text: "**Kappa architecture (Jay Kreps, PDF pp. 120, 135–138)** asks: *why not treat everything as a stream?* Keep one **unified, immutable, ordered log** of events (e.g. in Kafka), and process it with a **single stream-processing** codebase. To recompute history (after fixing a bug, say), simply **replay the log from the start** through the new code.",
         },
         { type: "diagram", name: "d3-lambda" },
         {
@@ -245,16 +251,22 @@ export default {
             ["For ML", "Batch layer trains on full history; speed layer serves real-time inference", "Same logic for history and live data; supports **online learning**"],
           ],
         },
+        {
+          type: "callout",
+          kind: "tip",
+          title: "📌 Asked in the EC-3 paper (Q4): correcting 9 days of bad sensor data in Lambda vs Kappa",
+          text: "Expect a **numerical**: affected messages = sensors × messages/s × 86,400 × days; replay time = messages ÷ replay rate; then check **log retention** (Kappa can replay only what the log still holds). Worked answer: ✍️ Solved Questions → *QP Q4*. Key pages: Lambda pp. 118–119, 133–135; Kappa pp. 120, 136–138; retention & replay pp. 263, 512, 514.",
+        },
       ],
     },
     {
       id: "bigdata",
       heading: "Lesson 7: What does a complete big-data architecture look like?",
-      slides: "33–42",
+      slides: "121–130",
       blocks: [
         {
           type: "p",
-          text: "**Big data (slides 33–35)** means datasets so large or complex that traditional systems can't handle them: terabytes to petabytes. Compare: **traditional data** is structured, relational, analysed with SQL and statistics, and predictable in size. **Big data** mixes structured, semi-structured and unstructured data, needs ML and data mining, and must be processed in a **distributed** way across many machines. It's described by the **5 Vs**:",
+          text: "**Big data (PDF pp. 121–123)** means datasets so large or complex that traditional systems can't handle them: terabytes to petabytes. Compare: **traditional data** is structured, relational, analysed with SQL and statistics, and predictable in size. **Big data** mixes structured, semi-structured and unstructured data, needs ML and data mining, and must be processed in a **distributed** way across many machines. It's described by the **5 Vs**:",
         },
         {
           type: "list",
@@ -268,7 +280,7 @@ export default {
         },
         {
           type: "p",
-          text: "**The generic architecture (slides 36–38)** has these building blocks:",
+          text: "**The generic architecture (PDF pp. 124–126)** has these building blocks:",
         },
         {
           type: "p",
@@ -276,7 +288,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Benefits and challenges (slides 39–41)",
+          caption: "Benefits and challenges (PDF pp. 127–129)",
           head: ["Benefits", "Challenges"],
           rows: [
             ["**Technology choices:** many open-source and vendor options", "**Complexity:** many moving parts, hard to build, test and debug"],
@@ -287,7 +299,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Workloads it supports (slide 42):** batch processing of **data at rest**, real-time processing of **data in motion**, interactive exploration, and predictive analytics/ML. **Use it when** volumes are too large for a traditional database, unstructured data must be transformed for analysis, or unbounded streams need low-latency processing.",
+          text: "**Workloads it supports (PDF p. 130):** batch processing of **data at rest**, real-time processing of **data in motion**, interactive exploration, and predictive analytics/ML. **Use it when** volumes are too large for a traditional database, unstructured data must be transformed for analysis, or unbounded streams need low-latency processing.",
         },
         {
           type: "callout",
@@ -429,6 +441,57 @@ export default {
     "For mesh vs fabric: mesh = *organisational decentralisation*, fabric = *technical integration layer*.",
   ],
 
+  problems: [
+    {
+      title: "📌 QP Q3 · Hospital platform: lake vs warehouse vs lakehouse, and deletion vs audit",
+      marks: 5,
+      qp: 3,
+      pyq: "EC-3 question paper (past week), Q3",
+      question: `A hospital chain wants one data platform for analytics and ML. R1: 40 TB of medical images (DICOM) and 2 TB of structured EHR tables. R2: BI dashboards with sub-second response on aggregated tables. R3: data scientists train models in Python/Spark on images and tables together. R4: regulators can ask "exactly which data did model v7 see on 1 June?". R5: patients can request deletion of their personal data under the DPDP Act.
+(a) Build a scoring matrix (0 = poor, 1 = partial, 2 = good) for Data Lake, Data Warehouse and Lakehouse against R1–R5, justify each score briefly, and recommend an architecture. (3)
+(b) R4 and R5 appear to conflict. Explain how a deletion works in an open table format (Delta Lake / Apache Iceberg) and how you would satisfy both the audit and the deletion requirements. (2)`,
+      solution: `### (a) Scoring matrix
+| Req. | Data Lake | Data Warehouse | Lakehouse |
+|---|---|---|---|
+| R1 40 TB images + 2 TB tables | **2**: any type and size, cheap storage (PDF p. 110) | **0**: structured, transformed data only (p. 102) | **2**: object storage for all types (p. 112) |
+| R2 sub-second BI on aggregates | **0**: no structure; swamp risk (p. 111) | **2**: built for business analytics (p. 102) | **1**: Gold-layer read-optimised tables (p. 688); sub-second needs a fast serving engine |
+| R3 Python/Spark on images + tables | **2**: spin up clusters with favourite tools (p. 110) | **0**: SQL on tables; no images | **2**: supports a variety of query/transformation engines (p. 112) |
+| R4 "which data did v7 see?" | **0**: files overwritten, no versions | **1**: possible with valid_from/valid_to history (p. 725), not for images | **2**: table versioning → rollbacks, audit trails, reproducible experiments (Delta, p. 737) |
+| R5 delete a patient's data | **0**: hard to find and delete in raw files; WORN (p. 111) | **2**: row-level delete | **2**: ACID delete/merge/update (pp. 112, 737) |
+| **Total** | **4** | **5** | **9** |
+
+**Recommendation: lakehouse** with a medallion layout. **Bronze**: raw DICOM + EHR with load metadata (p. 687). **Silver**: cleaned, de-identified. **Gold**: aggregated, read-optimised tables for BI (p. 688), served by a fast SQL engine for R2.
+### (b) Deletion in an open table format vs audit
+> ⚠️ Delta/Iceberg internals are **not in the PDF** (it covers Delta's versioning, audit trails and delete support, p. 737). Steps below are the exam method.
+- **How a DELETE works:** the engine writes **new data files without the patient's rows** and commits a **new table version** in an ACID transaction. Older versions still point to the old files, so **time travel can still show the data** until those old versions are **expired and their files physically removed** after the retention period.
+- **Satisfying R4 without keeping the personal data:**
+  1. At training time, store a **manifest/lineage record** for model v7: table version, row keys (pseudonymous IDs), feature statistics, code version (lineage, PDF pp. 744–746).
+  2. **Pseudonymise** patient identifiers at ingestion (PDF pp. 1285–1286).
+- **Satisfying R5:** on a deletion request, DELETE the rows, **expire the old versions** that contain them, and log the deletion in the audit trail. The audit can then truthfully say *"v7 used table version 42; patient P123's records were in it and were erased on <date> under DPDPA"* (right to erasure, PDF p. 1259).
+- If a regulator investigation is open, the DPDPA exemptions for legal claims and regulatory functions may allow retention (PDF p. 1260).`,
+    },
+    {
+      title: "📌 QP Q4 · Smart-traffic sensors: fixing 9 days of mph data in Lambda vs Kappa",
+      marks: 5,
+      qp: 4,
+      pyq: "EC-3 question paper (past week), Q4",
+      question: `12,000 road sensors each send 1 speed reading per second. Uses: adaptive signal control within 2 seconds; monthly congestion reports; monthly retraining of a congestion-prediction model. A firmware update caused 9 days of readings to be reported in mph instead of km/h. The Kafka log has 7-day retention, and a replay job processes 200,000 messages/s.
+(a) Describe how the correction is performed in a Lambda and in a Kappa architecture. Compute the number of affected messages and the replay time. Is Kappa reprocessing possible with the current retention? (3)
+(b) Recommend an architecture for this city (state any changes needed) and one cost of your recommendation. (2)`,
+      solution: `### (a) The correction
+- **Lambda:** the **batch layer** keeps all raw data immutably (cold path, PDF pp. 133–134). Fix the conversion (× 1.609) in **both** code paths. **Recompute the batch views** for the 9 days from the master dataset; the speed layer is correct going forward, and the serving layer merges the two (PDF p. 119). Downside: the logic lives in two places (PDF p. 137).
+- **Kappa:** one stream path (PDF pp. 120, 136). Fix the stream job, **replay the log** from the start of the bad period into a new output table, then switch readers to it.
+
+### Numbers
+Affected messages = 12,000 × 1 msg/s × 86,400 s/day × 9 days = **9,331,200,000**.
+Replay time = 9,331,200,000 ÷ 200,000 = 46,656 s = **12.96 hours**.
+Retention is **7 days < 9 days**, so the first 2 days (12,000 × 86,400 × 2 = **2,073,600,000** messages) are already gone from Kafka. **A full Kappa replay is not possible.** Only the last 7 days (7,257,600,000 messages, 10.08 h) can be replayed (retention and replay, PDF pp. 263, 512, 514).
+### (b) Recommendation
+**Kappa** for the 2-second signal control (one code path, low latency), **plus a raw archive** of every event in object storage / a lake (bronze, PDF p. 687), or **longer Kafka retention (≥ 35 days)**. Then any month can be replayed, and the monthly reports and retraining run as batch jobs on the archive (batch for training, stream for serving, PDF p. 1148).
+**Cost:** storage. At about 200 bytes per reading, 30 days = 12,000 × 86,400 × 30 × 200 B ≈ **6.2 TB**, plus the compute for replays. *(The message size is an assumption.)*`,
+    },
+  ],
+
   theory: [
     {
       title: "Designing a global organisation's data architecture by centralisation",
@@ -441,7 +504,7 @@ export default {
 It says **apply**, so don't just define the three models. Compare them on the three criteria the question names (**integration, security, performance**), recommend one for *this* organisation with reasons (data residency, group reporting, local agility), and sketch the design with a diagram (Lesson 2).
 
 ### Model answer
-**1. The three options (slides 9–12)**
+**1. The three options (PDF pp. 97–100)**
 - **Centralised:** a single point of control. Authoritative sources → one landing area → one aggregation layer → enterprise reporting. Typical in regulated banking and healthcare.
 - **Decentralised:** each subsidiary/BU owns its sources, aggregation and reporting; enterprise platforms aggregate across BUs. Typical in insurance.
 - **Hybrid:** organised by **data domain**, with **single golden sources** and no duplication across domains. Typical in telecom (centralised MDM + federated domain storage).
@@ -666,5 +729,8 @@ Every big-data system is some arrangement of the same blocks: land the data, pro
     { q: "Main drawback of Lambda architecture:", options: ["No real-time", "Duplicate logic in two codebases", "No batch accuracy", "Can't scale"], answer: 1, why: "Batch and speed layers use different frameworks with duplicated logic." },
     { q: "In Lambda, the speed layer is also called the:", options: ["Cold path", "Hot path", "Serving path", "Replay path"], answer: 1, why: "Hot path = low latency." },
     { q: "Data fabric mainly provides:", options: ["Domain ownership", "A unified integration/access layer via APIs, CDC and virtualisation", "Star schemas", "A batch layer"], answer: 1, why: "A technology layer unifying heterogeneous stores." },
+    { topic: "QP practice", type: "num", q: "12,000 sensors × 1 msg/s for 9 days. Affected messages (in billions, 2 decimals)?", answer: 9.33, tol: 0.01, why: "12,000 × 86,400 × 9 = 9,331,200,000." },
+    { topic: "QP practice", type: "num", q: "9,331,200,000 messages replayed at 200,000/s. Hours?", answer: 12.96, tol: 0.01, why: "46,656 s ÷ 3,600." },
+    { topic: "QP practice", q: "Kafka keeps 7 days; the bad data spans 9 days. Kappa replay of all 9 days is…", options: ["possible", "not possible: the first 2 days are gone", "possible only in Lambda", "irrelevant"], answer: 1, why: "Replay works only within retention (PDF pp. 512, 514).", wrong: ["No.", null, "Lambda uses its batch store, not the log.", "No."] },
   ],
 };

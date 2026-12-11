@@ -4,7 +4,7 @@
 
 export default {
   title: "Modern Data Infrastructure & DataOps",
-  source: "L5-Modern Data Infrastructure and DataOps.pptx · 97 slides",
+  source: "Consolidated exam PDF (Final Curated Watermark DMML.pdf) pp. 221–319 · all page numbers on this page are PDF pages",
   overview:
     "Lecture 4 described pipelines. This lecture looks at the **infrastructure underneath**: the machinery for getting data in, storing it, and serving it back out, plus the practices (DataOps, CI/CD/CT) that keep it running. We'll ask: **how** does data get in and get shaped? **Where** does it physically live, and why are there so many kinds of storage? **How** is it served back to people, apps and models? **What** does an ML team need on top? And **how** do we automate, secure and monitor it all? This lecture **wasn't examined last time**, so expect a question from it. Running example: a food-delivery company (DoorDash, whose case study ends the lecture, or Swiggy in India) predicting delivery times.",
 
@@ -12,7 +12,7 @@ export default {
     {
       id: "flow",
       heading: "Lesson 1: The data engineering lifecycle, and what changed",
-      slides: "4–5",
+      slides: "224–225",
       blocks: [
         {
           type: "p",
@@ -28,18 +28,18 @@ export default {
         },
         {
           type: "p",
-          text: "**What changed in the last two decades (slide 5)?** Three things made modern infrastructure possible: **public clouds** (AWS, Google Cloud, Azure) made building and deploying easy; **storage became cheap**; and **highly scalable columnar databases** (Redshift, Snowflake, BigQuery) appeared. Together these gave us the modern cloud warehouse and the **data lake**.",
+          text: "**What changed in the last two decades (PDF p. 225)?** Three things made modern infrastructure possible: **public clouds** (AWS, Google Cloud, Azure) made building and deploying easy; **storage became cheap**; and **highly scalable columnar databases** (Redshift, Snowflake, BigQuery) appeared. Together these gave us the modern cloud warehouse and the **data lake**.",
         },
       ],
     },
     {
       id: "ingest",
       heading: "Lesson 2: How does data get in and get shaped? Ingestion, transformation, orchestration",
-      slides: "6–15",
+      slides: "226–235",
       blocks: [
         {
           type: "p",
-          text: "**Sources (slides 6–8).** The slide's example: an e-commerce firm combines its **PostgreSQL shopping-cart database** with **Google Analytics** web data to understand what customers do before they buy. Most organisations have **dozens to hundreds** of sources, internal and third-party. So the data engineer's first question is always: ***how* do we get the data, and in *what form* does it arrive?**",
+          text: "**Sources (PDF pp. 226–228).** The slide's example: an e-commerce firm combines its **PostgreSQL shopping-cart database** with **Google Analytics** web data to understand what customers do before they buy. Most organisations have **dozens to hundreds** of sources, internal and third-party. So the data engineer's first question is always: ***how* do we get the data, and in *what form* does it arrive?**",
         },
         {
           type: "table",
@@ -52,22 +52,22 @@ export default {
         },
         {
           type: "p",
-          text: "**Transformation (slides 9–10)**, the T, ranges from simple (convert time zones; **hash an email address** so PII isn't exposed) to complex (a new business metric computed from many columns, e.g. “on-time delivery rate per zone”).",
+          text: "**Transformation (PDF pp. 229–230)**, the T, ranges from simple (convert time zones; **hash an email address** so PII isn't exposed) to complex (a new business metric computed from many columns, e.g. “on-time delivery rate per zone”).",
         },
         {
           type: "p",
-          text: "**Data modelling (slides 11–12)** is a special kind of transformation: **structuring data for analysis**, usually as warehouse tables. Use tools such as **dbt**. The slides recommend **SQL-based modelling over point-and-click tools**, because SQL is shared by engineers and analysts and new hires already know it.",
+          text: "**Data modelling (PDF pp. 231–232)** is a special kind of transformation: **structuring data for analysis**, usually as warehouse tables. Use tools such as **dbt**. The slides recommend **SQL-based modelling over point-and-click tools**, because SQL is shared by engineers and analysts and new hires already know it.",
         },
         {
           type: "p",
-          text: "**Workflow orchestration (slides 13–15).** One source → ingest → transform is easy to run by hand. But *n* sources, each running several times a day, where step C can only start after A and B finish, can't be managed with ad-hoc Python and SQL scripts. An **orchestrator** **schedules tasks and manages their dependencies**, retrying failures and alerting humans. General-purpose: **Apache Airflow**, Luigi, AWS Glue. ML-specific: **Kubeflow Pipelines** (runs each step in a Docker container).",
+          text: "**Workflow orchestration (PDF pp. 233–235).** One source → ingest → transform is easy to run by hand. But *n* sources, each running several times a day, where step C can only start after A and B finish, can't be managed with ad-hoc Python and SQL scripts. An **orchestrator** **schedules tasks and manages their dependencies**, retrying failures and alerting humans. General-purpose: **Apache Airflow**, Luigi, AWS Glue. ML-specific: **Kubeflow Pipelines** (runs each step in a Docker container).",
         },
       ],
     },
     {
       id: "storage",
       heading: "Lesson 3: Where does data physically live? Ingredients and trade-offs",
-      slides: "16–26",
+      slides: "236–246",
       blocks: [
         {
           type: "p",
@@ -75,7 +75,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Raw ingredients (slides 17–22)",
+          caption: "Raw ingredients (PDF pp. 237–242)",
           head: ["Ingredient", "What to know"],
           rows: [
             ["**HDD** (Hard Disk Drive)", "Magnetic spinning disks: large and cheap, but slower"],
@@ -89,11 +89,11 @@ export default {
         },
         {
           type: "p",
-          text: "**Trade-off 1: one machine or many? (slides 23–24).** A **single-machine** store is simple. A **distributed** store spreads data over many servers: faster at scale, with built-in redundancy (if one server dies, copies exist elsewhere). Object stores, Spark and cloud warehouses are all distributed.",
+          text: "**Trade-off 1: one machine or many? (PDF pp. 243–244).** A **single-machine** store is simple. A **distributed** store spreads data over many servers: faster at scale, with built-in redundancy (if one server dies, copies exist elsewhere). Object stores, Spark and cloud warehouses are all distributed.",
         },
         {
           type: "p",
-          text: "**Trade-off 2: strong or eventual consistency? (slides 25–26).** Once data is copied across machines, a question arises: after a write, does every reader immediately see the new value?",
+          text: "**Trade-off 2: strong or eventual consistency? (PDF pp. 245–246).** Once data is copied across machines, a question arises: after a write, does every reader immediately see the new value?",
         },
         {
           type: "list",
@@ -108,7 +108,7 @@ export default {
     {
       id: "types",
       heading: "Lesson 4: Which kind of storage for which job?",
-      slides: "27–45",
+      slides: "247–265",
       blocks: [
         {
           type: "p",
@@ -116,7 +116,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Storage systems (slides 27–45)",
+          caption: "Storage systems (PDF pp. 247–265)",
           head: ["Type", "How it works", "Examples and uses"],
           rows: [
             ["**File**", "A finite stream of bytes; you can append and do random reads and writes; organised in a **directory tree** with metadata and pointers", "Local file systems (NTFS, ext4, with read-after-write consistency and locking); **NAS** (Network-Attached Storage, shared over the network); cloud file systems (**Amazon EFS**)"],
@@ -136,23 +136,23 @@ export default {
         },
         {
           type: "p",
-          text: "**Storage abstractions (slide 45)** are built on these systems: the **data warehouse**, **data lake**, **data lakehouse**, **data platforms**, and **data catalogues** (searchable inventories of what data exists, what it means and who owns it).",
+          text: "**Storage abstractions (PDF p. 265)** are built on these systems: the **data warehouse**, **data lake**, **data lakehouse**, **data platforms**, and **data catalogues** (searchable inventories of what data exists, what it means and who owns it).",
         },
       ],
     },
     {
       id: "serving",
       heading: "Lesson 5: How is data served back out? Reverse ETL, analytics and serving methods",
-      slides: "46–58, 69–75",
+      slides: "266–278, 289–295",
       blocks: [
         {
           type: "p",
-          text: "**Reverse ETL (slides 46–50).** Normal ETL moves data *from* operational systems *into* the warehouse. **Reverse ETL sends processed data back into operational tools**, where people actually work. The slide's example: CRM (Customer Relationship Management) data → warehouse → a **lead-scoring model** → scores stored in the warehouse. Instead of emailing an Excel file or building yet another dashboard that salespeople won't open, **load the scores straight back into the CRM**, next to each lead. Challenge: transforming and validating data for the target system. Tools: Hightouch, Census, Fivetran, Airbyte, RudderStack. Ad-tech example: compute cost-per-click bids and push them back to the ad platform.",
+          text: "**Reverse ETL (PDF pp. 266–270).** Normal ETL moves data *from* operational systems *into* the warehouse. **Reverse ETL sends processed data back into operational tools**, where people actually work. The slide's example: CRM (Customer Relationship Management) data → warehouse → a **lead-scoring model** → scores stored in the warehouse. Instead of emailing an Excel file or building yet another dashboard that salespeople won't open, **load the scores straight back into the CRM**, next to each lead. Challenge: transforming and validating data for the target system. Tools: Hightouch, Census, Fivetran, Airbyte, RudderStack. Ad-tech example: compute cost-per-click bids and push them back to the ad platform.",
         },
         { type: "diagram", name: "d5-reverse" },
         {
           type: "table",
-          caption: "Three kinds of analytics (slides 51–58)",
+          caption: "Three kinds of analytics (PDF pp. 271–278)",
           head: ["Type", "Focus", "Delivery-company example", "Tools"],
           rows: [
             ["**Business analytics**", "Historical and current data for strategic decisions: dashboards, reports, ad-hoc analysis", "Monthly orders by city", "Tableau, Power BI, Qlik"],
@@ -162,7 +162,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Ways to serve data (slides 69–75)",
+          caption: "Ways to serve data (PDF pp. 289–295)",
           head: ["Method", "When and why"],
           rows: [
             ["**File exchange**", "Still everywhere: CSV invoices, text files for sentiment analysis. The right choice depends on the use case, consumer, size, access and data type"],
@@ -177,11 +177,11 @@ export default {
     {
       id: "mlstack",
       heading: "Lesson 6: What does an ML team need from infrastructure? The 8-layer stack",
-      slides: "59–68",
+      slides: "279–288",
       blocks: [
         {
           type: "p",
-          text: "A single data scientist can train a model on a laptop. An organisation running dozens of models in production needs **shared infrastructure**. The payoff (slide 60) is four more Vs: more **volume** (more projects), more **velocity** (faster to production), more **validity** (robust results) and more **variety** (more kinds of problem tackled).",
+          text: "A single data scientist can train a model on a laptop. An organisation running dozens of models in production needs **shared infrastructure**. The payoff (PDF p. 280) is four more Vs: more **volume** (more projects), more **velocity** (faster to production), more **validity** (robust results) and more **variety** (more kinds of problem tackled).",
         },
         {
           type: "p",
@@ -211,19 +211,19 @@ export default {
     {
       id: "ops",
       heading: "Lesson 7: How do we automate and secure it all? IaC, pipeline automation, DataOps",
-      slides: "76–87",
+      slides: "296–307",
       blocks: [
         {
           type: "p",
-          text: "**The pieces to manage (slide 76):** storage (lake, warehouse, lakehouse), databases (relational, NoSQL, time-series), compute (ETL/ELT engines, clusters, serverless functions), orchestration, and integration (APIs, messaging). Doing all of it by hand doesn't scale.",
+          text: "**The pieces to manage (PDF p. 296):** storage (lake, warehouse, lakehouse), databases (relational, NoSQL, time-series), compute (ETL/ELT engines, clusters, serverless functions), orchestration, and integration (APIs, messaging). Doing all of it by hand doesn't scale.",
         },
         {
           type: "p",
-          text: "**Infrastructure provisioning automation (slides 77–78).** **IaC (Infrastructure as Code)**: describe servers, databases and networks in code files (**Terraform**, Pulumi, AWS CDK, Azure Bicep, CloudFormation templates), keep them in version control, and let a tool create the infrastructure. **GitOps** (ArgoCD, Flux) goes further: the Git repository *is* the source of truth, and the live system is automatically kept in sync with it. This is why a new virtual machine arrives in minutes, not weeks.",
+          text: "**Infrastructure provisioning automation (PDF pp. 297–298).** **IaC (Infrastructure as Code)**: describe servers, databases and networks in code files (**Terraform**, Pulumi, AWS CDK, Azure Bicep, CloudFormation templates), keep them in version control, and let a tool create the infrastructure. **GitOps** (ArgoCD, Flux) goes further: the Git repository *is* the source of truth, and the live system is automatically kept in sync with it. This is why a new virtual machine arrives in minutes, not weeks.",
         },
         {
           type: "p",
-          text: "**Pipeline automation (slides 79–81):**",
+          text: "**Pipeline automation (PDF pp. 299–301):**",
         },
         {
           type: "list",
@@ -237,15 +237,15 @@ export default {
         },
         {
           type: "p",
-          text: "**DevOps vs DataOps (slides 82–84).** **DevOps** applies automation and collaboration to **code**. **DataOps** applies the same ideas to **data**: *dev* = developing pipelines; *ops* = monitoring, troubleshooting and improving them. It borrows **agile** methods for data governance and analytics development, and **DevOps** for code optimisation, builds and delivery, while also improving the warehouse itself.",
+          text: "**DevOps vs DataOps (PDF pp. 302–304).** **DevOps** applies automation and collaboration to **code**. **DataOps** applies the same ideas to **data**: *dev* = developing pipelines; *ops* = monitoring, troubleshooting and improving them. It borrows **agile** methods for data governance and analytics development, and **DevOps** for code optimisation, builds and delivery, while also improving the warehouse itself.",
         },
         {
           type: "p",
-          text: "**Cloud (slide 85):** computing services (storage, databases, software, servers) delivered over the internet, **pay-as-you-go**. Pipeline builders, streaming services, API gateways and stores are all available as managed services.",
+          text: "**Cloud (PDF p. 305):** computing services (storage, databases, software, servers) delivered over the internet, **pay-as-you-go**. Pipeline builders, streaming services, API gateways and stores are all available as managed services.",
         },
         {
           type: "table",
-          caption: "Security: protect data in all three states (slides 86–87)",
+          caption: "Security: protect data in all three states (PDF pp. 306–307)",
           head: ["State", "Meaning", "Protection"],
           rows: [
             ["**At rest**", "Stored on a disk or medium", "**Encrypt** the entire medium"],
@@ -258,7 +258,7 @@ export default {
     {
       id: "ct",
       heading: "Lesson 8: How do models reach production and stay healthy? CI/CD/CT and observability",
-      slides: "88–92",
+      slides: "308–312",
       blocks: [
         {
           type: "p",
@@ -280,18 +280,18 @@ export default {
         },
         {
           type: "p",
-          text: "**Data observability (slides 91–92).** DevOps brought observability to software (breaking down silos between developers and IT). **Data observability** does the same for data: **monitoring, tracking and triaging incidents to prevent *data downtime***, i.e. periods when data is missing, wrong or late. A model can only be as healthy as the data feeding it.",
+          text: "**Data observability (PDF pp. 311–312).** DevOps brought observability to software (breaking down silos between developers and IT). **Data observability** does the same for data: **monitoring, tracking and triaging incidents to prevent *data downtime***, i.e. periods when data is missing, wrong or late. A model can only be as healthy as the data feeding it.",
         },
       ],
     },
     {
       id: "doordash",
       heading: "Lesson 9: Case study: DoorDash's ML platform",
-      slides: "93–97",
+      slides: "313–317",
       blocks: [
         {
           type: "p",
-          text: "DoorDash predicts delivery times (ETAs), assigns riders, and more. **Before (slide 93)** it had these problems: **fragmented ML workflows** (analytics, batch ML and real-time ML built separately); **low observability** (data issues silently produced wrong ETAs); **deployments taking weeks**; frequent **data drift**; and **manual debugging**. **The solution:** a unified ML platform built from these components (slides 94–97):",
+          text: "DoorDash predicts delivery times (ETAs), assigns riders, and more. **Before (PDF p. 313)** it had these problems: **fragmented ML workflows** (analytics, batch ML and real-time ML built separately); **low observability** (data issues silently produced wrong ETAs); **deployments taking weeks**; frequent **data drift**; and **manual debugging**. **The solution:** a unified ML platform built from these components (PDF pp. 314–317):",
         },
         {
           type: "table",

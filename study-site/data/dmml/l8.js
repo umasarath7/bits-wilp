@@ -4,7 +4,7 @@
 
 export default {
   title: "Data Profiling & Validation",
-  source: "L8-Data Profiling and Validation.pptx · 119 slides",
+  source: "Consolidated exam PDF (Final Curated Watermark DMML.pdf) pp. 536–657 · all page numbers on this page are PDF pages",
   overview:
     "A model can only be as good as its data. So how do we **know** whether data is good, and how do we **keep checking** as it changes? This lecture asks: **what** does “good data” mean (quality dimensions, and what ML needs on top)? **What** usually goes wrong (noise, outliers, weak features)? **Where** does bias come from, especially **selection bias**, which was a full question last time (**PYQ Q6**)? **What** is data leakage and why does it fool us? **Why** do models decay in production (drift and skew), and how do we detect it (PSI, KL divergence)? And **how** do we profile and validate data automatically? Running examples: a hospital's patient data (the slides' healthcare examples) and a company surveying customers about a new product.",
 
@@ -12,7 +12,7 @@ export default {
     {
       id: "dq",
       heading: "Lesson 1: What makes data “good”? The data-quality dimensions",
-      slides: "4–18",
+      slides: "539–553",
       blocks: [
         {
           type: "p",
@@ -24,7 +24,7 @@ export default {
         },
         {
           type: "table",
-          caption: "The 10 dimensions, with slide 6's healthcare examples",
+          caption: "The 10 dimensions, with PDF p. 541's healthcare examples",
           head: ["Dimension", "Meaning", "Hospital example of failure", "How to improve"],
           rows: [
             ["**Accuracy**", "Correctly represents the real world; verifiable against a trusted source", "Blood group recorded A+ when it's O−", "Validation tools, audits, staff training"],
@@ -44,7 +44,7 @@ export default {
     {
       id: "mlgood",
       heading: "Lesson 2: What does “good data” mean for a model specifically?",
-      slides: "19–26",
+      slides: "554–561",
       blocks: [
         {
           type: "p",
@@ -68,23 +68,24 @@ export default {
     {
       id: "problems",
       heading: "Lesson 3: What usually goes wrong with data?",
-      slides: "27–35",
+      slides: "562–570",
       blocks: [
         {
           type: "list",
           items: [
-            "**Cost (slides 27–28).** Unlabelled data can be expensive; **labelling is the most expensive part**, especially by hand. Design labelling to be cheap and streamlined. Google's **reCAPTCHA** is a clever example: it stops bots *and* gets millions of people to label images for free.",
-            "**Noise (slides 29–30).** Random corruption of individual examples: blurry images, broken text formatting, background noise in audio, half-answered surveys. Fix with imputation, deblurring or noise suppression. **Noise hurts small datasets far more** (the model overfits to it); in big data it tends to average out.",
-            "**Low predictive power (slides 31–32).** Predicting whether someone will like a song from the artist, title and lyrics misses what really matters: arrangement, instruments, tone, rhythm. Those must be extracted from the audio. The frustrating part: when a model is weak, it's hard to tell whether the **model** isn't expressive enough or the **data** simply lacks the information.",
-            "**Outliers (slides 33–35).** Examples very different from the rest (by some distance, e.g. Euclidean). Shallow models (linear/logistic regression, AdaBoost) are sensitive to them. Should you delete them? It's debatable, and not methodologically sound for small datasets, but justified if performance on held-out data improves. In big data they matter less.",
+            "**Cost (PDF pp. 562–563).** Unlabelled data can be expensive; **labelling is the most expensive part**, especially by hand. Design labelling to be cheap and streamlined. Google's **reCAPTCHA** is a clever example: it stops bots *and* gets millions of people to label images for free.",
+            "**Noise (PDF pp. 564–565).** Random corruption of individual examples: blurry images, broken text formatting, background noise in audio, half-answered surveys. Fix with imputation, deblurring or noise suppression. **Noise hurts small datasets far more** (the model overfits to it); in big data it tends to average out.",
+            "**Low predictive power (PDF pp. 566–567).** Predicting whether someone will like a song from the artist, title and lyrics misses what really matters: arrangement, instruments, tone, rhythm. Those must be extracted from the audio. The frustrating part: when a model is weak, it's hard to tell whether the **model** isn't expressive enough or the **data** simply lacks the information.",
+            "**Outliers (PDF pp. 568–570).** Examples very different from the rest (by some distance, e.g. Euclidean). Shallow models (linear/logistic regression, AdaBoost) are sensitive to them. Should you delete them? It's debatable, and not methodologically sound for small datasets, but justified if performance on held-out data improves. In big data they matter less.",
           ],
         },
+        { type: "callout", kind: "tip", title: "Sure-shot topic 3 links here", text: "Noise and outliers (PDF pp. 565–570) are half of **topic 3**. The full treatment for customer purchase data, with the effect on reliability and performance and worked numbers, is on **L11 Lesson 5**." },
       ],
     },
     {
       id: "bias",
       heading: "Lesson 4: Where does bias come from?",
-      slides: "36–50",
+      slides: "571–585",
       blocks: [
         {
           type: "p",
@@ -113,7 +114,7 @@ export default {
     {
       id: "selection",
       heading: "Lesson 5: Selection bias in depth (PYQ Q6), and fairness red flags",
-      slides: "51–57",
+      slides: "586–592",
       blocks: [
         {
           type: "callout",
@@ -142,7 +143,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Fairness (slides 55–57).** Models are **not inherently objective**: humans choose and curate their training data. So audit both the data and the predictions for bias. Three **red flags** to look for:",
+          text: "**Fairness (PDF pp. 590–592).** Models are **not inherently objective**: humans choose and curate their training data. So audit both the data and the predictions for bias. Three **red flags** to look for:",
         },
         {
           type: "list",
@@ -158,7 +159,7 @@ export default {
     {
       id: "leak",
       heading: "Lesson 6: What is data leakage, and why does it fool us?",
-      slides: "58–64",
+      slides: "593–599",
       blocks: [
         {
           type: "p",
@@ -166,7 +167,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Three causes (slides 59–64)",
+          caption: "Three causes (PDF pp. 594–599)",
           head: ["Cause", "Example", "Fix"],
           rows: [
             ["**The target is a function of a feature**", "Predicting a country's GDP using *population* and *GDP per capita* as features: multiply them and you get GDP. Or predicting yearly salary from monthly salary", "Check how each feature relates to the target; drop features derived from it"],
@@ -179,16 +180,17 @@ export default {
           type: "p",
           text: "Leakage also happens when duplicates end up in both training and test sets (Lecture 6), or when test data is used to choose features or scaling parameters. **Warning sign:** accuracy that seems too good to be true usually is.",
         },
+        { type: "callout", kind: "tip", title: "Sure-shot topics 3 & 7 link here", text: "Leakage drives two exam points: imputation/scaling statistics must come from the training split (**topic 3**, L11 Lesson 5, *T3-N3*), and repeated entities must not straddle a CV split (**topic 7**, L12 Lesson 1, *QP Q7*: LOOCV 0.94 vs group 0.78)." },
       ],
     },
     {
       id: "drift",
       heading: "Lesson 7: Why do models decay in production? Skew, drift and how to detect it",
-      slides: "65–83",
+      slides: "600–618",
       blocks: [
         {
           type: "p",
-          text: "A Kaggle dataset never changes. Real production data does, constantly (slides 65–67): **user preferences change**, so training data goes out of date; production data keeps shifting; and models **decay at different speeds**, from days to years. As the slides put it, *past performance is no guarantee of future results*. The different ways things change have precise names:",
+          text: "A Kaggle dataset never changes. Real production data does, constantly (PDF pp. 600–602): **user preferences change**, so training data goes out of date; production data keeps shifting; and models **decay at different speeds**, from days to years. As the slides put it, *past performance is no guarantee of future results*. The different ways things change have precise names:",
         },
         {
           type: "table",
@@ -206,7 +208,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Detecting drift (slides 72–78).** First, **log everything**: incoming features, predictions and, when it arrives later, the ground truth (needed to detect label drift). Then detection approaches: **model-based**; **statistical**, either supervised (statistical process control, sequential analysis, adaptive windowing) or unsupervised (clustering/novelty detection, monitoring feature distributions, the model-dependent **MD3** margin-density method); and **distance metrics** such as **PSI** and **KL divergence**.",
+          text: "**Detecting drift (PDF pp. 607–613).** First, **log everything**: incoming features, predictions and, when it arrives later, the ground truth (needed to detect label drift). Then detection approaches: **model-based**; **statistical**, either supervised (statistical process control, sequential analysis, adaptive windowing) or unsupervised (clustering/novelty detection, monitoring feature distributions, the model-dependent **MD3** margin-density method); and **distance metrics** such as **PSI** and **KL divergence**.",
         },
         {
           type: "callout",
@@ -226,11 +228,11 @@ export default {
     {
       id: "profile",
       heading: "Lesson 8: How do we check data is ready? Profiling, sampling and validation",
-      slides: "84–96",
+      slides: "619–631",
       blocks: [
         {
           type: "p",
-          text: "**Data profiling (slides 84–90)** is *systematically analysing a dataset's quality, structure and content*: finding anomalies, missing values, patterns, metadata and integrity problems. It supports governance, standardisation and compliance, and can be automated. Two levels:",
+          text: "**Data profiling (PDF pp. 619–625)** is *systematically analysing a dataset's quality, structure and content*: finding anomalies, missing values, patterns, metadata and integrity problems. It supports governance, standardisation and compliance, and can be automated. Two levels:",
         },
         {
           type: "table",
@@ -248,18 +250,18 @@ export default {
         },
         {
           type: "p",
-          text: "**Filtering, selection and sampling (slide 91).** Not everything that's created gets ingested. Sampling cuts processing and training cost but loses some detail. Weigh the quality cost against the savings, remembering that ML usually benefits from more data (and that careless sampling causes selection bias).",
+          text: "**Filtering, selection and sampling (PDF p. 626).** Not everything that's created gets ingested. Sampling cuts processing and training cost but loses some detail. Weigh the quality cost against the savings, remembering that ML usually benefits from more data (and that careless sampling causes selection bias).",
         },
         {
           type: "p",
-          text: "**Data validation (slides 92–96)** checks data **before each new model version is trained**, so that rare or gradual anomalies aren't silently absorbed into the model. It asks: do the new data's statistics match expectations (feature distributions, number of categories)? Are there anomalies in the latest increment? Are assumptions made at training time violated at serving time? How do training and serving data differ, and how do successive batches differ? Two requirements for the output: it must be **actionable** (say what to fix) and **high precision** (too many false alarms and people stop trusting it). The challenge: writing rules for hundreds of columns and tracking their history by hand is laborious, so rules should **refresh themselves** from the data.",
+          text: "**Data validation (PDF pp. 627–631)** checks data **before each new model version is trained**, so that rare or gradual anomalies aren't silently absorbed into the model. It asks: do the new data's statistics match expectations (feature distributions, number of categories)? Are there anomalies in the latest increment? Are assumptions made at training time violated at serving time? How do training and serving data differ, and how do successive batches differ? Two requirements for the output: it must be **actionable** (say what to fix) and **high precision** (too many false alarms and people stop trusting it). The challenge: writing rules for hundreds of columns and tracking their history by hand is laborious, so rules should **refresh themselves** from the data.",
         },
       ],
     },
     {
       id: "frameworks",
       heading: "Lesson 9: How do we automate validation? Frameworks and where to test",
-      slides: "97–119",
+      slides: "632–654",
       blocks: [
         {
           type: "p",
@@ -267,7 +269,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Three popular frameworks (slides 99–110)",
+          caption: "Three popular frameworks (PDF pp. 634–645)",
           head: ["", "Great Expectations (GX)", "Soda Core", "Deequ (AWS Labs)"],
           rows: [
             ["Idea", "“Test your data, not just your code”: **Expectations** describe the expected state of data", "Open-source Python library + command line; checks written in **SodaCL** (YAML)", "A data-quality library built on **Apache Spark** (Scala/Python)"],
@@ -282,11 +284,11 @@ export default {
         },
         {
           type: "p",
-          text: "**Where to put the tests (slides 111–114).** Sources produce bad data and rules change, so embed checks in **every layer**, e.g. the **medallion architecture**'s bronze (raw), silver (cleaned) and gold (business-ready) layers: correct patterns, data types, documentation. **Shift left**: the first hotspot is **ingestion**, because catching problems at the front door is cheapest. **Schema changes** are among the most common problems (hence data contracts, Lecture 7). The next hotspots are after each transformation and just before training.",
+          text: "**Where to put the tests (PDF pp. 646–649).** Sources produce bad data and rules change, so embed checks in **every layer**, e.g. the **medallion architecture**'s bronze (raw), silver (cleaned) and gold (business-ready) layers: correct patterns, data types, documentation. **Shift left**: the first hotspot is **ingestion**, because catching problems at the front door is cheapest. **Schema changes** are among the most common problems (hence data contracts, Lecture 7). The next hotspots are after each transformation and just before training.",
         },
         {
           type: "table",
-          caption: "Pre-training checklist (slides 115–117)",
+          caption: "Pre-training checklist (PDF pp. 650–652)",
           head: ["Check", "What you validate", "Why"],
           rows: [
             ["Schema", "Structure and types", "Prevent training failures"],
@@ -302,7 +304,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Pre-ingestion vs pre-training validation (slides 118–119)",
+          caption: "Pre-ingestion vs pre-training validation (PDF pp. 653–654)",
           head: ["", "Pre-ingestion validation", "Pre-training validation"],
           rows: [
             ["Stage", "Data ingestion / preparation", "Model training"],
@@ -459,7 +461,7 @@ Target population (all potential buyers) -> Convenient / non-random selection ->
 **Other ML examples:**
 - A face-recognition model trained mostly on one ethnicity (easily scraped celebrity photos) performs poorly on others.
 - A loan-default model trained only on **approved** applicants (rejected applicants have no repayment outcome). This is also called *reject inference* bias.
-- Housing prices trained only on north-west California data (slide 57's skew) mis-price the south.
+- Housing prices trained only on north-west California data (PDF p. 592's skew) mis-price the south.
 
 **Consequences:** optimistic offline metrics, poor generalisation, **unfair** outcomes for under-represented groups, and wrong business decisions.
 

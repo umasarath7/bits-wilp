@@ -28,9 +28,9 @@ const LECTURES = [l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13, l14, l
 
 export default {
   title: "DMML Exam Summary",
-  source: "Lectures 1–16 + previous comprehensive paper · read in about 45 minutes",
+  source: "Lectures 1–16 + EC-3 paper (past week) + older comprehensive paper · consolidated PDF page numbers throughout",
   overview:
-    "Read this the night before and on the morning of the exam. The DMML comprehensive is **pure theory**: six 5-mark questions, roughly **one per lecture**, and every one asks you to **apply** a concept to a scenario. This page gives you, for each lecture, the **definitions, lists and diagram** you must be able to reproduce, plus the **example** that makes an answer concrete. Section 1 tells you how to write; sections L1–L8 are the eight lecture recaps (the same as each lecture's ⚡ Recap tab) and tell you what to write; sections 2–3 are the traps to avoid and a final checklist.",
+    "Read this the night before and on the morning of the exam. The **latest paper (EC-3, past week)** had **8 scenario questions × 5 marks**, each split **(a) 3 marks + (b) 2 marks**, and **7 of 8 included a numerical**. The older comprehensive was six theory questions. Prepare both styles: **calculate, then justify**. Every answer is about **applying** a concept to a scenario. This page gives you, for each lecture, the **definitions, lists and diagram** you must be able to reproduce, plus the **example** that makes an answer concrete. Section 1 tells you how to write; sections L1–L8 are the eight lecture recaps (the same as each lecture's ⚡ Recap tab) and tell you what to write; sections 2–3 are the traps to avoid and a final checklist.",
 
   summary: [
     {
@@ -40,7 +40,28 @@ export default {
       blocks: [
         {
           type: "table",
-          caption: "Previous comprehensive: $6 \\times 5$ marks",
+          caption: "🎯 The 8 sure-shot topics: where to study them and their numericals",
+          head: ["#", "Topic", "Lesson on this site", "Main PDF pages", "Numericals (✍️ Solved Questions)"],
+          rows: [
+            ["1", "Ingestion pipeline from different sources", "L7 Lesson 5 (+ L4 Lessons 7–8)", "198–205, 486–533", "T1-N1 volume/partitions · T1-N2 snapshot vs CDC · T1-N3 replay · QP Q1, Q2, Q4"],
+            ["2", "Explainable AI (finance) with lineage + data contracts", "L7 Lesson 6", "495–497, 551, 739–746, 960–964, 1042, 1252–1255", "T2-N1 contract breach · T2-N2 lineage impact · T2-N3 explaining a decision"],
+            ["3", "Missing values & outliers (customer purchases)", "L11 Lesson 5", "348–350, 388, 569–570, 882–896", "T3-N1 impute/IQR/scale · T3-N2 row-deletion cost · T3-N3 scaling leakage"],
+            ["4", "Lineage & reproducibility → provenance, integrity", "L9 Lesson 7", "715–746, 996–1001", "T4-N1 versioning storage · T4-N2 point-in-time set · T4-N3 version bumps"],
+            ["5", "Feature stores & scalability", "L11 Lesson 7", "904–933", "T5-N1 sizing · T5-N2 throughput/nodes · T5-N3 reuse · T5-N4 freshness"],
+            ["6", "DAG: A ingest → B process → C (train)", "L10 Lesson 3", "772–794, 811–823", "T6-N1 timing/retry · T6-N3 workers & SLA · QP Q5, Q6"],
+            ["7", "1,500 samples, k = 5: compute, bias–variance", "L12 Lesson 1", "942–949", "T7-N1 table · T7-N2 time budget · QP Q7"],
+            ["8", "LLM preprocessing, tokenisation, embeddings (multilingual)", "L14 Lesson 3", "1185–1218", "T8-N1 tokens · T8-N2 embedding params · T8-N3 padding · T8-N4 funnel · QP Q8"],
+          ],
+        },
+        {
+          type: "callout",
+          kind: "exam",
+          title: "How to write a (3 + 2)-mark numerical answer",
+          text: "**(a)** formula in words → substitute **with units** → result in **bold** → one-line meaning (\"12 min > 1 min, so micro-batch fails W1\"). **(b)** 2 justified points with PDF terms (\"idempotent\", \"training-serving skew\", \"leakage\"). State any assumption (e.g. 1 GB = 1,000 MB; Task C = training). If a method is not in the PDF (critical path, IQR, group k-fold, DPO), still use it, and say what it is.",
+        },
+        {
+          type: "table",
+          caption: "Older comprehensive: $6 \\times 5$ marks (theory)",
           head: ["Q", "Asked", "Lecture", "Style"],
           rows: [
             ["1", "How graph data models influence query languages + example", "L1", "Mechanism + example"],

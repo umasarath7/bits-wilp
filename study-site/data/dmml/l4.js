@@ -4,7 +4,7 @@
 
 export default {
   title: "Data Pipelines & Modern Data Stack",
-  source: "L4-Data Pipelines.pptx · 78 slides",
+  source: "Consolidated exam PDF (Final Curated Watermark DMML.pdf) pp. 141–220 · all page numbers on this page are PDF pages",
   overview:
     "Data is only useful if it gets from where it's created to where it's needed. This lecture covers that movement. **Why** do we need pipelines at all? **How** does data flow between programs: through databases, service calls, or message queues? **Why** did the traditional data stack struggle, and **what** makes the modern data stack different (examined as **PYQ Q4**)? **What** exactly is a data pipeline, how is it built (ETL vs ELT, batch vs stream, CDC), and **why** is it so hard to keep one working? Running example: an online retailer like Flipkart, whose orders, stock, payments and clicks must reach dashboards and ML models reliably.",
 
@@ -12,19 +12,19 @@ export default {
     {
       id: "why",
       heading: "Lesson 1: Why do we need data pipelines at all?",
-      slides: "4–7",
+      slides: "144–147",
       blocks: [
         {
           type: "p",
-          text: "**The IMD example (slides 4–6).** The India Meteorological Department collects weather data from **806 automatic weather stations, 1,382 rain gauges, 5,896 district stations, 39 Doppler radars, 2 satellites**, plus ozone, aerosol and lightning networks, several times a day. Imagine a person copying all that into a forecasting system by hand. Impossible. It has to flow **automatically**, be checked, reshaped and stored, and arrive on time.",
+          text: "**The IMD example (PDF pp. 144–146).** The India Meteorological Department collects weather data from **806 automatic weather stations, 1,382 rain gauges, 5,896 district stations, 39 Doppler radars, 2 satellites**, plus ozone, aerosol and lightning networks, several times a day. Imagine a person copying all that into a forecasting system by hand. Impossible. It has to flow **automatically**, be checked, reshaped and stored, and arrive on time.",
         },
         {
           type: "p",
-          text: "A well-designed pipeline handles the **5 Vs** (volume, velocity, variety, veracity, value from Lecture 3) while staying **maintainable**. At its heart, a pipeline is about **data flow** (slide 7): *how data moves between systems through processing, transformation and storage stages.*",
+          text: "A well-designed pipeline handles the **5 Vs** (volume, velocity, variety, veracity, value from Lecture 3) while staying **maintainable**. At its heart, a pipeline is about **data flow** (PDF p. 147): *how data moves between systems through processing, transformation and storage stages.*",
         },
         {
           type: "p",
-          text: "Before we look at pipelines as a whole, we need to understand the three basic ways data can travel from one process to another (slides 8–9). Each has its own rules.",
+          text: "Before we look at pipelines as a whole, we need to understand the three basic ways data can travel from one process to another (PDF pp. 148–149). Each has its own rules.",
         },
         { type: "diagram", name: "d4-modes" },
       ],
@@ -32,15 +32,15 @@ export default {
     {
       id: "db",
       heading: "Lesson 2: Data flow mode 1: through a database",
-      slides: "10–17",
+      slides: "150–157",
       blocks: [
         {
           type: "p",
-          text: "**The simplest way:** one process **writes** data to a database and another **reads** it later. The writer **encodes** the data and the reader **decodes** it. Slide 10's hospital example: the doctor's app writes a prescription into the Hospital Management System database; the pharmacist's app and the patient's mobile app read it.",
+          text: "**The simplest way:** one process **writes** data to a database and another **reads** it later. The writer **encodes** the data and the reader **decodes** it. PDF p. 150's hospital example: the doctor's app writes a prescription into the Hospital Management System database; the pharmacist's app and the patient's mobile app read it.",
         },
         {
           type: "p",
-          text: "It sounds trivial, but **programs change over time**, and that's where it gets tricky. Three scenarios (slides 11–13):",
+          text: "It sounds trivial, but **programs change over time**, and that's where it gets tricky. Three scenarios (PDF pp. 151–153):",
         },
         {
           type: "list",
@@ -59,22 +59,22 @@ export default {
         { type: "diagram", name: "d4-compat" },
         {
           type: "p",
-          text: "**Preserve unknown fields (slide 14).** Suppose new code adds a `coupon_code` field to orders. Old code reads an order, updates its status and writes it back. If the old code silently drops the field it didn't recognise, data is lost. Old code must **keep unknown fields intact**.",
+          text: "**Preserve unknown fields (PDF p. 154).** Suppose new code adds a `coupon_code` field to orders. Old code reads an order, updates its status and writes it back. If the old code silently drops the field it didn't recognise, data is lost. Old code must **keep unknown fields intact**.",
         },
         {
           type: "p",
-          text: "**Data outlives code (slides 15–16).** You can redeploy an app in minutes, but data written five years ago is still there. One database holds values written 5 milliseconds ago and 5 years ago, by many versions of the code. Rewriting (**migrating**) a huge dataset to a new schema is expensive, so databases favour **schema evolution** through simple changes such as adding a new column that can be empty (nullable). The database then *appears* to have one schema, though records follow many historical versions.",
+          text: "**Data outlives code (PDF pp. 155–156).** You can redeploy an app in minutes, but data written five years ago is still there. One database holds values written 5 milliseconds ago and 5 years ago, by many versions of the code. Rewriting (**migrating**) a huge dataset to a new schema is expensive, so databases favour **schema evolution** through simple changes such as adding a new column that can be empty (nullable). The database then *appears* to have one schema, though records follow many historical versions.",
         },
         {
           type: "p",
-          text: "**Archival storage (slide 17).** Snapshots or dumps taken for backup or for loading a warehouse are usually re-encoded consistently in the **latest schema**.",
+          text: "**Archival storage (PDF p. 157).** Snapshots or dumps taken for backup or for loading a warehouse are usually re-encoded consistently in the **latest schema**.",
         },
       ],
     },
     {
       id: "svc",
       heading: "Lesson 3: Data flow mode 2: through service calls",
-      slides: "18–30",
+      slides: "158–170",
       blocks: [
         {
           type: "p",
@@ -82,15 +82,15 @@ export default {
         },
         {
           type: "p",
-          text: "**Client–server (slides 18–19).** **Servers** expose an **API (Application Programming Interface)**, which is called a **service**; **clients** call it. Web browsers use standard HTTP/HTML. Mobile apps and JavaScript (Ajax) clients fetch data, usually JSON, through application-specific APIs.",
+          text: "**Client–server (PDF pp. 158–159).** **Servers** expose an **API (Application Programming Interface)**, which is called a **service**; **clients** call it. Web browsers use standard HTTP/HTML. Mobile apps and JavaScript (Ajax) clients fetch data, usually JSON, through application-specific APIs.",
         },
         {
           type: "p",
-          text: "**SOA and microservices (slides 20–22).** In a **Service-Oriented Architecture (SOA)**, a big application is split into services by function (catalogue, cart, payments), and a server can itself be a client of another service. Each service is **deployed and evolved independently** and owned by one team. Consequence: old and new versions of services run at the same time, so their **message encodings must stay compatible across versions** (Lesson 2's vocabulary again). **Microservices** evolved from SOA: also distributed and decoupled, but **lighter-weight and more flexible** (SOA tends to need heavier infrastructure).",
+          text: "**SOA and microservices (PDF pp. 160–162).** In a **Service-Oriented Architecture (SOA)**, a big application is split into services by function (catalogue, cart, payments), and a server can itself be a client of another service. Each service is **deployed and evolved independently** and owned by one team. Consequence: old and new versions of services run at the same time, so their **message encodings must stay compatible across versions** (Lesson 2's vocabulary again). **Microservices** evolved from SOA: also distributed and decoupled, but **lighter-weight and more flexible** (SOA tends to need heavier infrastructure).",
         },
         {
           type: "p",
-          text: "**Web services (slides 23–27).** SOA is an *architecture*; a **web service** is a specific *protocol implementation*. Two styles:",
+          text: "**Web services (PDF pp. 163–167).** SOA is an *architecture*; a **web service** is a specific *protocol implementation*. Two styles:",
         },
         {
           type: "list",
@@ -101,14 +101,14 @@ export default {
         },
         {
           type: "p",
-          text: "**RPC (Remote Procedure Call), slides 28–30.** RPC tries to make calling a remote service look exactly like calling a local function: **location transparency**. The slides call this idea **fundamentally flawed**: a local function call either works or throws an error instantly, but a network call can **time out, get lost, be slow, or succeed without you hearing back**. Pretending otherwise hides real failure modes. **Modern RPC frameworks** (Thrift, Avro RPC, **gRPC** with Protocol Buffers) are honest that calls are remote, provide **service discovery**, and use **binary encoding**, which outperforms JSON over REST. They're mostly used **within one organisation or datacentre**.",
+          text: "**RPC (Remote Procedure Call), PDF pp. 168–170.** RPC tries to make calling a remote service look exactly like calling a local function: **location transparency**. The slides call this idea **fundamentally flawed**: a local function call either works or throws an error instantly, but a network call can **time out, get lost, be slow, or succeed without you hearing back**. Pretending otherwise hides real failure modes. **Modern RPC frameworks** (Thrift, Avro RPC, **gRPC** with Protocol Buffers) are honest that calls are remote, provide **service discovery**, and use **binary encoding**, which outperforms JSON over REST. They're mostly used **within one organisation or datacentre**.",
         },
       ],
     },
     {
       id: "msg",
       heading: "Lesson 4: Data flow mode 3: asynchronous message passing",
-      slides: "31–34",
+      slides: "171–174",
       blocks: [
         {
           type: "p",
@@ -127,7 +127,7 @@ export default {
         { type: "diagram", name: "d4-broker" },
         {
           type: "p",
-          text: "**Advantages over calling services directly (slides 32–33):**",
+          text: "**Advantages over calling services directly (PDF pp. 172–173):**",
         },
         {
           type: "list",
@@ -141,14 +141,14 @@ export default {
         },
         {
           type: "p",
-          text: "**Things to know (slide 34):** communication is usually **one-way and asynchronous** (if a reply is needed, it goes back on a separate channel). Brokers don't enforce a data model; any encoding works, and using **backward- and forward-compatible** encodings lets publishers and consumers be deployed independently.",
+          text: "**Things to know (PDF p. 174):** communication is usually **one-way and asynchronous** (if a reply is needed, it goes back on a separate channel). Brokers don't enforce a data model; any encoding works, and using **backward- and forward-compatible** encodings lets publishers and consumers be deployed independently.",
         },
       ],
     },
     {
       id: "tds",
       heading: "Lesson 5: Why did the traditional data stack struggle?",
-      slides: "35–38",
+      slides: "175–178",
       blocks: [
         {
           type: "p",
@@ -168,7 +168,7 @@ export default {
     {
       id: "mds",
       heading: "Lesson 6: What makes a data stack “modern”?",
-      slides: "39–50",
+      slides: "179–190",
       blocks: [
         {
           type: "p",
@@ -176,7 +176,7 @@ export default {
         },
         {
           type: "table",
-          caption: "TDS vs MDS (slide 39): the core of PYQ Q4",
+          caption: "TDS vs MDS (PDF p. 179): the core of PYQ Q4",
           head: ["", "Traditional Data Stack", "Modern Data Stack"],
           rows: [
             ["Infrastructure", "Physical, on-premises servers", "**Cloud-native**"],
@@ -192,7 +192,7 @@ export default {
         { type: "diagram", name: "d4-tdsmds" },
         {
           type: "p",
-          text: "**Key characteristics (slides 40–43):**",
+          text: "**Key characteristics (PDF pp. 180–183):**",
         },
         {
           type: "list",
@@ -204,7 +204,7 @@ export default {
         },
         {
           type: "table",
-          caption: "MDS building blocks (slides 44–49)",
+          caption: "MDS building blocks (PDF pp. 184–189)",
           head: ["Layer", "What it does", "Example tools"],
           rows: [
             ["**Ingestion**", "Moving from batch to **streaming-first**: CDC, replication, publish/subscribe", "Fivetran, Stitch, Kafka"],
@@ -218,14 +218,14 @@ export default {
         },
         {
           type: "p",
-          text: "**Use cases (slide 50):** AI personalisation (Spark + Databricks), customer insights (Snowflake + Looker), supply-chain optimisation (Fivetran + dbt), fraud detection (ML + APIs + Redshift).",
+          text: "**Use cases (PDF p. 190):** AI personalisation (Spark + Databricks), customer insights (Snowflake + Looker), supply-chain optimisation (Fivetran + dbt), fraud detection (ML + APIs + Redshift).",
         },
       ],
     },
     {
       id: "pipe",
       heading: "Lesson 7: What is a data pipeline, and why is it so hard to keep one working?",
-      slides: "51–57",
+      slides: "191–197",
       blocks: [
         {
           type: "callout",
@@ -235,11 +235,11 @@ export default {
         },
         {
           type: "p",
-          text: "**Where pipelines came from (slides 52–53).** In the big-data and data-lake era, organisations collected raw data without restriction. To make it usable they built many workflows: clean it, filter it, aggregate it, move it, load it. Those workflows are pipelines. **The situation today:** most organisations still build pipelines **by hand, one at a time, non-repeatably and in isolation**. Development can't keep pace with demand, and business and IT end up “drawing swords”.",
+          text: "**Where pipelines came from (PDF pp. 192–193).** In the big-data and data-lake era, organisations collected raw data without restriction. To make it usable they built many workflows: clean it, filter it, aggregate it, move it, load it. Those workflows are pipelines. **The situation today:** most organisations still build pipelines **by hand, one at a time, non-repeatably and in isolation**. Development can't keep pace with demand, and business and IT end up “drawing swords”.",
         },
         {
           type: "table",
-          caption: "Benefits and challenges (slides 54–57)",
+          caption: "Benefits and challenges (PDF pp. 194–197)",
           head: ["Benefits", "Challenges"],
           rows: [
             ["**Self-service data:** analysts and scientists build their own ad-hoc pipelines, fail fast and innovate faster", "**Always under construction:** building and debugging take so long that requirements change before it's finished, creating backlogs"],
@@ -258,7 +258,7 @@ export default {
     {
       id: "arch",
       heading: "Lesson 8: How is a pipeline built? Components, ETL vs ELT, batch vs stream, CDC",
-      slides: "58–66",
+      slides: "198–206",
       blocks: [
         {
           type: "p",
@@ -266,7 +266,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Pipeline components (slides 58–60)",
+          caption: "Pipeline components (PDF pp. 198–200)",
           head: ["Component", "Meaning", "Retailer example"],
           rows: [
             ["**Origin**", "Where data enters", "Orders database, click events"],
@@ -280,7 +280,7 @@ export default {
         },
         {
           type: "p",
-          text: "**ETL vs ELT: when to use which (slides 61–62).** Both extract data and load it into a target; the difference is **where and when the transformation happens**.",
+          text: "**ETL vs ELT: when to use which (PDF pp. 201–202).** Both extract data and load it into a target; the difference is **where and when the transformation happens**.",
         },
         {
           type: "table",
@@ -295,7 +295,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Batch vs stream pipelines (slides 63–64)",
+          caption: "Batch vs stream pipelines (PDF pp. 203–204)",
           head: ["", "Batch pipeline", "Stream pipeline"],
           rows: [
             ["How", "Loads data in batches at set intervals (often off-peak); a chain of commands", "Event-driven: processes each event continuously as it happens"],
@@ -305,38 +305,39 @@ export default {
         },
         {
           type: "p",
-          text: "**CDC, Change Data Capture (slide 65).** Instead of copying a whole table every night, capture **every insert, update and delete** as an event as it happens. *Batch CDC* reads the database's own change logs; *trigger CDC* comes from events emitted by cloud NoSQL databases. It's used for **replication**. The slide's example: an e-commerce stock (SKU) database fails, and traffic switches to a CDC-maintained replica with **no interruption and minimal data loss**.",
+          text: "**CDC, Change Data Capture (PDF p. 205).** Instead of copying a whole table every night, capture **every insert, update and delete** as an event as it happens. *Batch CDC* reads the database's own change logs; *trigger CDC* comes from events emitted by cloud NoSQL databases. It's used for **replication**. The slide's example: an e-commerce stock (SKU) database fails, and traffic switches to a CDC-maintained replica with **no interruption and minimal data loss**.",
         },
         {
           type: "p",
-          text: "**The Dataflow model and Apache Beam (slide 66).** Google's idea for unifying batch and streaming: treat **all data as events**. A stream is **unbounded** (it never ends); a batch is just a **bounded** stream (it has an end). Aggregations happen over **windows** of time: *tumbling* (back-to-back, e.g. every 5 minutes) or *sliding* (overlapping). The same code handles both. The philosophy that *batch is a special case of streaming* is also adopted by Flink and Spark.",
+          text: "**The Dataflow model and Apache Beam (PDF p. 206).** Google's idea for unifying batch and streaming: treat **all data as events**. A stream is **unbounded** (it never ends); a batch is just a **bounded** stream (it has an end). Aggregations happen over **windows** of time: *tumbling* (back-to-back, e.g. every 5 minutes) or *sliding* (overlapping). The same code handles both. The philosophy that *batch is a special case of streaming* is also adopted by Flink and Spark.",
         },
+        { type: "callout", kind: "tip", title: "Sure-shot topic 1 links here", text: "This lesson's pipeline architecture, ETL vs ELT, batch, stream and CDC (PDF pp. 198–205) are the backbone of **topic 1: an ingestion pipeline for data from different sources**. The full 7-part answer and numericals (volume, partitions, snapshot vs CDC, replay) are on **L7 Lesson 5** and in L7's ✍️ Solved Questions." },
       ],
     },
     {
       id: "impl",
       heading: "Lesson 9: How do teams implement and tool pipelines?",
-      slides: "67–78",
+      slides: "207–218",
       blocks: [
         {
           type: "p",
-          text: "**From simple to complex (slide 67).** *Simple:* a CSV file → a database → a dashboard. *Complex:* 10 sources → merge fields → build a dimensional schema → aggregate by year → flag nulls → create a BI extract → personalised dashboards.",
+          text: "**From simple to complex (PDF p. 207).** *Simple:* a CSV file → a database → a dashboard. *Complex:* 10 sources → merge fields → build a dimensional schema → aggregate by year → flag nulls → create a BI extract → personalised dashboards.",
         },
         {
           type: "p",
-          text: "**Two pipelines, not one (slides 68–70).** A **development pipeline** creates the pipeline code; an **execution pipeline** runs it in production. They're usually owned by **different teams**, so developers change code without owning its downstream impact, which causes errors and delays. The fix is to integrate the two, which is the idea behind **DataOps** (Lecture 5).",
+          text: "**Two pipelines, not one (PDF pp. 208–210).** A **development pipeline** creates the pipeline code; an **execution pipeline** runs it in production. They're usually owned by **different teams**, so developers change code without owning its downstream impact, which causes errors and delays. The fix is to integrate the two, which is the idea behind **DataOps** (Lecture 5).",
         },
         {
           type: "p",
-          text: "**Micro-pipelines (slides 71–73).** Split a big pipeline into **small, independent pipelines**, one per stage, so each step can be changed without disrupting the whole flow. The process: **requirement** (managed with agile methods such as Scrum or Kanban, e.g. “add a new source” or “add a field”) → **development** (not necessarily code: a model or dashboard change, and heavily automated).",
+          text: "**Micro-pipelines (PDF pp. 211–213).** Split a big pipeline into **small, independent pipelines**, one per stage, so each step can be changed without disrupting the whole flow. The process: **requirement** (managed with agile methods such as Scrum or Kanban, e.g. “add a new source” or “add a field”) → **development** (not necessarily code: a model or dashboard change, and heavily automated).",
         },
         {
           type: "p",
-          text: "**Choosing tools: three questions (slide 74).** Do we just **move** data, or **transform** it too? Is the environment **stable** and under our control, or **dynamic**, with external sources that change? Is this a **one-off**, or will it be **operationalised** and run for years?",
+          text: "**Choosing tools: three questions (PDF p. 214).** Do we just **move** data, or **transform** it too? Is the environment **stable** and under our control, or **dynamic**, with external sources that change? Is this a **one-off**, or will it be **operationalised** and run for years?",
         },
         {
           type: "table",
-          caption: "Tool classes (slides 75–77)",
+          caption: "Tool classes (PDF pp. 215–217)",
           head: ["Tool class", "Strength", "Weakness"],
           rows: [
             ["**Data ingestion / loading tools**", "Easy to set up and deploy; tackle “always under construction”", "Only basic transforms; rigid, built around specific structures; must be rebuilt when **data drift** happens"],
@@ -479,7 +480,7 @@ export default {
   ],
 
   examTips: [
-    "**PYQ Q4 (TDS vs MDS, 5 marks):** give the slide-39 table (infrastructure, scalability, integration, flexibility, analytics, cost), add TDS problems + MDS characteristics, and name a tool per MDS layer.",
+    "**PYQ Q4 (TDS vs MDS, 5 marks):** give the PDF p. 179 table (infrastructure, scalability, integration, flexibility, analytics, cost), add TDS problems + MDS characteristics, and name a tool per MDS layer.",
     "Modes of data flow: remember the **three modes** and the **compatibility** vocabulary. Rolling upgrades need *both* backward and forward compatibility.",
     "ETL vs ELT: always add **when to use which**, with examples (regulatory reporting → ETL; ML/lakehouse → ELT).",
   ],
@@ -492,7 +493,7 @@ export default {
       question: "Compare Traditional Data Stack (TDS) vs Modern Data Stack (MDS).",
       solution: `
 ### What the examiner wants
-The slide-39 comparison table is the core, so reproduce its rows (infrastructure, scalability, integration, flexibility, analytics, cost) and add transformation and users. Then the **problems** of TDS, the **characteristics** of MDS, one tool per MDS layer, and a short example (Lessons 5–6).
+The PDF p. 179 comparison table is the core, so reproduce its rows (infrastructure, scalability, integration, flexibility, analytics, cost) and add transformation and users. Then the **problems** of TDS, the **characteristics** of MDS, one tool per MDS layer, and a short example (Lessons 5–6).
 
 ### Model answer
 **Definitions**
@@ -662,7 +663,7 @@ Components: origin → dataflow → storage → destination, plus workflow and m
       question: "What are the benefits and challenges of data pipelines? Compare ingestion tools, integration/ETL platforms and data engineering (DataOps) platforms, and explain micro-pipelines.",
       solution: `
 ### What the examiner wants
-The three benefits and three challenges from slides 54–57 (name **data drift** explicitly), then the tool classes with strengths and weaknesses, and how DataOps and micro-pipelines address the challenges (Lessons 7 and 9).
+The three benefits and three challenges from PDF pp. 194–197 (name **data drift** explicitly), then the tool classes with strengths and weaknesses, and how DataOps and micro-pipelines address the challenges (Lessons 7 and 9).
 
 ### Model answer
 **Benefits:**
@@ -699,6 +700,6 @@ Pipelines unlock self-service and real-time data but are fragile: always under c
     { q: "Flexibility of a traditional data stack is described as:", options: ["Modular", "Monolithic", "Serverless", "Plug-and-play"], answer: 1, why: "Tightly coupled, monolithic systems." },
     { q: "ELT is preferred for:", options: ["Regulatory reporting with strict upfront rules", "ML pipelines on a cloud lakehouse", "Legacy warehouses with little compute", "MDM"], answer: 1, why: "Load raw data fast, transform at scale, reuse for many consumers." },
     { q: "In the Dataflow model, a batch is:", options: ["An unbounded stream", "A bounded stream", "A message queue", "A snapshot table"], answer: 1, why: "Batch is a special case of streaming." },
-    { q: "Unplanned changes that silently break pipelines are called:", options: ["Data drift", "Data lineage", "Data mesh", "Reverse ETL"], answer: 0, why: "As defined on slide 57." },
+    { q: "Unplanned changes that silently break pipelines are called:", options: ["Data drift", "Data lineage", "Data mesh", "Reverse ETL"], answer: 0, why: "As defined on PDF p. 197." },
   ],
 };

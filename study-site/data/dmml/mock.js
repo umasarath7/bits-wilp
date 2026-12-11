@@ -184,7 +184,7 @@ Automate the whole path (test, retrain, register, canary/A-B, recurring retraini
 A design diagram (devices → broker/stream → processing → storage), then each streaming concern (schema evolution, late data, duplicates/order, replay, size, TTL, dead-letter queue, push/pull) **with its mitigation** for this fleet (L7, Lessons 4 and 8).
 
 ### Model answer
-**Key engineering considerations (slide 58):**
+**Key engineering considerations (L7, PDF pp. 499–500):**
 - **use case:** predictive maintenance plus live alerts
 - **reusability:** one ingested stream for many consumers
 - **lineage:** where the data lands

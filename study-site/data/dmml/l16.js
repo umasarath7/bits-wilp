@@ -4,9 +4,9 @@
 
 export default {
   title: "Data & ML Observability",
-  source: "L16-Data and ML Observability.pptx · 92 slides",
+  source: "Consolidated exam PDF (Final Curated Watermark DMML.pdf) pp. 1295–1386 · all page numbers on this page are PDF pages",
   overview:
-    "A model in production can keep running and **look perfectly healthy while giving wrong answers**: a recommender suggesting winter coats in spring, a report built on yesterday's data, a facial-recognition system that led to a wrongful arrest (slides 6–9). **Observability** is how we see *inside* data pipelines and models to catch these **silent failures** and find out **why** they happened. **Part 1** covers data observability: data downtime, monitoring vs observability, the maturity model, the **five pillars (freshness, volume, schema, lineage, distribution)** via one running case study, instrumentation and the observability pipeline, patterns (logs, traces, alerts, dashboards, anomaly detection), tools and the link to **DataOps** (slides 4–49). **Part 2** covers ML observability: data vs ML observability, **common ML failures** and root causes, **metrics** and drift tests, **Evidently** and **Arize**, a **closed-loop framework**, **SLIs/SLOs/SLAs** and **LLM observability** (slides 50–89).",
+    "A model in production can keep running and **look perfectly healthy while giving wrong answers**: a recommender suggesting winter coats in spring, a report built on yesterday's data, a facial-recognition system that led to a wrongful arrest (PDF pp. 1300–1303). **Observability** is how we see *inside* data pipelines and models to catch these **silent failures** and find out **why** they happened. **Part 1** covers data observability: data downtime, monitoring vs observability, the maturity model, the **five pillars (freshness, volume, schema, lineage, distribution)** via one running case study, instrumentation and the observability pipeline, patterns (logs, traces, alerts, dashboards, anomaly detection), tools and the link to **DataOps** (PDF pp. 1298–1343). **Part 2** covers ML observability: data vs ML observability, **common ML failures** and root causes, **metrics** and drift tests, **Evidently** and **Arize**, a **closed-loop framework**, **SLIs/SLOs/SLAs** and **LLM observability** (PDF pp. 1344–1383).",
 
   simpleIntro: "A car's dashboard tells you the speed, fuel and engine temperature; a good mechanic can also tell you **why** the engine light came on. Data pipelines and ML models need both. The dangerous failures are **silent**: the system keeps running but the numbers are old, doubled or quietly wrong. This lecture teaches how to watch data (the **five pillars**), how to watch models (**drift**, staleness, bad labels), what to measure, when to retrain, and how to set clear targets (**SLIs, SLOs, SLAs**).",
 
@@ -14,7 +14,7 @@ export default {
     {
       "id": "s-big",
       "heading": "1. The big picture",
-      "slides": "4–9",
+      "slides": "1298–1303",
       "blocks": [
         {
           "type": "cards",
@@ -48,7 +48,7 @@ export default {
     {
       "id": "s-mvo",
       "heading": "2. Monitoring vs observability",
-      "slides": "10–12",
+      "slides": "1304–1306",
       "blocks": [
         {
           "type": "table",
@@ -89,7 +89,7 @@ export default {
     {
       "id": "s-pillars",
       "heading": "3. Five pillars, one story",
-      "slides": "13–21",
+      "slides": "1307–1315",
       "blocks": [
         {
           "type": "p",
@@ -178,7 +178,7 @@ export default {
     {
       "id": "s-how",
       "heading": "4. How we watch: the toolkit",
-      "slides": "22–49",
+      "slides": "1316–1343",
       "blocks": [
         {
           "type": "table",
@@ -247,7 +247,7 @@ export default {
     {
       "id": "s-ml",
       "heading": "5. How ML systems fail quietly",
-      "slides": "50–73",
+      "slides": "1344–1367",
       "blocks": [
         {
           "type": "p",
@@ -309,7 +309,7 @@ export default {
     {
       "id": "s-measure",
       "heading": "6. What to measure and when to retrain",
-      "slides": "74–83",
+      "slides": "1368–1377",
       "blocks": [
         {
           "type": "table",
@@ -339,7 +339,7 @@ export default {
         {
           "type": "callout",
           "kind": "formula",
-          "title": "Rules of thumb (slide 80)",
+          "title": "Rules of thumb (PDF p. 1374)",
           "text": "**PSI** < 0.1 stable · 0.1–0.25 moderate · **> 0.25 act**. Retrain when PSI > 0.2, or F1/accuracy drops 5–10% from the training baseline."
         },
         {
@@ -351,7 +351,7 @@ export default {
     {
       "id": "s-slo",
       "heading": "7. Targets: SLI → SLO → SLA",
-      "slides": "84–89",
+      "slides": "1378–1383",
       "blocks": [
         {
           "type": "table",
@@ -382,7 +382,7 @@ export default {
           "type": "callout",
           "kind": "warn",
           "title": "Slide arithmetic",
-          "text": "90% over 30 days (720 hours) allows **72 hours** of misses, not the 7.2 hours printed on slide 87 (that would be 99%)."
+          "text": "90% over 30 days (720 hours) allows **72 hours** of misses, not the 7.2 hours printed on PDF p. 1381 (that would be 99%)."
         },
         {
           "type": "p",
@@ -413,15 +413,15 @@ export default {
     {
       id: "why",
       heading: "Lesson 1: Why observe? Data downtime and silent failures",
-      slides: "5–12",
+      slides: "1299–1306",
       blocks: [
         {
           type: "p",
-          text: "**Data downtime** = periods when data is **partial, wrong, missing or late**. It can cost **140K–540K dollars per hour**, and bad decisions from bad data cost organisations about **12.9 million dollars a year** on average (slide 7).",
+          text: "**Data downtime** = periods when data is **partial, wrong, missing or late**. It can cost **140K–540K dollars per hour**, and bad decisions from bad data cost organisations about **12.9 million dollars a year** on average (PDF p. 1301).",
         },
         {
           type: "table",
-          caption: "Real incidents (slides 6, 8–9)",
+          caption: "Real incidents (PDF pp. 1300, 1302–1303)",
           head: ["Incident", "What went wrong", "Pillar"],
           rows: [
             ["**Mercari** (marketplace)", "A Google query silently turned a column into an integer; a **schema-change monitor** alerted the team in time", "Schema"],
@@ -433,12 +433,12 @@ export default {
         {
           type: "callout",
           kind: "idea",
-          title: "The root cause (slide 9)",
+          title: "The root cause (PDF p. 1303)",
           text: "Models are trained on **historical data** assuming the future looks the same. In the real world, data changes (gradually or suddenly), so **data drift** quietly makes models less accurate.",
         },
         {
           type: "table",
-          caption: "Monitoring vs observability (slides 10–11)",
+          caption: "Monitoring vs observability (PDF pp. 1304–1305)",
           head: ["Monitoring", "Observability"],
           rows: [
             ["Tracks a **pre-defined** set of metrics", "Uses metrics, logs and traces to explore the system's **state**"],
@@ -450,11 +450,11 @@ export default {
           type: "callout",
           kind: "tip",
           title: "Slide check",
-          text: "Slide 11's table lists “tracks a pre-defined set of metrics” under **both** columns. That describes monitoring; observability goes beyond fixed metrics to ask new questions of the system.",
+          text: "PDF p. 1305's table lists “tracks a pre-defined set of metrics” under **both** columns. That describes monitoring; observability goes beyond fixed metrics to ask new questions of the system.",
         },
         {
           type: "table",
-          caption: "Observability maturity model (slide 12)",
+          caption: "Observability maturity model (PDF p. 1306)",
           head: ["Level", "Name", "Meaning"],
           rows: [
             ["**L0**", "Monitoring", "Each component works: performance, capacity, availability, alerts"],
@@ -469,15 +469,15 @@ export default {
     {
       id: "pillars",
       heading: "Lesson 2: The five pillars of data observability",
-      slides: "13–21",
+      slides: "1307–1315",
       blocks: [
         {
           type: "p",
-          text: "**The running case study (slide 14):** a large company's **complaints-management system** receives complaints by phone, web, chat, email, post and in person. Data grows **500 GB a year** (total > 7 TB). Every night an **incremental ETL** moves data from OLTP to OLAP for downstream systems and weekly-to-annual compliance reports; after crashes a **full reload takes 16 hours**. Each pillar is one thing that went wrong:",
+          text: "**The running case study (PDF p. 1308):** a large company's **complaints-management system** receives complaints by phone, web, chat, email, post and in person. Data grows **500 GB a year** (total > 7 TB). Every night an **incremental ETL** moves data from OLTP to OLAP for downstream systems and weekly-to-annual compliance reports; after crashes a **full reload takes 16 hours**. Each pillar is one thing that went wrong:",
         },
         {
           type: "table",
-          caption: "Five pillars, five incidents (slides 15–19)",
+          caption: "Five pillars, five incidents (PDF pp. 1309–1313)",
           head: ["Pillar", "Question", "What happened in the case", "Why it matters"],
           rows: [
             ["**Freshness**", "Is the data up to date?", "The ETL failed silently; month-end reports ran on **stale** data", "Stale sales data → stock-outs or overstock; misleading insights"],
@@ -495,7 +495,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Data quality vs data observability (slide 21)",
+          caption: "Data quality vs data observability (PDF p. 1315)",
           head: ["Aspect", "Data quality", "Data observability"],
           rows: [
             ["**Focus**", "The **state** of data: accuracy, completeness, consistency", "The **health of pipelines**: freshness, volume, schema changes"],
@@ -510,15 +510,15 @@ export default {
     {
       id: "instrument",
       heading: "Lesson 3: How do we instrument a pipeline?",
-      slides: "22–42",
+      slides: "1316–1336",
       blocks: [
         {
           type: "p",
-          text: "**The black box (slide 23):** you know what goes in and what comes out, but not what happened in between, so you see strange values and missing columns. *To correct, you must first observe.* **Telemetry** = data an application emits about its internal state (CPU, memory, error rates, response times, logs, traces). **Instrumentation** = adding code that collects telemetry (slide 24).",
+          text: "**The black box (PDF p. 1317):** you know what goes in and what comes out, but not what happened in between, so you see strange values and missing columns. *To correct, you must first observe.* **Telemetry** = data an application emits about its internal state (CPU, memory, error rates, response times, logs, traces). **Instrumentation** = adding code that collects telemetry (PDF p. 1318).",
         },
         {
           type: "table",
-          caption: "What to observe along a data pipeline (slides 25–27)",
+          caption: "What to observe along a data pipeline (PDF pp. 1319–1321)",
           head: ["Point", "Watch for"],
           rows: [
             ["**Ingestion**", "How much arrives, how fast, errors and delays"],
@@ -532,7 +532,7 @@ export default {
         },
         {
           type: "table",
-          caption: "The observability pipeline (slides 28–32)",
+          caption: "The observability pipeline (PDF pp. 1322–1326)",
           head: ["Stage", "Key features"],
           rows: [
             ["**Ingestion**", "Batching, buffering, compression; **flow control**: **cardinality limiter** (stops an explosion of unique time series), **concurrency limiter**, **streaming aggregation**"],
@@ -543,7 +543,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Five basic patterns (slides 33–39)",
+          caption: "Five basic patterns (PDF pp. 1327–1333)",
           head: ["Pattern", "Best practices"],
           rows: [
             ["**Log analytics** (the flight recorder)", "**Structured** (JSON) logs; consistent fields (timestamp, serviceName, logLevel, **correlationId**); centralise (ELK, Splunk); log-level hygiene (DEBUG…FATAL); correlate with metrics and traces"],
@@ -555,7 +555,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Common tools (slides 40–42)",
+          caption: "Common tools (PDF pp. 1334–1336)",
           head: ["Tool", "Use it for"],
           rows: [
             ["**Monte Carlo**", "End-to-end, ML-driven data observability with lineage and RCA: fast to deploy"],
@@ -567,22 +567,22 @@ export default {
         },
         {
           type: "p",
-          text: "**Choosing a tool (slide 40):** map your data landscape and priority use cases → check coverage of the five pillars → validate integration and scalability → assess alert quality and noise reduction → consider total cost and the vendor partnership.",
+          text: "**Choosing a tool (PDF p. 1334):** map your data landscape and priority use cases → check coverage of the five pillars → validate integration and scalability → assess alert quality and noise reduction → consider total cost and the vendor partnership.",
         },
       ],
     },
     {
       id: "dataops",
       heading: "Lesson 4: Observability and DataOps",
-      slides: "43–49",
+      slides: "1337–1343",
       blocks: [
         {
           type: "p",
-          text: "Observability **reduces data downtime** by detecting anomalies and alerting the right people, cutting **time to detection and time to resolution**. It is fundamental to **DataOps** (an agile delivery pipeline and feedback loop for data products) because it watches every stage of the DataOps lifecycle and enables root-cause analysis (slides 44–45).",
+          text: "Observability **reduces data downtime** by detecting anomalies and alerting the right people, cutting **time to detection and time to resolution**. It is fundamental to **DataOps** (an agile delivery pipeline and feedback loop for data products) because it watches every stage of the DataOps lifecycle and enables root-cause analysis (PDF pp. 1338–1339).",
         },
         {
           type: "table",
-          caption: "The DataOps cycle (slides 46–48)",
+          caption: "The DataOps cycle (PDF pp. 1340–1342)",
           head: ["Stage", "Focus", "What happens"],
           rows: [
             ["**Detection**", "Validation", "Classic data-quality checks: column schemas, row-level business rules. But you can only check rules you already know"],
@@ -592,22 +592,22 @@ export default {
         },
         {
           type: "p",
-          text: "**Benefits (slide 49):** better data quality, happier and more productive teams (less firefighting), faster insights (automatic anomaly detection and RCA), and lower operational and legal risk through lineage.",
+          text: "**Benefits (PDF p. 1343):** better data quality, happier and more productive teams (less firefighting), faster insights (automatic anomaly detection and RCA), and lower operational and legal risk through lineage.",
         },
       ],
     },
     {
       id: "mlobs",
       heading: "Lesson 5: From data to ML observability",
-      slides: "50–59",
+      slides: "1344–1353",
       blocks: [
         {
           type: "p",
-          text: "**ML observability** = *X-ray vision into how a model behaves in production*, not just whether it's running (slide 52). Without it, a recommender serving millions could degrade for weeks until revenue drops.",
+          text: "**ML observability** = *X-ray vision into how a model behaves in production*, not just whether it's running (PDF p. 1346). Without it, a recommender serving millions could degrade for weeks until revenue drops.",
         },
         {
           type: "table",
-          caption: "Data vs ML observability (slides 53–54)",
+          caption: "Data vs ML observability (PDF pp. 1347–1348)",
           head: ["Aspect", "Data observability", "ML observability"],
           rows: [
             ["**Watches**", "Pipelines and infrastructure", "Model behaviour and performance"],
@@ -620,12 +620,12 @@ export default {
         {
           type: "callout",
           kind: "formula",
-          title: "ML monitoring vs ML observability (slides 55–56): “the What vs the Why”",
+          title: "ML monitoring vs ML observability (PDF pp. 1349–1350): “the What vs the Why”",
           text: "**Monitoring** tells you **what** and **when** (accuracy dropped on Tuesday): failure-centric alerts. **Observability** explains **why** and often **how to fix it**: for concept drift it compares data distributions and indicators to pinpoint the cause, with a whole-system view even when nothing has crashed.",
         },
         {
           type: "table",
-          caption: "Garbage in, garbage out: data health drives model performance (slides 57–59)",
+          caption: "Garbage in, garbage out: data health drives model performance (PDF pp. 1351–1353)",
           head: ["Factor", "Effect"],
           rows: [
             ["**Quality & reliability**", "Incomplete or inconsistent data → poor decisions"],
@@ -641,17 +641,17 @@ export default {
     {
       id: "failures",
       heading: "Lesson 6: How ML systems fail",
-      slides: "60–73",
+      slides: "1354–1367",
       blocks: [
         {
           type: "callout",
           kind: "idea",
-          title: "Two kinds of expectation (slides 61–62)",
+          title: "Two kinds of expectation (PDF pp. 1355–1356)",
           text: "Take an English→French translator. **Operational:** return a translation within 1 second; a violation is loud (timeout, 404, out-of-memory). **ML performance:** the translation is correct 99% of the time; a violation is **silent**: you still get a French sentence, just a wrong one. ML systems must watch **both**.",
         },
         {
           type: "table",
-          caption: "Common failures (slides 63–69)",
+          caption: "Common failures (PDF pp. 1357–1363)",
           head: ["Failure", "Meaning", "Example"],
           rows: [
             ["**Data drift**", "Input **distribution** changes so training data no longer represents reality; models can lose **over 40% accuracy in a year** (Microsoft)", "E-commerce conversion model as shopping trends change"],
@@ -663,7 +663,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Root-cause classes (slides 70–73)",
+          caption: "Root-cause classes (PDF pp. 1364–1367)",
           head: ["Class", "Examples"],
           rows: [
             ["**Data issues** (most failures, often silent)", "Data/concept drift; **training-serving skew** (batch training vs real-time features); quality problems; labelling errors and bias"],
@@ -682,11 +682,11 @@ export default {
     {
       id: "metrics",
       heading: "Lesson 7: What to measure, and when to retrain",
-      slides: "74–83",
+      slides: "1368–1377",
       blocks: [
         {
           type: "table",
-          caption: "Four layers of ML system quality (slides 75–77)",
+          caption: "Four layers of ML system quality (PDF pp. 1369–1371)",
           head: ["Layer", "Metrics"],
           rows: [
             ["**Software health**", "Latency, error rates, memory, disk: monitor like any service"],
@@ -697,7 +697,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Model-level metrics (slide 78)",
+          caption: "Model-level metrics (PDF p. 1372)",
           head: ["Metric", "Use"],
           rows: [
             ["**Accuracy**", "Classification"],
@@ -711,7 +711,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Data-level metrics and drift tests (slide 79)",
+          caption: "Data-level metrics and drift tests (PDF p. 1373)",
           head: ["Metric / test", "Detects"],
           rows: [
             ["Missing-value rate", "Pipeline failures"],
@@ -727,12 +727,12 @@ export default {
         {
           type: "callout",
           kind: "formula",
-          title: "Thresholds and retraining triggers (slide 80)",
+          title: "Thresholds and retraining triggers (PDF p. 1374)",
           text: "- Set **baselines** during training; alert on a set drop (e.g. **5–10% fall in F1**).\n- **PSI < 0.1:** no significant change · **0.1–0.25:** moderate · **> 0.25:** act.\n- **Retrain** when PSI is high (**> 0.2**), accuracy/F1 drops significantly, or feature importance degrades.",
         },
         {
           type: "table",
-          caption: "Two tools (slides 82–83)",
+          caption: "Two tools (PDF pp. 1376–1377)",
           head: ["Tool", "What it does", "Integrations"],
           rows: [
             ["**Evidently** (open source)", "Data drift, data quality and model performance reports and dashboards", "Airflow/Prefect jobs, logs drift scores to **MLflow**, ZenML, Grafana, Jupyter"],
@@ -744,7 +744,7 @@ export default {
     {
       id: "unified",
       heading: "Lesson 8: A unified framework, SLIs/SLOs/SLAs and LLM observability",
-      slides: "84–89",
+      slides: "1378–1383",
       blocks: [
         {
           type: "p",
@@ -752,11 +752,11 @@ export default {
         },
         {
           type: "p",
-          text: "**The closed loop (slide 85):** **data quality** (data engineering) → **model monitoring** (MLOps) → **metadata tracking** (governance: who trained the model on what?) → **retraining loop** (automation: event-based when drift crosses a threshold, or time-based), and back.",
+          text: "**The closed loop (PDF p. 1379):** **data quality** (data engineering) → **model monitoring** (MLOps) → **metadata tracking** (governance: who trained the model on what?) → **retraining loop** (automation: event-based when drift crosses a threshold, or time-based), and back.",
         },
         {
           type: "table",
-          caption: "SLI → SLO → SLA (slides 86–88)",
+          caption: "SLI → SLO → SLA (PDF pp. 1380–1382)",
           head: ["Term", "Meaning", "Example"],
           rows: [
             ["**SLI** (indicator)", "An agreed **measurement** of data or model health", "Duplicate rate of user records; freshness, nulls, out-of-range values, formatting"],
@@ -767,12 +767,12 @@ export default {
         {
           type: "callout",
           kind: "warn",
-          title: "Slide check (flagged): the downtime arithmetic (slide 87)",
+          title: "Slide check (flagged): the downtime arithmetic (PDF p. 1381)",
           text: "The slide says meeting the SLI **90%** of the time over **30 days** allows “**7.2 hours**” of downtime. 30 days = 720 hours, and 10% of 720 = **72 hours**. 7.2 hours would correspond to **99%**.",
         },
         {
           type: "table",
-          caption: "LLM observability (slide 89): from predictive to generative",
+          caption: "LLM observability (PDF p. 1383): from predictive to generative",
           head: ["Signal", "Meaning"],
           rows: [
             ["**Vector drift**", "In RAG, the embedding space of retrieved context drifts away from what the model expects"],
@@ -870,7 +870,7 @@ export default {
 Each pillar defined, a concrete incident, a detection method, and why observability (not just data-quality rules) is needed.
 
 ### Model answer
-**Data downtime** (partial, wrong, missing or late data) costs 140K–540K dollars per hour (slide 7). Observability watches pipeline **health in motion** across five pillars (slides 15–19):
+**Data downtime** (partial, wrong, missing or late data) costs 140K–540K dollars per hour (PDF p. 1301). Observability watches pipeline **health in motion** across five pillars (PDF pp. 1309–1313):
 
 | Pillar | Incident in the complaints system | Detection |
 |---|---|---|
@@ -885,7 +885,7 @@ OLTP complaints DB -> Incremental ETL -> OLAP warehouse -> Reports and ML
 Observability layer -> Freshness, volume, schema, lineage, distribution checks -> Alert owner -> Root cause via lineage
 \`\`\`
 
-**Why observability, not only data quality (slide 21):** data-quality rules check known constraints on data at rest; observability uses **ML-based anomaly detection** across the **whole pipeline** to catch unknown unknowns and reduce **MTTR**. Tools: Monte Carlo, Databand, Soda Core, OpenLineage.`,
+**Why observability, not only data quality (PDF p. 1315):** data-quality rules check known constraints on data at rest; observability uses **ML-based anomaly detection** across the **whole pipeline** to catch unknown unknowns and reduce **MTTR**. Tools: Monte Carlo, Databand, Soda Core, OpenLineage.`,
     },
     {
       title: "Data drift, concept drift and other ML failures",
@@ -893,7 +893,7 @@ Observability layer -> Freshness, volume, schema, lineage, distribution checks -
       question: "Explain why ML failures are often silent, and describe data drift, concept drift, feature staleness and label mismatch with examples. How can each be detected?",
       solution: `
 ### Model answer
-**Silent failures (slides 61–62):** an English→French translator that answers within 1 second meets its **operational** expectation; if the translation is wrong it violates the **ML performance** expectation, yet nothing crashes. Hence the need to observe model quality, not just uptime.
+**Silent failures (PDF pp. 1355–1356):** an English→French translator that answers within 1 second meets its **operational** expectation; if the translation is wrong it violates the **ML performance** expectation, yet nothing crashes. Hence the need to observe model quality, not just uptime.
 
 | Failure | Meaning | Example | Detection |
 |---|---|---|---|
@@ -906,7 +906,7 @@ Observability layer -> Freshness, volume, schema, lineage, distribution checks -
 Production inputs -> Compare with training distribution: PSI -> Drift? -> Check model metrics on new labels -> Concept drift? -> Root cause via lineage -> Retrain or fix pipeline
 \`\`\`
 
-**Root-cause classes (slides 70–73):** data issues (most common), model design (overfitting, fragility, feedback loops, wrong objective) and system/operations (offline-online mismatch, missing monitoring). **ML observability** explains the *why*, not just the *what* (slide 55).`,
+**Root-cause classes (PDF pp. 1364–1367):** data issues (most common), model design (overfitting, fragility, feedback loops, wrong objective) and system/operations (offline-online mismatch, missing monitoring). **ML observability** explains the *why*, not just the *what* (PDF p. 1349).`,
     },
     {
       title: "Designing an ML observability framework",
@@ -914,7 +914,7 @@ Production inputs -> Compare with training distribution: PSI -> Drift? -> Check 
       question: "Design an observability framework for a credit-risk model in production: what to measure at each layer, thresholds and retraining triggers, SLIs/SLOs/SLAs, and tools.",
       solution: `
 ### Model answer
-**Four layers (slides 75–79):**
+**Four layers (PDF pp. 1369–1373):**
 
 | Layer | Metrics for the credit model |
 |---|---|
@@ -923,9 +923,9 @@ Production inputs -> Compare with training distribution: PSI -> Drift? -> Check 
 | Model | AUC-ROC, recall on defaulters (false negatives costly), calibration, **fairness** across groups |
 | Business | Approval rate, default rate, losses |
 
-**Thresholds (slide 80):** baseline at training; alert on a 5–10% F1/AUC drop; **PSI < 0.1** stable, **0.1–0.25** moderate, **> 0.25** act; **retrain** when PSI > 0.2 or performance drops.
+**Thresholds (PDF p. 1374):** baseline at training; alert on a 5–10% F1/AUC drop; **PSI < 0.1** stable, **0.1–0.25** moderate, **> 0.25** act; **retrain** when PSI > 0.2 or performance drops.
 
-**SLI → SLO → SLA (slides 86–88):**
+**SLI → SLO → SLA (PDF pp. 1380–1382):**
 - SLI: hours since the feature table was refreshed; model AUC on labelled loans.
 - SLO: “99% of pipeline runs deliver data within 1 hour”; “AUC ≥ 0.80, else trigger retraining”.
 - SLA: the commitment to meet the SLO a given share of time, and what happens if missed (incident ticket, fallback to the previous model).
@@ -949,35 +949,35 @@ Data checks: freshness, volume, schema, PSI -> Model monitoring: AUC, recall, fa
 | Reactive, known unknowns | Proactive, unknown unknowns |
 | Failure-centric | Whole-system understanding, even without an outage |
 
-*ML example (slide 55):* monitoring detects that accuracy fell; observability compares distributions and indicators to show it was **concept drift** in one segment.
+*ML example (PDF p. 1349):* monitoring detects that accuracy fell; observability compares distributions and indicators to show it was **concept drift** in one segment.
 
-**Maturity model (slide 12):** L0 monitoring (component health) → L1 observability (why it fails: metrics, logs, traces) → L2 full-stack (MELT, topology-based RCA) → L3 intelligent (AI finds patterns, automated remediation) → L4 federated (any data to any consumer on demand).
+**Maturity model (PDF p. 1306):** L0 monitoring (component health) → L1 observability (why it fails: metrics, logs, traces) → L2 full-stack (MELT, topology-based RCA) → L3 intelligent (AI finds patterns, automated remediation) → L4 federated (any data to any consumer on demand).
 
-**DataOps cycle (slides 46–48):**
+**DataOps cycle (PDF pp. 1340–1342):**
 
 \`\`\`flow
 Detection: schema and row-level rule checks -> Awareness: centralized metadata, lineage across teams -> Iteration: data-as-code standards -> Detection
 \`\`\`
 
-Observability feeds every stage: it detects anomalies beyond known rules, makes upstream and downstream impact visible (Team A traces bad data to Team B), and drives repeatable improvements. **Benefits (slide 49):** better quality, less firefighting, faster insights, lower operational and legal risk.`,
+Observability feeds every stage: it detects anomalies beyond known rules, makes upstream and downstream impact visible (Team A traces bad data to Team B), and drives repeatable improvements. **Benefits (PDF p. 1343):** better quality, less firefighting, faster insights, lower operational and legal risk.`,
     },
   ],
 
   quiz: [
-    { q: "Observability, compared with monitoring, mainly answers:", options: ["What happened?", "Why it happened and where", "How much it costs", "Who wrote the code"], answer: 1, why: "Slide 11." },
-    { q: "Month-end reports built on data from a failed ETL violate which pillar?", options: ["Volume", "Freshness", "Schema", "Lineage"], answer: 1, why: "Slide 15." },
-    { q: "Every record loaded twice is caught by which pillar?", options: ["Volume", "Distribution", "Freshness", "Lineage"], answer: 0, why: "Slide 16." },
-    { q: "Which pillar is described as data's GPS?", options: ["Schema", "Lineage", "Volume", "Freshness"], answer: 1, why: "Slide 18." },
-    { q: "Data observability differs from data quality because it:", options: ["Focuses on data at rest with manual rules", "Watches the whole pipeline in motion with anomaly detection", "Only checks accuracy", "Ignores schema"], answer: 1, why: "Slide 21." },
-    { q: "The four golden signals are:", options: ["Freshness, volume, schema, lineage", "Latency, traffic, errors, saturation", "Accuracy, precision, recall, F1", "CPU, RAM, disk, network"], answer: 1, why: "Slide 37." },
-    { q: "High website traffic at 3 AM that would be normal at 3 PM is a:", options: ["Point anomaly", "Contextual anomaly", "Collective anomaly", "Schema anomaly"], answer: 1, why: "Slide 39." },
-    { q: "Which is an open standard for collecting logs, metrics and traces?", options: ["OpenLineage", "OpenTelemetry", "Soda Core", "Monte Carlo"], answer: 1, why: "Slide 41." },
-    { q: "The definition of a fraudulent transaction changes over time. This is:", options: ["Data drift", "Concept drift", "Feature staleness", "Label mismatch"], answer: 1, why: "Slide 65." },
-    { q: "“Fresh data ≠ fresh features” refers to:", options: ["Concept drift", "Feature staleness", "Label noise", "Schema drift"], answer: 1, why: "Slide 66." },
-    { q: "A model's predictions influence its future training data, reinforcing errors. This is:", options: ["Degenerate feedback loop", "Offline-online mismatch", "Calibration", "Underfitting"], answer: 0, why: "Slide 72." },
-    { q: "Which metric is preferred for imbalanced classification?", options: ["Accuracy", "F1 score", "RMSE", "MAE"], answer: 1, why: "Slide 78." },
-    { q: "A PSI of 0.3 indicates:", options: ["No change", "Moderate change", "Significant drift requiring action", "Perfect calibration"], answer: 2, why: "> 0.25 (slide 80)." },
-    { q: "A target such as “99% of pipelines deliver data within 1 hour” is an:", options: ["SLI", "SLO", "SLA", "KPI only"], answer: 1, why: "Slide 88." },
-    { q: "Monitoring whether retrieved RAG context's embeddings shift over time is:", options: ["Prompt drift", "Vector drift", "Label mismatch", "Volume check"], answer: 1, why: "Slide 89." },
+    { q: "Observability, compared with monitoring, mainly answers:", options: ["What happened?", "Why it happened and where", "How much it costs", "Who wrote the code"], answer: 1, why: "PDF p. 1305." },
+    { q: "Month-end reports built on data from a failed ETL violate which pillar?", options: ["Volume", "Freshness", "Schema", "Lineage"], answer: 1, why: "PDF p. 1309." },
+    { q: "Every record loaded twice is caught by which pillar?", options: ["Volume", "Distribution", "Freshness", "Lineage"], answer: 0, why: "PDF p. 1310." },
+    { q: "Which pillar is described as data's GPS?", options: ["Schema", "Lineage", "Volume", "Freshness"], answer: 1, why: "PDF p. 1312." },
+    { q: "Data observability differs from data quality because it:", options: ["Focuses on data at rest with manual rules", "Watches the whole pipeline in motion with anomaly detection", "Only checks accuracy", "Ignores schema"], answer: 1, why: "PDF p. 1315." },
+    { q: "The four golden signals are:", options: ["Freshness, volume, schema, lineage", "Latency, traffic, errors, saturation", "Accuracy, precision, recall, F1", "CPU, RAM, disk, network"], answer: 1, why: "PDF p. 1331." },
+    { q: "High website traffic at 3 AM that would be normal at 3 PM is a:", options: ["Point anomaly", "Contextual anomaly", "Collective anomaly", "Schema anomaly"], answer: 1, why: "PDF p. 1333." },
+    { q: "Which is an open standard for collecting logs, metrics and traces?", options: ["OpenLineage", "OpenTelemetry", "Soda Core", "Monte Carlo"], answer: 1, why: "PDF p. 1335." },
+    { q: "The definition of a fraudulent transaction changes over time. This is:", options: ["Data drift", "Concept drift", "Feature staleness", "Label mismatch"], answer: 1, why: "PDF p. 1359." },
+    { q: "“Fresh data ≠ fresh features” refers to:", options: ["Concept drift", "Feature staleness", "Label noise", "Schema drift"], answer: 1, why: "PDF p. 1360." },
+    { q: "A model's predictions influence its future training data, reinforcing errors. This is:", options: ["Degenerate feedback loop", "Offline-online mismatch", "Calibration", "Underfitting"], answer: 0, why: "PDF p. 1366." },
+    { q: "Which metric is preferred for imbalanced classification?", options: ["Accuracy", "F1 score", "RMSE", "MAE"], answer: 1, why: "PDF p. 1372." },
+    { q: "A PSI of 0.3 indicates:", options: ["No change", "Moderate change", "Significant drift requiring action", "Perfect calibration"], answer: 2, why: "> 0.25 (PDF p. 1374)." },
+    { q: "A target such as “99% of pipelines deliver data within 1 hour” is an:", options: ["SLI", "SLO", "SLA", "KPI only"], answer: 1, why: "PDF p. 1382." },
+    { q: "Monitoring whether retrieved RAG context's embeddings shift over time is:", options: ["Prompt drift", "Vector drift", "Label mismatch", "Volume check"], answer: 1, why: "PDF p. 1383." },
   ],
 };

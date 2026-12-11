@@ -4,7 +4,7 @@
 
 export default {
   title: "Data Management Fundamentals",
-  source: "L2-Data Management Fundamentals.pptx · 37 slides",
+  source: "Consolidated exam PDF (Final Curated Watermark DMML.pdf) pp. 50–88 · all page numbers on this page are PDF pages",
   overview:
     "Lecture 1 was about how data is *represented*. This one is about how an organisation *looks after* it. We'll ask: **why** is data an asset, and **when** does it turn into a liability? **Why** are ML pipelines more fragile than ordinary data pipelines? **What** does “data management” actually involve (integration, storage, governance, security)? **What** journey does data take on its way to a model? And **who** is responsible for each part? Running example: a hospital chain that wants to use patient records to predict which patients are likely to be readmitted, a case where data is hugely valuable and hugely dangerous at the same time. The asset-and-liability pair was examined directly (**PYQ Q2**).",
 
@@ -12,15 +12,15 @@ export default {
     {
       id: "asset",
       heading: "Lesson 1: Why is data called an asset?",
-      slides: "3–4",
+      slides: "52–53",
       blocks: [
         {
           type: "p",
-          text: "An **asset** is something that creates value for its owner, like a factory, a brand or cash. Slide 4 asks: *can you imagine an ML system without data?* You can't. The model is only a way of extracting value from the data.",
+          text: "An **asset** is something that creates value for its owner, like a factory, a brand or cash. PDF p. 53 asks: *can you imagine an ML system without data?* You can't. The model is only a way of extracting value from the data.",
         },
         {
           type: "p",
-          text: "**The Netflix case (slide 4).** Netflix's research team says data lets them provide *“efficient and actionable data-informed perspectives that help Netflix think critically and differently about its business and ultimately improve our service”*. Which shows to commission, which thumbnail to show you, how to encode video for your connection: all driven by data. The lessons the slide draws:",
+          text: "**The Netflix case (PDF p. 53).** Netflix's research team says data lets them provide *“efficient and actionable data-informed perspectives that help Netflix think critically and differently about its business and ultimately improve our service”*. Which shows to commission, which thumbnail to show you, how to encode video for your connection: all driven by data. The lessons the slide draws:",
         },
         {
           type: "list",
@@ -38,7 +38,7 @@ export default {
         {
           type: "callout",
           kind: "warn",
-          title: "Two myths (slide 6)",
+          title: "Two myths (PDF p. 55)",
           text: "**“More data == better.”** Not if it's irrelevant, unrepresentative, or collected without permission. More data can mean more risk and cost.\n**“This stuff is easy.”** Collecting, storing and deleting data properly is hard, as the next lesson shows.",
         },
       ],
@@ -46,11 +46,11 @@ export default {
     {
       id: "liability",
       heading: "Lesson 2: When does data become a liability?",
-      slides: "5–8",
+      slides: "54–57",
       blocks: [
         {
           type: "p",
-          text: "A **liability** is something that can cost you: a debt, a legal risk. Slide 5 opens with a proverb: *“One man's food is another man's poison.”* The same data can be either, depending on circumstances. The hospital's patient records are an asset for predicting readmissions, but if they're leaked or misused, they bring **legal, ethical and reputational** damage: lawsuits, fines and lost trust.",
+          text: "A **liability** is something that can cost you: a debt, a legal risk. PDF p. 54 opens with a proverb: *“One man's food is another man's poison.”* The same data can be either, depending on circumstances. The hospital's patient records are an asset for predicting readmissions, but if they're leaked or misused, they bring **legal, ethical and reputational** damage: lawsuits, fines and lost trust.",
         },
         {
           type: "p",
@@ -58,7 +58,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Restrictions on collection (slide 6).** Anything that identifies a person, **PII (Personally Identifiable Information)** such as name, phone or Aadhaar number, legally needs **explicit consent plus deletion criteria**. (That's the checkbox you tick when applying for a loan or credit card.) What you must comply with depends on:",
+          text: "**Restrictions on collection (PDF p. 55).** Anything that identifies a person, **PII (Personally Identifiable Information)** such as name, phone or Aadhaar number, legally needs **explicit consent plus deletion criteria**. (That's the checkbox you tick when applying for a loan or credit card.) What you must comply with depends on:",
         },
         {
           type: "list",
@@ -74,7 +74,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Three ways to reduce the liability (slide 7)**, from least to most protective:",
+          text: "**Three ways to reduce the liability (PDF p. 56)**, from least to most protective:",
         },
         {
           type: "list",
@@ -88,19 +88,19 @@ export default {
         { type: "diagram", name: "d2-liability" },
         {
           type: "p",
-          text: "**Deletion is harder than it sounds (slide 8).** Pressing Shift+Del doesn't erase the bytes; recovery software can often restore them. Archived copies on tape are even harder to purge. When should data be deleted? **When the user asks** (for a specific period), **when the organisation no longer needs it** (job portals that keep your profile for only 6 months), or **when governing policy sets a cut-off**, such as the EU's **GDPR** (General Data Protection Regulation).",
+          text: "**Deletion is harder than it sounds (PDF p. 57).** Pressing Shift+Del doesn't erase the bytes; recovery software can often restore them. Archived copies on tape are even harder to purge. When should data be deleted? **When the user asks** (for a specific period), **when the organisation no longer needs it** (job portals that keep your profile for only 6 months), or **when governing policy sets a cut-off**, such as the EU's **GDPR** (General Data Protection Regulation).",
         },
       ],
     },
     {
       id: "sensitive",
       heading: "Lesson 3: Why are ML pipelines more sensitive than ordinary data pipelines?",
-      slides: "9–10",
+      slides: "58–59",
       blocks: [
         {
           type: "callout",
           kind: "example",
-          title: "Slide 9's scenario",
+          title: "PDF p. 58's scenario",
           text: "An e-commerce company wants to predict **New Year's Eve sales** for every country, region and language, and study trends by language. Due to a technical or human error, it **loses the data from one country**. The **data pipeline keeps running normally**, but the **ML pipeline behaves very differently**. Why?",
         },
         {
@@ -117,7 +117,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Data reliability (slide 10).** Because ML is so sensitive, the data systems underneath must be reliable. The slides list five minimum properties for data in distributed systems:",
+          text: "**Data reliability (PDF p. 59).** Because ML is so sensitive, the data systems underneath must be reliable. The slides list five minimum properties for data in distributed systems:",
         },
         {
           type: "list",
@@ -134,11 +134,11 @@ export default {
     {
       id: "dm",
       heading: "Lesson 4: What does data management actually involve?",
-      slides: "11–20",
+      slides: "60–69",
       blocks: [
         {
           type: "p",
-          text: "**Why now? (slides 11–12).** An IBM study found **72% of top-performing CEOs** believe competitive advantage depends on having the most advanced generative AI. But to exploit AI, an organisation first needs its **information architecture** in order: data that's accessible and usable. The typical obstacles: huge **volume**; **silos** across locations and clouds; many **types and formats**; and **complex, inconsistent** datasets.",
+          text: "**Why now? (PDF pp. 60–61).** An IBM study found **72% of top-performing CEOs** believe competitive advantage depends on having the most advanced generative AI. But to exploit AI, an organisation first needs its **information architecture** in order: data that's accessible and usable. The typical obstacles: huge **volume**; **silos** across locations and clouds; many **types and formats**; and **complex, inconsistent** datasets.",
         },
         {
           type: "p",
@@ -177,15 +177,15 @@ export default {
     {
       id: "platform",
       heading: "Lesson 5: How do organisations put it all together? The data platform and framework",
-      slides: "21–24",
+      slides: "70–73",
       blocks: [
         {
           type: "p",
-          text: "**A data platform (slides 21–22)** is the practical home for all of the above: *a software suite, a central repository and a collection of pipelines that ingest, store, transform and deliver data to different groups in the enterprise*. To serve many teams at once it needs fast query processing, large storage, elastic compute, in-memory caches, massively parallel processing, columnar storage and compute clusters.",
+          text: "**A data platform (PDF pp. 70–71)** is the practical home for all of the above: *a software suite, a central repository and a collection of pipelines that ingest, store, transform and deliver data to different groups in the enterprise*. To serve many teams at once it needs fast query processing, large storage, elastic compute, in-memory caches, massively parallel processing, columnar storage and compute clusters.",
         },
         {
           type: "p",
-          text: "**The data-management framework (slides 23–24)** is a checklist of the areas an organisation must cover, often drawn as a wheel (based on DAMA's DMBOK, the Data Management Body of Knowledge) with **governance at the centre** supporting everything else:",
+          text: "**The data-management framework (PDF pp. 72–73)** is a checklist of the areas an organisation must cover, often drawn as a wheel (based on DAMA's DMBOK, the Data Management Body of Knowledge) with **governance at the centre** supporting everything else:",
         },
         {
           type: "table",
@@ -205,11 +205,11 @@ export default {
     {
       id: "lifecycle",
       heading: "Lesson 6: What journey does data take on its way to a model?",
-      slides: "25–31",
+      slides: "74–80",
       blocks: [
         {
           type: "p",
-          text: "Slides 25–31 describe the **ML data lifecycle** in four phases. Follow one patient record through the hospital's system:",
+          text: "PDF pp. 74–80 describe the **ML data lifecycle** in four phases. Follow one patient record through the hospital's system:",
         },
         {
           type: "p",
@@ -236,11 +236,11 @@ export default {
     {
       id: "roles",
       heading: "Lesson 7: Who does what? Data roles and how they connect",
-      slides: "32–37",
+      slides: "81–86",
       blocks: [
         {
           type: "table",
-          caption: "Data roles (slides 32–34)",
+          caption: "Data roles (PDF pp. 81–83)",
           head: ["Role", "What they do"],
           rows: [
             ["**Data analyst**", "Collect and clean data, explore it, produce reports"],
@@ -257,7 +257,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Connecting the dots: the recommendation-engine case study (slides 35–37).** A team builds a product-recommendation engine. The data engineering part covers **data sources, cleaning logic, storage, schedulers, alarms and change requests**. But the case study asks: what's **missing**? Two whole layers:",
+          text: "**Connecting the dots: the recommendation-engine case study (PDF pp. 84–86).** A team builds a product-recommendation engine. The data engineering part covers **data sources, cleaning logic, storage, schedulers, alarms and change requests**. But the case study asks: what's **missing**? Two whole layers:",
         },
         {
           type: "list",
@@ -475,7 +475,7 @@ Access restriction → pseudonymisation → connection removal: each step protec
 Use the slide's New Year's Eve sales scenario to show *why* (data pipelines only care about volume and correctness; ML also depends on distribution), then list the five reliability properties with one line each (Lesson 3).
 
 ### Model answer
-**Example (slide 9):** an e-commerce company predicts New Year's Eve sales by country and language. Due to an error, data for one country/language is lost. The **data pipeline keeps running normally** (it just moves fewer rows), but the **ML pipeline behaves abnormally**: predictions for that segment are wrong, hurting sales planning and reputation.
+**Example (PDF p. 58):** an e-commerce company predicts New Year's Eve sales by country and language. Due to an error, data for one country/language is lost. The **data pipeline keeps running normally** (it just moves fewer rows), but the **ML pipeline behaves abnormally**: predictions for that segment are wrong, hurting sales planning and reputation.
 
 **Why:**
 - A normal data pipeline is sensitive to the **volume** and **correctness** of input data.
@@ -483,7 +483,7 @@ Use the slide's New Year's Eve sales scenario to show *why* (data pipelines only
 
 So ML needs distribution monitoring, validation and drift detection (L8), not just job success checks.
 
-**Data reliability characteristics (slide 10):**
+**Data reliability characteristics (PDF p. 59):**
 
 | Question | Characteristic |
 |---|---|
@@ -614,7 +614,7 @@ Engineering builds the pipes, architecture draws the blueprint, governance sets 
     { q: "Schema-on-read, cheap storage for unstructured data describes a:", options: ["Data warehouse", "Data lake", "Data mart", "OLTP DB"], answer: 1, why: "Lakes store raw data of any type." },
     { q: "Who aligns taxonomies so metadata is added consistently?", options: ["DB admin", "Data governance council", "BI analyst", "Data scientist"], answer: 1, why: "A governance activity." },
     { q: "In the ML data lifecycle, validation, cleaning and enrichment happen in:", options: ["Creation", "Ingestion", "Processing", "Post-processing"], answer: 2, why: "Phase 3: processing." },
-    { q: "Reliability concerns during ingestion focus on:", options: ["Cost and UI", "Correctness and throughput", "Model accuracy", "Visualisation"], answer: 1, why: "As stated on slide 29." },
+    { q: "Reliability concerns during ingestion focus on:", options: ["Cost and UI", "Correctness and throughput", "Model accuracy", "Visualisation"], answer: 1, why: "As stated on PDF p. 78." },
     { q: "Who creates and maintains the organisation's data blueprint?", options: ["Data engineer", "Data architect", "Data analyst", "DBA"], answer: 1, why: "Architecture = blueprint." },
   ],
 };

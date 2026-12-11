@@ -4,7 +4,7 @@
 
 export default {
   title: "Data Collection & Ingestion",
-  source: "L7-Data Collection and Ingestion.pptx · 91 slides",
+  source: "Consolidated exam PDF (Final Curated Watermark DMML.pdf) pp. 443–535 · all page numbers on this page are PDF pages",
   overview:
     "Every ML system starts by **getting data in**. This lecture asks: **why** must you understand your data sources before building anything? **How** can sources be classified, and **what** kinds of source systems exist (databases of many flavours, APIs, webhooks, queues, event streams)? **What** is ingestion, and **why** is it the part of data engineering that breaks most often? **How** do we keep it trustworthy (data contracts, lineage, governance)? And **what** are the specific headaches of batch and streaming ingestion? This lecture **wasn't examined last time**, so it's a strong candidate this time. Running example: Netflix's recommendation system, which the slides use as an exercise.",
 
@@ -12,7 +12,7 @@ export default {
     {
       id: "netflix",
       heading: "Lesson 1: Why must you understand your data sources first?",
-      slides: "4–7",
+      slides: "446–449",
       blocks: [
         {
           type: "p",
@@ -29,7 +29,7 @@ export default {
         },
         {
           type: "table",
-          caption: "The Netflix exercise (slides 4–6)",
+          caption: "The Netflix exercise (PDF pp. 446–448)",
           head: ["Data", "Consumption", "Type", "Raw/Derived", "Source"],
           rows: [
             ["Billions of member ratings (+1 million a day)", "Batch", "Structured", "Raw", "Internal"],
@@ -45,14 +45,14 @@ export default {
         },
         {
           type: "p",
-          text: "**Why bother? (slide 7).** Sources differ in their characteristics and **access patterns**, serve different purposes, and need **different processing**. Real-time viewing data needs a streaming path; external critic reviews need an API and legal checks; derived popularity metrics need a scheduled job. Knowing the sources is what lets you **access and process the data efficiently**.",
+          text: "**Why bother? (PDF p. 449).** Sources differ in their characteristics and **access patterns**, serve different purposes, and need **different processing**. Real-time viewing data needs a streaming path; external critic reviews need an API and legal checks; derived popularity metrics need a scheduled job. Knowing the sources is what lets you **access and process the data efficiently**.",
         },
       ],
     },
     {
       id: "sources",
       heading: "Lesson 2: How can data sources be categorised?",
-      slides: "8–18",
+      slides: "450–460",
       blocks: [
         {
           type: "p",
@@ -60,11 +60,11 @@ export default {
         },
         {
           type: "p",
-          text: "**1. By how it was created (slides 9–10).** **Analog** data (speech, video, handwriting) is transient: it disappears unless captured. **Analog + digital:** a voice assistant converts your speech into text. **Direct digital creation:** a transaction born digital, like a UPI payment.",
+          text: "**1. By how it was created (PDF pp. 451–452).** **Analog** data (speech, video, handwriting) is transient: it disappears unless captured. **Analog + digital:** a voice assistant converts your speech into text. **Direct digital creation:** a transaction born digital, like a UPI payment.",
         },
         {
           type: "p",
-          text: "**2. By whose customers it describes (slides 11–13):**",
+          text: "**2. By whose customers it describes (PDF pp. 453–455):**",
         },
         {
           type: "list",
@@ -76,7 +76,7 @@ export default {
         },
         {
           type: "p",
-          text: "**3. By who creates it (slides 14–17)**, which is very practical because it predicts how dirty the data will be:",
+          text: "**3. By who creates it (PDF pp. 456–459)**, which is very practical because it predicts how dirty the data will be:",
         },
         {
           type: "table",
@@ -89,18 +89,18 @@ export default {
         },
         {
           type: "p",
-          text: "**4. By format (slide 18):** structured, semi-structured or unstructured (Lecture 1).",
+          text: "**4. By format (PDF p. 460):** structured, semi-structured or unstructured (Lecture 1).",
         },
       ],
     },
     {
       id: "systems",
       heading: "Lesson 3: What kinds of database do we ingest from?",
-      slides: "19–31",
+      slides: "461–473",
       blocks: [
         {
           type: "p",
-          text: "ML systems usually sit **downstream** of other systems (slide 19): their inputs are the outputs of apps, databases and services built for other purposes. So you must understand the systems you're pulling from, because each has its own strengths and quirks.",
+          text: "ML systems usually sit **downstream** of other systems (PDF p. 461): their inputs are the outputs of apps, databases and services built for other purposes. So you must understand the systems you're pulling from, because each has its own strengths and quirks.",
         },
         {
           type: "table",
@@ -119,7 +119,7 @@ export default {
     {
       id: "apis",
       heading: "Lesson 4: Beyond databases: APIs, webhooks, sharing, queues and streams",
-      slides: "32–43",
+      slides: "474–485",
       blocks: [
         {
           type: "table",
@@ -138,7 +138,7 @@ export default {
         },
         {
           type: "p",
-          text: "**Topics and partitions (slides 41–43).** In an event-streaming platform, a **topic** is a named stream of related events (e.g. “video-plays”), with zero or more producers and consumers. A topic is split into **partitions**, like the **lanes of a freeway**: more lanes means more events processed in parallel. Each event has a **partition key** (e.g. user-id), and events with the same key always go to the same partition, so one user's events stay in order.",
+          text: "**Topics and partitions (PDF pp. 483–485).** In an event-streaming platform, a **topic** is a named stream of related events (e.g. “video-plays”), with zero or more producers and consumers. A topic is split into **partitions**, like the **lanes of a freeway**: more lanes means more events processed in parallel. Each event has a **partition key** (e.g. user-id), and events with the same key always go to the same partition, so one user's events stay in order.",
         },
         { type: "diagram", name: "d7-partitions" },
         {
@@ -153,7 +153,7 @@ export default {
     {
       id: "ingest",
       heading: "Lesson 5: What is ingestion, and why does it break so often?",
-      slides: "44–51",
+      slides: "486–493",
       blocks: [
         {
           type: "callout",
@@ -163,11 +163,11 @@ export default {
         },
         {
           type: "p",
-          text: "**Why it matters (slides 45–46):** ingestion **helps teams go fast**. It has a narrow scope, supports agility, and gives analysts and scientists **self-service** access. Examples: Salesforce → data warehouse → Tableau dashboards; a Twitter feed → real-time sentiment analysis; collecting data for ML training.",
+          text: "**Why it matters (PDF pp. 487–488):** ingestion **helps teams go fast**. It has a narrow scope, supports agility, and gives analysts and scientists **self-service** access. Examples: Salesforce → data warehouse → Tableau dashboards; a Twitter feed → real-time sentiment analysis; collecting data for ML training.",
         },
         {
           type: "table",
-          caption: "Why ingestion is hard (slides 47–48)",
+          caption: "Why ingestion is hard (PDF pp. 489–490)",
           head: ["Challenge", "What happens"],
           rows: [
             ["**Complexity takes time**", "Building a pipeline from scratch for every new source or request slows the team down"],
@@ -177,7 +177,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Four ways to build ingestion (slides 49–50)",
+          caption: "Four ways to build ingestion (PDF pp. 491–492)",
           head: ["Approach", "Trade-off"],
           rows: [
             ["**Hand coding**", "Maximum control, but lots of work and rework"],
@@ -188,14 +188,70 @@ export default {
         },
         {
           type: "p",
-          text: "**Typical sources (slide 51):** Kafka, JDBC databases, Oracle CDC, HTTP clients, HDFS. **Typical destinations:** Kafka, JDBC databases, Snowflake, Amazon S3, Databricks. Ingestion is also central to **cloud migration**: moving on-prem silos into cloud lakes and warehouses. The more of the “what-ifs” are automated, the better.",
+          text: "**Typical sources (PDF p. 493):** Kafka, JDBC databases, Oracle CDC, HTTP clients, HDFS. **Typical destinations:** Kafka, JDBC databases, Snowflake, Amazon S3, Databricks. Ingestion is also central to **cloud migration**: moving on-prem silos into cloud lakes and warehouses. The more of the “what-ifs” are automated, the better.",
+        },
+        {
+          type: "callout",
+          kind: "exam",
+          title: "Sure-shot topic 1: Data from different sources. How do you implement an ingestion pipeline to move it from the source?",
+          text: `**1. What the question is really asking.** Several *different* sources (databases, APIs, files, event streams) must land in one place **reliably**. The examiner wants: the **pipeline stages** (a diagram), the **right ingestion method for each source** (batch, stream or CDC), and **how you keep it reliable** (contracts, validation, replay, dead-letter queue). In this QP's style, also expect a **numerical** on volume, throughput or freshness.`,
+        },
+        {
+          type: "table",
+          caption: "2. Core concepts from the PDF (open these pages)",
+          head: ["Concept", "What the PDF says", "PDF p."],
+          rows: [
+            ["Data ingestion", "Moving data from a source into a landing area or object store; a simple pipeline *consumes* from the origin, *cleans it up a bit*, *writes to a destination*", "488–489"],
+            ["Source systems", "SQL databases; NoSQL (key-value, document, wide-column, search, time-series); APIs; data sharing; 3rd-party data; message queues & event streaming", "461–485"],
+            ["Components", "Sources (Kafka, JDBC, Oracle CDC, HTTP clients, HDFS) → destinations (Kafka, JDBC, Snowflake, S3, Databricks)", "493"],
+            ["Pipeline architecture", "Components, ETL vs ELT, batch, stream, CDC", "198–205"],
+            ["Engineering considerations", "Use case, reusability, lineage, freshness, volume, format, quality, risks, velocity", "499–500"],
+            ["Batch patterns", "Time- vs size-based batches; full snapshot vs differential; avoid many small inserts", "502–505"],
+            ["Stream patterns", "Schema evolution, late data (cut-off), out-of-order / at-least-once, replay, message size, TTL, dead-letter queue, push vs pull", "508–517"],
+            ["Ways to ingest", "Direct DB (ODBC/JDBC), CDC (batch, continuous, log-based), APIs, queues/streams, object storage, file export, SFTP/SCP, webhooks", "518–533"],
+            ["Trust at ingestion", "Data contract, data lineage, data governance", "494–497"],
+          ],
+        },
+        {
+          type: "p",
+          text: "**3. Step-by-step architecture (draw this).**\n```flow\nSources: core DB, SaaS API, partner files, app events -> Connectors: CDC, API pull, SFTP, Kafka -> Landing zone: raw object storage -> Validate against data contract -> Standardise and deduplicate -> Load: warehouse or lakehouse and feature store -> Monitor freshness, volume, lineage\nValidate against data contract -> Dead-letter queue and alert\n```\n1. **Catalogue the sources** by creation, location and creator (PDF pp. 452–459) and agree a **data contract** with each owner: what, full or incremental, how often, who to call (PDF p. 495).\n2. **Pick the method per source:** log-based **CDC** for a transactional DB (PDF p. 523), **API** pull for SaaS, **SFTP/file** for partners (PDF p. 530), **event streaming** for app/IoT events (PDF p. 526).\n3. **Land raw data first** in object storage, so you can always re-process it (ELT, PDF pp. 200–201, 527).\n4. **Validate before loading:** schema, nulls, ranges, freshness (pre-ingestion validation, PDF pp. 650–651). Send bad records to a **dead-letter queue** (PDF p. 516).\n5. **Handle stream issues:** a late-data cut-off (PDF p. 510), dedup for at-least-once delivery (PDF p. 511), and retention so you can **replay** (PDF pp. 512, 514).\n6. **Load in bulk, not row by row** (PDF p. 505), and record **lineage** for every hop (PDF p. 496).",
+        },
+        {
+          type: "callout",
+          kind: "example",
+          title: "4. Applied to a scenario: a bank's credit-risk platform",
+          text: "| Source | Method | Batch or stream | Why (PDF) |\n|---|---|---|---|\n| Core banking DB (accounts, payments) | Log-based CDC → Kafka | Stream (near real time) | Captures every change without loading the DB (pp. 522–524) |\n| Credit-bureau partner | Daily file over SFTP | Batch, time-based | Partners exchange files via SFTP (p. 530) |\n| CRM (SaaS) | API connector | Batch, differential | Only changed records since the last read (p. 504) |\n| Mobile-app events | Event streaming | Stream | High velocity; replay needed (pp. 484–485, 512) |\n\nAll four land raw in object storage, pass contract checks, then a conformed customer table is built (see QP Q1 below for the matching step).",
+        },
+        {
+          type: "table",
+          caption: "5. Impact, benefits and trade-offs",
+          head: ["Aspect", "Effect of a well-built ingestion pipeline", "Trade-off / risk"],
+          rows: [
+            ["Reliability", "Raw landing + replay + dead-letter queue → no silent data loss (PDF pp. 512, 516)", "Retention costs storage; DLQ needs an owner"],
+            ["Freshness", "Streaming/CDC gives seconds-to-minutes latency (PDF p. 1146)", "Streaming costs more to build and run; batch wins on affordability (PDF p. 1147)"],
+            ["Scalability", "Partitioned streams and object storage grow with volume (PDF pp. 485, 527)", "More partitions → more consumers to manage"],
+            ["Quality and trust", "Contracts + validation stop bad data propagating (PDF p. 497)", "Contracts must be versioned and maintained"],
+            ["Agility", "Narrow, reusable pipelines let teams move fast (PDF p. 489)", "Many small pipelines need orchestration (L10)"],
+          ],
+        },
+        {
+          type: "callout",
+          kind: "exam",
+          title: "6. Model answer outline (QP pattern: 3 + 2 marks)",
+          text: "**(a) 3 marks:** the diagram above (1) + a table of each source → method → batch/stream with one reason each (1) + the numerical asked, e.g. volume, MB/s, partitions or freshness, with units (1).\n**(b) 2 marks:** two reliability problems with their fixes, e.g. late/duplicate events → cut-off + dedup; schema change → contract + schema registry; bad records → dead-letter queue. Or the batch-vs-stream decision justified by latency and cost (PDF pp. 1146–1147).",
+        },
+        {
+          type: "callout",
+          kind: "remember",
+          title: "7. Quick reference: open during the exam",
+          text: "**Ingestion definition** p. 489 · **components** p. 493 · **considerations** pp. 499–500 · **batch** pp. 502–507 · **stream** pp. 508–517 · **ways to ingest** pp. 518–533 · **CDC** pp. 522–524 · **contract/lineage/governance** pp. 495–497 · **pipeline architecture, ETL/ELT** (L4) pp. 198–205 · **batch vs stream** (L13) pp. 1143–1148.\n🧮 **Numericals for this topic:** ✍️ Solved Questions → *T1-N1* (multi-source volume & partitions), *T1-N2* (snapshot vs CDC), *T1-N3* (replay & retention), *QP Q1* (matching sources to one customer). QP Q2 is solved on the L13 page and QP Q4 on the L3 page.",
         },
       ],
     },
     {
       id: "contract",
       heading: "Lesson 6: How do we keep ingestion trustworthy? Contracts, lineage, governance",
-      slides: "52–59",
+      slides: "494–501",
       blocks: [
         {
           type: "p",
@@ -203,19 +259,19 @@ export default {
         },
         {
           type: "p",
-          text: "**Data contract (slides 52–53).** A written agreement between the **owner of the source system** and the **team ingesting from it**, stating: **what** data will be provided; **how** (full extract or incremental); **how often**; and **who** the contacts are on both sides. Keep it in a well-known place (a GitHub repository, internal docs), ideally in a standard, machine-readable format so it can be checked automatically. *Netflix example:* the playback team promises the “video-plays” events will always contain user-id, title-id, start time and duration, with 7 days' notice before any change.",
+          text: "**Data contract (PDF pp. 494–495).** A written agreement between the **owner of the source system** and the **team ingesting from it**, stating: **what** data will be provided; **how** (full extract or incremental); **how often**; and **who** the contacts are on both sides. Keep it in a well-known place (a GitHub repository, internal docs), ideally in a standard, machine-readable format so it can be checked automatically. *Netflix example:* the playback team promises the “video-plays” events will always contain user-id, title-id, start time and duration, with 7 days' notice before any change.",
         },
         {
           type: "p",
-          text: "**Data lineage (slide 54).** Documentation and visualisation of **data's journey**: where it originated, how it was transformed through pipelines, and where it's served (dashboards, reports, models). Building it means identifying data assets, tracking them from their sources, documenting the sources, mapping the paths, and pinpointing where the data is consumed. When a number looks wrong, lineage tells you where to look.",
+          text: "**Data lineage (PDF p. 496).** Documentation and visualisation of **data's journey**: where it originated, how it was transformed through pipelines, and where it's served (dashboards, reports, models). Building it means identifying data assets, tracking them from their sources, documenting the sources, mapping the paths, and pinpointing where the data is consumed. When a number looks wrong, lineage tells you where to look.",
         },
         {
           type: "p",
-          text: "**Data governance at ingestion (slide 55).** Governance is the discipline of ensuring data **quality, security and availability**, through policies, standards and procedures covering collection, ownership, storage, processing and use. At the ingestion stage it **stops bad data from spreading** downstream, ensures **compliance** with regulations (GDPR, HIPAA, PCI-DSS, India's DPDPA, rules for PII), and builds **traceability and trust** in the source.",
+          text: "**Data governance at ingestion (PDF p. 497).** Governance is the discipline of ensuring data **quality, security and availability**, through policies, standards and procedures covering collection, ownership, storage, processing and use. At the ingestion stage it **stops bad data from spreading** downstream, ensures **compliance** with regulations (GDPR, HIPAA, PCI-DSS, India's DPDPA, rules for PII), and builds **traceability and trust** in the source.",
         },
         {
           type: "table",
-          caption: "Questions to ask before ingesting anything (slides 56–59)",
+          caption: "Questions to ask before ingesting anything (PDF pp. 498–501)",
           head: ["Consideration", "Question"],
           rows: [
             ["Use case", "What is this data for?"],
@@ -229,12 +285,74 @@ export default {
             ["Velocity", "Does streaming data need processing in flight?"],
           ],
         },
+        {
+          type: "callout",
+          kind: "exam",
+          title: "Sure-shot topic 2: Explainable AI for a financial institution: integrate data lineage and data contracts. Impact on transparency and accountability",
+          text: `**1. What the question is really asking.** A bank's model (credit scoring, fraud) must be able to answer **"why did the model decide this?"** for a customer, an auditor or a regulator. That answer depends on knowing **exactly which data** the model saw and **who is responsible** for it. Show how **data contracts** (agreements about incoming data) and **data lineage** (the record of data's journey) supply that, and explain the effect on **transparency** (can everyone see how a decision was made?) and **accountability** (is someone answerable for each part?).`,
+        },
+        {
+          type: "callout",
+          kind: "warn",
+          title: "PDF coverage note",
+          text: "The PDF has **no dedicated XAI lecture**. Explainability appears as requirements and mentions: model explainability as an algorithm-selection factor (p. 358), monitoring uses explainability (p. 375), **SHAP** measures each feature's contribution (p. 899), the offline feature store makes **feature governance possible for explainability and transparency** (p. 907), registry staging checks that a model **outputs explainable results and complies with regulation** (p. 1042), and in regulated industries **failure includes non-compliance with audit or explainability requirements** (p. 1364). Build the answer from **lineage, contracts, governance and validation**, which the PDF covers well.",
+        },
+        {
+          type: "table",
+          caption: "2. Core concepts from the PDF",
+          head: ["Concept", "What the PDF says", "PDF p."],
+          rows: [
+            ["Data contract", "Written agreement between a source owner and the ingesting team: **what** data, **method** (full/incremental), **how often**, **who** (contacts); stored in a known place (GitHub); standardised so it can be checked programmatically", "495"],
+            ["Data lineage", "Documentation and visualisation of data's journey: origin → transformations → where it surfaces in dashboards and reports", "496, 739"],
+            ["How lineage works", "Collect metadata at each step into a **metadata repository**; update it for every process", "740"],
+            ["Lineage for training data", "*“If you can't explain the data that trained the model, you can't trust the model.”* Track data origin & transformations, code & parameters, model artifacts", "746"],
+            ["Lineage / traceability (quality dimension)", "Traceability = verifying accuracy and reliability **through an audit trail**; many regulations require documented lineage", "551"],
+            ["Data governance", "Quality, security, availability; policies for collection, ownership, storage, use; regulatory compliance; **traceability and trust**", "497"],
+            ["Model validation pillars (finance)", "Conceptual soundness, data quality (*log how missing values were treated*), process verification (*reproducibility tests*), outcomes (*fair-lending disparity checks*), monitoring, **governance: “who's accountable end-to-end?”, keep every decision traceable and auditable**", "960–964"],
+            ["Tool that does both", "DataHub: catalog that can **track data lineage** and **establish data contracts**", "711"],
+            ["Privacy pillars", "**Transparency** (people know how data is collected, used, shared) and **accountability** (organisations must demonstrate compliance)", "1252, 1255"],
+          ],
+        },
+        {
+          type: "p",
+          text: "**3. Architecture: where contracts and lineage sit.**\n```flow\nSources: core banking, credit bureau, KYC -> Data contract check: schema, ranges, freshness, owner -> Raw and curated tables -> Feature store: versioned features with owners -> Training run: data and code versions logged -> Model registry: explainability and compliance check -> Decision plus reason codes -> Audit log\nData contract check: schema, ranges, freshness, owner -> Quarantine and notify contract owner\n```\n1. **Contracts at the door:** each source has a versioned contract with schema, allowed ranges, freshness and named owners. Data that breaks it is quarantined, never silently used (PDF pp. 495, 497).\n2. **Lineage at every hop:** each job writes metadata (inputs, outputs, code version, time) to the metadata repository (PDF pp. 740, 999–1000).\n3. **Versioned features:** the feature store keeps definitions, owners and versions (PDF pp. 907, 924–925, 931).\n4. **Training lineage:** the dataset version, feature versions, code and hyperparameters are logged per run (PDF pp. 744–746).\n5. **Registry gate:** before promotion, reviewers check fairness, explainable outputs and regulatory compliance (PDF p. 1042).\n6. **Per-decision explanation:** store the model version, feature values and top feature contributions (SHAP, PDF p. 899) with each decision.",
+        },
+        {
+          type: "callout",
+          kind: "example",
+          title: "4. Applied: a loan application is declined, and the regulator asks why",
+          text: "Follow the chain backwards:\n```flow\nDecision 0.32 above 0.30 threshold -> Model credit_risk v7 -> Top contributions: debt_to_income, missed_payments -> Feature debt_to_income v2: owner Risk team -> Source: bureau file, contract v1.4 -> Loaded 06:05, passed checks\n```\nEvery link is answerable from metadata: **transparency**. Every link has a named owner (contract contacts, feature owner, model approver): **accountability**. Without lineage, the bank could say *what* was decided but not *on which data*.",
+        },
+        {
+          type: "table",
+          caption: "5. Impact on transparency and accountability",
+          head: ["", "Data contracts give…", "Data lineage gives…"],
+          rows: [
+            ["**Transparency**", "A clear, published definition of each input (meaning, units, refresh) so explanations use agreed terms", "End-to-end visibility from decision → features → source, so any number can be traced (PDF pp. 496, 999)"],
+            ["**Accountability**", "Named source owners and an agreed SLA; a breach is attributable (PDF p. 495)", "An audit trail of who changed what and when (PDF pp. 551, 999), so faults can be pinned to a step"],
+            ["**Regulatory compliance**", "Agreed data handling (PII fields, retention) written down (PDF p. 497)", "Documented lineage that regulators require (PDF p. 551); reproducible training sets (PDF p. 746)"],
+            ["**Trust in explanations**", "Inputs are stable, so explanations are consistent over time", "Explanations can be **reproduced** later for the same model version"],
+            ["**Costs / trade-offs**", "Contracts must be negotiated, versioned and maintained", "Metadata capture adds overhead and storage; lineage across many systems is complex (PDF p. 551)"],
+          ],
+        },
+        {
+          type: "callout",
+          kind: "exam",
+          title: "6. Model answer outline (3 + 2 marks)",
+          text: "**(a) 3 marks:** the architecture diagram (1); what a **contract** contains and where it is enforced (1); what **lineage** records and how it supports explaining one decision (1).\n**(b) 2 marks:** impact on **transparency** (1) and **accountability** (1), each with one concrete example (e.g. regulator query answered from lineage; contract owner notified on breach). Add one cost/limitation if space allows.",
+        },
+        {
+          type: "callout",
+          kind: "remember",
+          title: "7. Quick reference: open during the exam",
+          text: "**Contract** p. 495 · **lineage** pp. 496, 739–740 · **governance** p. 497 · **lineage for training datasets** p. 746 · **traceability** p. 551 · **validation pillars (finance)** pp. 960–964 · **metadata & lineage** pp. 999–1001 · **DataHub** p. 711 · **SHAP** p. 899 · **feature governance** pp. 920–933 · **registry checks** p. 1042 · **transparency/accountability pillars** pp. 1252, 1255.\n🧮 **Numericals:** ✍️ Solved Questions → *T2-N1* (contract breach rate), *T2-N2* (lineage impact analysis), *T2-N3* (explaining one decision).",
+        },
       ],
     },
     {
       id: "batch",
       heading: "Lesson 7: How does batch ingestion work?",
-      slides: "60–65",
+      slides: "502–507",
       blocks: [
         {
           type: "p",
@@ -254,7 +372,7 @@ export default {
     {
       id: "stream",
       heading: "Lesson 8: What makes streaming ingestion tricky?",
-      slides: "66–75",
+      slides: "508–517",
       blocks: [
         {
           type: "p",
@@ -280,7 +398,7 @@ export default {
     {
       id: "ways",
       heading: "Lesson 9: All the practical ways to ingest data",
-      slides: "76–91",
+      slides: "518–533",
       blocks: [
         {
           type: "p",
@@ -305,7 +423,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Other ways to ingest (slides 80–91)",
+          caption: "Other ways to ingest (PDF pp. 522–533)",
           head: ["Way", "Key points"],
           rows: [
             ["**APIs**", "There's no standard for data exchange: read the docs, talk to the owners, maintain the code. Trends: vendor client libraries, **connector platforms** (SaaS/open source), **data-sharing** platforms (BigQuery, Snowflake, Redshift, S3)"],
@@ -458,6 +576,150 @@ export default {
     "The Netflix table is a ready-made example for any “classify data sources” question. Reproduce 4–5 rows.",
     "Streaming questions: list **schema evolution, late data, ordering/duplicates, replay, size, TTL, DLQ, push/pull** with one line of mitigation each.",
     "CDC: distinguish **batch (updated_at) vs log-based continuous** and mention the load on the source (use a read replica).",
+  ],
+
+  problems: [
+    {
+      title: "🎯 T1-N1 · Multi-source ingestion: volume, throughput and partitions",
+      marks: 5,
+      question: `A bank ingests three sources: **(i)** core-banking DB via log-based CDC: 30 million row changes/day, 0.5 KB each; **(ii)** mobile-app clickstream: average 8,000 events/s (peak = 4 × average), 1.2 KB each; **(iii)** a credit-bureau file of 60 GB/day over SFTP.
+(a) Compute the daily volume of each source and the total, and the clickstream's peak MB/s. If one stream partition sustains 4 MB/s, how many partitions are needed at peak with 25% headroom? (3)
+(b) A fraud feature must be no more than 2 minutes stale. A colleague proposes 10-minute micro-batches (processing takes 2 minutes). Does that work? Which sources should be streaming and which batch? (2)`,
+      solution: `### Approach
+Volume = count × size; convert with 1 GB = 1,000 MB = 1,000,000 KB (state your convention). Throughput uses events/s × size. Partitions = (peak × 1.25) ÷ capacity, rounded **up**.
+### (a)
+- CDC: 30,000,000 × 0.5 KB = 15,000,000 KB = **15 GB/day**
+- Clickstream average: 8,000 × 1.2 KB = 9,600 KB/s = **9.6 MB/s** → per day 9.6 × 86,400 = 829,440 MB = **829.44 GB/day**
+- Bureau: **60 GB/day**
+- **Total ≈ 904.44 GB/day**
+- Peak: 4 × 9.6 = **38.4 MB/s**; with 25% headroom 38.4 × 1.25 = 48 MB/s → 48 ÷ 4 = **12 partitions**
+### (b)
+Worst-case staleness of a micro-batch = batch interval + processing = 10 + 2 = **12 min > 2 min** → **fails**. Use **streaming** for the fraud feature (CDC events and clickstream). The bureau file arrives daily → **batch**. The PDF's rule: if data's value decays within minutes, batch should not be the first choice; otherwise batch is cheaper (PDF pp. 1146–1147).
+*(Numerical in the pattern of QP Q2. The PDF gives the concepts (stream size and partitions, pp. 485, 513) but no formulas: exam method.)*`,
+    },
+    {
+      title: "🎯 T1-N2 · Full snapshot vs differential (CDC) ingestion",
+      marks: 5,
+      question: `A customer table has 40 million rows of 1 KB; 1.5% of rows change each day. The network link gives 50 MB/s.
+(a) Compare daily and 30-day transfer volume, and daily transfer time, for **full snapshot** vs **differential** ingestion. (3)
+(b) A size-based batch cuts the 9.6 MB/s clickstream into 128 MB objects. How often is an object written? What would an hourly time-based batch produce instead? (2)`,
+      solution: `### Concepts (PDF pp. 503–504)
+Full snapshot = grab the whole current state each time; differential = only changes since the last read (minimises network and storage).
+### (a)
+- Snapshot: 40,000,000 × 1 KB = **40 GB/day** → 30 days = **1,200 GB**; time = 40,000 MB ÷ 50 MB/s = 800 s ≈ **13.3 min**
+- Differential: 1.5% × 40 GB = **0.6 GB/day** → 30 days = **18 GB**; time = 600 ÷ 50 = **12 s**
+- Differential moves **≈ 67× less** data. It needs an updated-at field or log-based CDC to find the changes (PDF pp. 522–523).
+### (b)
+128 MB ÷ 9.6 MB/s ≈ **13.3 s** per object (size-based). Hourly time-based batch = 9.6 × 3,600 = **34,560 MB ≈ 34.6 GB** per object. Size-based keeps objects a predictable size; time-based keeps a predictable schedule (PDF p. 503).`,
+    },
+    {
+      title: "🎯 T1-N3 · Stream replay, retention and duplicates",
+      marks: 5,
+      question: `5,000 IoT devices each send 2 messages/s to Kafka (retention 7 days). A bug corrupted 3 days of readings, found today. A replay job processes 100,000 messages/s. The platform is at-least-once, and 0.3% of messages arrive twice.
+(a) How many messages are affected, how long does the replay take, and is replay possible? (3)
+(b) How many duplicates arrive per day, and how should the pipeline handle duplicates and late events? (2)`,
+      solution: `### (a)
+Messages/day = 5,000 × 2 × 86,400 = 864,000,000. Affected = 3 × 864,000,000 = **2,592,000,000**.
+Replay time = 2,592,000,000 ÷ 100,000 = 25,920 s = **7.2 hours**.
+Retention 7 days ≥ 3 days → the messages are still in the log → **replay possible** (Kafka supports retention and replay, PDF pp. 263, 512).
+### (b)
+Duplicates/day = 0.3% × 864,000,000 = **2,592,000**. At-least-once delivery means duplicates and out-of-order messages are expected (PDF p. 511): dedupe on a message ID + device + event time; set a **late-data cut-off** (PDF p. 510); route unparseable or oversized events to a **dead-letter queue** (PDF p. 516).
+*(Same pattern as QP Q4, solved on the L3 page: there 9 days > 7-day retention, so a full Kappa replay is **not** possible.)*`,
+    },
+    {
+      title: "📌 QP Q1 · Matching three source systems into one customer table (crosswalk)",
+      marks: 5,
+      qp: 1,
+      pyq: "EC-3 question paper (past week), Q1",
+      question: `A lending company builds one customer table for a credit-risk model. Records arrive from CRM, Billing and Support:
+| Source | ID | Name | Email | Phone |
+|---|---|---|---|---|
+| CRM | C101 | Asha Rao | asha.rao@Gmail.com | +91 98450 12345 |
+| CRM | C102 | Rahul Mehta | rmehta@corp.in | 080-41234567 |
+| CRM | C103 | Asha Rao | asha.r@yahoo.com | 9845012345 |
+| Billing | B-77 | A. Rao | asha.rao@gmail.com | 9845012345 |
+| Billing | B-78 | Rahul M | rmehta@corp.in | (null) |
+| Support | S-9 | Asha | ASHA.RAO@GMAIL.COM | (null) |
+| Support | S-10 | R Mehta | rahul.mehta@gmail.com | 08041234567 |
+
+(a) Define standardisation rules for email and phone, apply them, propose a matching rule (deterministic vs probabilistic parts), show the crosswalk to a golden customer ID and count distinct customers. (3)
+(b) 4% of Billing records match two different CRM customers (e.g. a shared family email). How should ingestion treat them, and what must be done at the train/test split? (2)`,
+      solution: `> ⚠️ **PDF coverage limited.** The PDF has golden sources and master data management (pp. 100, 201), deduplication, and leakage from duplicates across a split (pp. 349, 593), but **no matching rules or crosswalk tables**. Steps below are the exam method.
+### (a) Standardisation rules
+- **Email:** trim spaces, **lower-case** → \`asha.rao@gmail.com\`, \`rmehta@corp.in\`, \`asha.r@yahoo.com\`, \`rahul.mehta@gmail.com\`
+- **Phone:** keep digits only, drop the country code 91 and any leading 0, keep the **last 10 digits** → \`9845012345\`, \`8041234567\`
+
+| ID | Email (std) | Phone (std) |
+|---|---|---|
+| C101 | asha.rao@gmail.com | 9845012345 |
+| C102 | rmehta@corp.in | 8041234567 |
+| C103 | asha.r@yahoo.com | 9845012345 |
+| B-77 | asha.rao@gmail.com | 9845012345 |
+| B-78 | rmehta@corp.in | – |
+| S-9 | asha.rao@gmail.com | – |
+| S-10 | rahul.mehta@gmail.com | 8041234567 |
+
+**Matching rule**
+- **Deterministic:** same standardised email → same person (B-77, S-9 ↔ C101; B-78 ↔ C102).
+- **Probabilistic:** same standardised phone **and** similar name (Asha Rao ≈ Asha Rao; R Mehta ≈ Rahul Mehta) → match above a similarity threshold (C103 ↔ C101; S-10 ↔ C102). A phone alone is not enough (families share phones).
+
+**Crosswalk**
+| Native ID | Golden ID | Rule |
+|---|---|---|
+| C101 | G1 | anchor |
+| C103 | G1 | phone + name (probabilistic) |
+| B-77 | G1 | email (deterministic) |
+| S-9 | G1 | email (deterministic) |
+| C102 | G2 | anchor |
+| B-78 | G2 | email (deterministic) |
+| S-10 | G2 | phone + name (probabilistic) |
+
+**2 distinct customers** from 7 records.
+### (b)
+- **Ingestion:** don't auto-merge ambiguous matches. **Quarantine** them with a flag (like a dead-letter queue, PDF p. 516), keep the native IDs, and send them for review or extra evidence (date of birth, address). Record the decision in **lineage** (PDF p. 496).
+- **Split:** split by **golden customer ID**, so all records of one person fall on the same side. Otherwise the same customer appears in both train and test, which is **leakage** (remove duplicates before splitting, PDF p. 349; leakage, PDF p. 593). Unresolved records are either excluded or kept together as one group.`,
+    },
+    {
+      title: "🎯 T2-N1 · Data-contract checks on a loan-applications feed",
+      marks: 5,
+      question: `A bank's contract for the daily loan-applications feed (v1.3) says: 24 columns; \`income\` not null; \`credit_score\` between 300 and 900; delivered by 06:00; at most 0.5% invalid rows, else the batch is quarantined. Today's file: 250,000 rows; 1,250 rows have null income; 400 rows have an out-of-range score (50 rows have both); it arrived at 06:40 with 25 columns (a new optional column).
+(a) Compute the invalid-row count and rate and decide pass/fail. List every contract breach. (3)
+(b) How do the contract and lineage make the resulting credit decisions explainable and who is accountable? What should the new contract version be? (2)`,
+      solution: `### (a)
+Invalid rows = 1,250 + 400 − 50 (counted twice) = **1,600**. Rate = 1,600 ÷ 250,000 = **0.64% > 0.5%** → **fail: quarantine the batch**.
+Breaches: (1) quality 0.64% invalid; (2) **freshness:** 40 minutes late; (3) **schema:** 25 columns vs 24.
+### (b)
+The contract names **what, how often and who** (PDF p. 495), so the breach goes to the **source owner**: accountability. Lineage records that today's model scores were made **without** today's feed (or with the quarantined rows excluded), so any decision can be explained against the exact inputs used (PDF pp. 496, 746): transparency.
+New version: a new optional column is a compatible addition → **minor** bump **1.3 → 1.4.0** (semantic versioning: middle number = new features in a compatible manner, PDF p. 721).
+*(Thresholds and counts are an exam-style example; contract contents are from PDF p. 495.)*`,
+    },
+    {
+      title: "🎯 T2-N2 · Lineage impact analysis after a source error",
+      marks: 5,
+      question: `Lineage shows: source field \`annual_income\` (bureau file) → features \`debt_to_income\` and \`income_band\` → model **M1** (credit risk, uses both, scores 6,000 applications/day) and model **M2** (credit limit, uses \`debt_to_income\`, 2,000/day). The bank runs 14 models. The bureau sent **monthly** income labelled as annual for 4 days.
+(a) Which features and models are affected, and how many decisions must be reviewed? How much review work does lineage save? (3)
+(b) Explain the impact on transparency and accountability. (2)`,
+      solution: `### (a)
+Affected features: **2** (\`debt_to_income\`, \`income_band\`). Affected models: **2** (M1, M2) of 14.
+Decisions to review = (6,000 + 2,000) × 4 = **32,000**.
+Without lineage you would have to check all 14 models: lineage narrows the investigation to **2 of 14 (≈ 14%)**. This is **data impact analysis** (PDF p. 1000).
+### (b)
+- **Transparency:** the bank can tell each affected customer exactly which input was wrong and re-score them.
+- **Accountability:** the contract identifies the bureau team as the owner of the faulty field (PDF p. 495). Lineage shows when the error entered and which pipeline steps passed it on (audit trail, PDF p. 551).`,
+    },
+    {
+      title: "🎯 T2-N3 · Explaining one credit decision with feature contributions",
+      marks: 5,
+      question: `A default-risk model has a base (average) prediction of 0.12. For one applicant the feature contributions are: debt_to_income +0.18, missed_payments +0.09, income −0.04, years_with_bank −0.03. The bank declines if risk > 0.30.
+(a) Compute the applicant's risk and the decision; give the two main reasons for an adverse-action notice. (3)
+(b) Why must the explanation be stored with the model version and feature versions? (2)`,
+      solution: `> ⚠️ **Method not in the PDF.** The PDF only says SHAP measures each feature's contribution to the prediction (p. 899). The additive calculation below is the exam method.
+### (a)
+Risk = 0.12 + 0.18 + 0.09 − 0.04 − 0.03 = **0.32 > 0.30 → decline**.
+Main reasons: **high debt-to-income (+0.18)** and **missed payments (+0.09)**.
+### (b)
+The same inputs through a different model or feature version give a different explanation. Storing model v-id, feature versions and source-data version (lineage) lets the bank **reproduce** the explanation later for an auditor (PDF pp. 746, 931) and shows who approved that model (registry, PDF p. 1042).`,
+    },
   ],
 
   theory: [
@@ -634,7 +896,7 @@ For each scenario, a method **and the reason** (volume, freshness, source type, 
 | (d) Partner daily CSVs | **SFTP / object storage** with **signed URLs**, plus schema validation | Common partner pattern; object storage is secure and scalable; validate against a **data contract** |
 | (e) 400 TB migration | **Transfer appliance** (AWS Snow family), then incremental sync | Over 100 TB, shipping drives is faster and cheaper than the network. One-time only; test schema compatibility on a sample first |
 
-**General considerations** (slide 58): use case, reusability, lineage, freshness, volume, format, quality, risks, velocity.
+**General considerations** (PDF p. 500): use case, reusability, lineage, freshness, volume, format, quality, risks, velocity.
 
 ### Takeaway
 Pick the ingestion method from four facts: what the source is, how much data, how fresh it must be, and how sensitive it is.`,
@@ -670,6 +932,78 @@ Producers -> Topic "clicks" -> Partition 0 | Partition 1 | Partition 2 -> Consum
 ### Takeaway
 A queue is a mailbox that forgets delivered messages; a stream is a replayable history. ML pipelines usually want the history.`,
     },
+    {
+      title: "🎯 Topic 1 model answer: an ingestion pipeline for data from many sources",
+      marks: 5,
+      question: "An organisation's data comes from different sources: a transactional database, a SaaS application, partner files and mobile-app events. Explain how you would implement a data ingestion pipeline to move the data from these sources into a central platform for ML.",
+      solution: `### What the examiner wants
+A diagram, one ingestion method per source with a reason, batch vs stream, and reliability measures. Cite pages.
+### Model answer
+**Ingestion** moves data from a source into a landing area or object store; a simple pipeline consumes from the origin, cleans it a little and writes to a destination (PDF pp. 488–489).
+
+\`\`\`flow
+Transactional DB -> Log-based CDC -> Kafka topic
+SaaS application -> API connector -> Landing zone
+Partner files -> SFTP -> Landing zone
+App events -> Event streaming -> Kafka topic
+Kafka topic -> Landing zone -> Contract and quality checks -> Curated tables and feature store -> ML training and serving
+\`\`\`
+
+**1. Source-by-source method.**
+- DB: **log-based CDC**, so changes are captured from the binary log without heavy queries (PDF pp. 522–524).
+- SaaS: **API** connectors (PDF p. 525).
+- Partners: **SFTP/SCP** files (PDF p. 530).
+- Events: **event streaming** (PDF p. 526).
+
+**2. Batch or stream.** Use streaming where the data's value decays in minutes (fraud, ETA). Use batch where it does not (reports, retraining), because batch is cheaper (PDF pp. 1146–1147).
+
+**3. Engineering considerations.** Use case, reusability, lineage, freshness, volume, format, quality, velocity (PDF pp. 499–500).
+
+**4. Reliability.**
+- **Contracts** with each source owner (PDF p. 495).
+- **Pre-ingestion validation** (PDF pp. 650–651).
+- **Dead-letter queue** for bad events (PDF p. 516).
+- **Late-data cut-off** and **dedup** for at-least-once delivery (PDF pp. 510–511).
+- **Retention and replay** for reprocessing (PDF pp. 512, 514).
+- **Bulk loads**, not many small inserts (PDF p. 505).
+
+**5. Governance.** Record **lineage** for every hop and enforce governance policies (PDF pp. 496–497).
+
+**Conclusion.** Land raw first, validate at the door, choose CDC/stream only where freshness needs it, and make every hop traceable.`,
+    },
+    {
+      title: "🎯 Topic 2 model answer: explainable AI in a bank with data lineage and data contracts",
+      marks: 5,
+      question: "A financial institution is building an explainable AI system for credit decisions. Explain how integrating data lineage and data contracts supports explainability, and discuss the impact on transparency and accountability.",
+      solution: `### What the examiner wants
+Definitions with page references, where each mechanism sits in the architecture, a worked "why was I declined?" trace, then transparency and accountability.
+### Model answer
+**Why it matters:** in finance, validated models are indispensable for credit scoring and fraud (PDF p. 960). *“If you can't explain the data that trained the model, you can't trust the model”* (PDF p. 746).
+
+**Data contract** (PDF p. 495): a written agreement between a source owner and the ingesting team stating **what** data, **method** (full/incremental), **how often** and **who** the contacts are. It is stored in Git and machine-checkable.
+
+**Data lineage** (PDF pp. 496, 739–740): the documented journey of data, from origin through transformations to reports and models, captured as metadata in a repository at every step.
+
+\`\`\`flow
+Bureau and core banking -> Contract checks -> Curated data -> Versioned features -> Training run logged -> Registry: explainability and compliance check -> Decision with reasons -> Audit log
+\`\`\`
+
+**How they create explainability.**
+1. Contracts give each input a stable, agreed meaning, so explanations use consistent terms.
+2. Lineage links every decision to the model version, its features, their source data and its transformations (PDF pp. 744–746).
+3. Feature contributions (SHAP, PDF p. 899) are stored with the decision.
+4. The registry stage checks that a model outputs explainable results and complies with regulation (PDF p. 1042).
+
+**Impact.**
+- **Transparency:** customers and regulators can see how data was collected and used (transparency pillar, PDF p. 1252). Any number can be traced end to end; regulators get documented lineage (PDF p. 551).
+- **Accountability:**
+  - Contracts name source owners, and feature owners are recorded in the registry (PDF pp. 495, 925).
+  - Validation governance asks *“who's accountable end-to-end?”* and keeps every decision traceable and auditable (PDF p. 964).
+  - The organisation can demonstrate compliance (accountability pillar, PDF p. 1255).
+- **Cost:** metadata capture and contract upkeep add effort, and lineage across systems is complex (PDF p. 551).
+
+**Conclusion.** Contracts fix *what* the data means and *who owns it*; lineage proves *how* it reached the decision. Together they make explanations reproducible and auditable.`,
+    },
   ],
 
   quiz: [
@@ -683,5 +1017,10 @@ A queue is a mailbox that forgets delivered messages; a stream is a replayable h
     { q: "Batch CDC using an updated_at column misses:", options: ["New rows", "Intermediate changes between runs", "Deleted tables", "Schema"], answer: 1, why: "It sees only the latest state." },
     { q: "For migrating 400 TB, the recommended method is:", options: ["SFTP", "Webhooks", "Transfer appliance (e.g. AWS Snowball)", "JDBC row by row"], answer: 2, why: "Over 100 TB, physical transfer beats the network." },
     { q: "A written agreement on what/how/how often/who between source owner and ingesting team is a:", options: ["Data lineage", "Data contract", "SLA dashboard", "Schema registry"], answer: 1, why: "A data contract." },
+    { topic: "Topic 1", type: "num", q: "Clickstream: 8,000 events/s × 1.2 KB. Average throughput in MB/s (1 MB = 1,000 KB)?", answer: 9.6, tol: 0.01, why: "8,000 × 1.2 = 9,600 KB/s = 9.6 MB/s." },
+    { topic: "Topic 1", type: "num", q: "Peak 38.4 MB/s, 25% headroom, 4 MB/s per partition. Partitions needed?", answer: 12, tol: 0.01, why: "38.4 × 1.25 = 48 → 48/4 = 12." },
+    { topic: "Topic 1", q: "Which ingestion method captures every change of a transactional DB from its binary log?", options: ["File export", "Log-based CDC", "Web scraping", "Full snapshot"], answer: 1, why: "Log-based CDC reads the database log (PDF p. 523).", wrong: ["Heavy scans; not every change.", null, "Not for DBs.", "Grabs the whole table each time."] },
+    { topic: "Topic 2", type: "num", q: "250,000 rows; 1,250 null income, 400 bad scores, 50 both. Invalid-row rate in %?", answer: 0.64, tol: 0.005, why: "(1,250 + 400 − 50)/250,000 = 0.64%." },
+    { topic: "Topic 2", q: "A data contract states…", options: ["only the schema", "what data, extraction method, frequency and contacts", "the model's hyperparameters", "the lineage graph"], answer: 1, why: "PDF p. 495.", wrong: ["More than schema.", null, "No.", "That's lineage."] },
   ],
 };

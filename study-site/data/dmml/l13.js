@@ -4,9 +4,9 @@
 
 export default {
   title: "Distributed & Scalable Data Processing",
-  source: "L13-Distributed  Scalable Data Processing.pptx · 95 slides",
+  source: "Consolidated exam PDF (Final Curated Watermark DMML.pdf) pp. 1056–1150 · all page numbers on this page are PDF pages",
   overview:
-    "What do you do when data is too big for one computer? You **split it across many machines** and **work on the pieces at the same time**. This lecture tells that story (slides 26–27): **distributed storage** (HDFS), **parallel processing** (MapReduce), **in-memory computing** (Spark) and **streaming** (Spark Streaming, Flink). It starts with **big data** and its **5 V's**, its uses and challenges (slides 4–25), contrasts **distributed vs parallel** systems (slides 28–35) and **disk vs in-memory** computing (slides 36–39), tours the **Hadoop ecosystem** (slides 40–45), explains **HDFS** (slides 46–49), **MapReduce** (slides 50–56) and **Spark** (slides 57–68), compares modern frameworks **Spark Structured Streaming, Flink, Ray and Dask** (slides 69–78), the cloud platforms **Snowflake, BigQuery and Databricks** (slides 79–87), and ends with **batch vs streaming for ML training and inference** (slides 88–93).",
+    "What do you do when data is too big for one computer? You **split it across many machines** and **work on the pieces at the same time**. This lecture tells that story (PDF pp. 1081–1082): **distributed storage** (HDFS), **parallel processing** (MapReduce), **in-memory computing** (Spark) and **streaming** (Spark Streaming, Flink). It starts with **big data** and its **5 V's**, its uses and challenges (PDF pp. 1059–1080), contrasts **distributed vs parallel** systems (PDF pp. 1083–1090) and **disk vs in-memory** computing (PDF pp. 1091–1094), tours the **Hadoop ecosystem** (PDF pp. 1095–1100), explains **HDFS** (PDF pp. 1101–1104), **MapReduce** (PDF pp. 1105–1111) and **Spark** (PDF pp. 1112–1123), compares modern frameworks **Spark Structured Streaming, Flink, Ray and Dask** (PDF pp. 1124–1133), the cloud platforms **Snowflake, BigQuery and Databricks** (PDF pp. 1134–1142), and ends with **batch vs streaming for ML training and inference** (PDF pp. 1143–1148).",
 
   simpleIntro: "One person can't move a mountain of sand with a spoon, but a thousand people with buckets can. That's the whole idea of this lecture. When data is too big for one computer, we **split it across many machines** (HDFS), **work on all the pieces at once** (MapReduce), **keep the busy pieces in fast memory** (Spark), and **handle new data the moment it arrives** (streaming with Flink). Then we compare the cloud platforms that do all this for you, and decide when ML needs batch and when it needs streaming.",
 
@@ -44,7 +44,7 @@ export default {
     {
       "id": "s-vs",
       "heading": "2. Big data and its 5 V's",
-      "slides": "4–25",
+      "slides": "1059–1080",
       "blocks": [
         {
           "type": "table",
@@ -104,7 +104,7 @@ export default {
     {
       "id": "s-dp",
       "heading": "3. Distributed vs parallel",
-      "slides": "26–35",
+      "slides": "1081–1090",
       "blocks": [
         {
           "type": "table",
@@ -158,7 +158,7 @@ export default {
     {
       "id": "s-mem",
       "heading": "4. Disk vs memory",
-      "slides": "36–39",
+      "slides": "1091–1094",
       "blocks": [
         {
           "type": "p",
@@ -169,7 +169,7 @@ export default {
     {
       "id": "s-hadoop",
       "heading": "5. The Hadoop family",
-      "slides": "40–45",
+      "slides": "1095–1100",
       "blocks": [
         {
           "type": "table",
@@ -221,7 +221,7 @@ export default {
     {
       "id": "s-hdfs",
       "heading": "6. HDFS: one file, many machines",
-      "slides": "46–49",
+      "slides": "1101–1104",
       "blocks": [
         {
           "type": "p",
@@ -253,7 +253,7 @@ export default {
     {
       "id": "s-mr",
       "heading": "7. MapReduce: sort the laundry, then fold",
-      "slides": "50–56",
+      "slides": "1105–1111",
       "blocks": [
         {
           "type": "p",
@@ -287,7 +287,7 @@ export default {
     {
       "id": "s-spark",
       "heading": "8. Spark: keep it in memory",
-      "slides": "57–68",
+      "slides": "1112–1123",
       "blocks": [
         {
           "type": "p",
@@ -331,7 +331,7 @@ export default {
     {
       "id": "s-frameworks",
       "heading": "9. Modern frameworks in one line each",
-      "slides": "69–87",
+      "slides": "1124–1142",
       "blocks": [
         {
           "type": "table",
@@ -404,7 +404,7 @@ export default {
     {
       "id": "s-bs",
       "heading": "10. Batch or streaming for ML?",
-      "slides": "88–93",
+      "slides": "1143–1148",
       "blocks": [
         {
           "type": "table",
@@ -464,15 +464,15 @@ export default {
     {
       id: "bigdata",
       heading: "Lesson 1: What is big data, and why is it hard?",
-      slides: "4–25",
+      slides: "1059–1080",
       blocks: [
         {
           type: "p",
-          text: "**Big data** = *massive, complex data sets that traditional data-management systems cannot handle* (slide 5), measured in terabytes or petabytes: transactions, social media, sensors, research. It is also the **ecosystem** of technologies and methods used to capture, store, manage and analyse it.",
+          text: "**Big data** = *massive, complex data sets that traditional data-management systems cannot handle* (PDF p. 1060), measured in terabytes or petabytes: transactions, social media, sensors, research. It is also the **ecosystem** of technologies and methods used to capture, store, manage and analyse it.",
         },
         {
           type: "table",
-          caption: "The 5 V's (slides 6–8)",
+          caption: "The 5 V's (PDF pp. 1061–1063)",
           head: ["V", "Meaning", "Handled by"],
           rows: [
             ["**Volume**", "The **size** of the data", "Cloud storage, distributed file systems"],
@@ -484,7 +484,7 @@ export default {
         },
         {
           type: "table",
-          caption: "Traditional vs big-data analytics (slide 11)",
+          caption: "Traditional vs big-data analytics (PDF p. 1066)",
           head: ["Traditional", "Big data"],
           rows: [
             ["System producing specific results", "Platforms that support applications"],
@@ -499,17 +499,17 @@ export default {
         },
         {
           type: "p",
-          text: "**How it works (slide 12):** data collection → storage (e.g. HDFS) → processing (MapReduce, Spark) → analysis (statistics, ML, visualisation) → results for decisions. **Use cases (slides 13–15):** **Amazon** (demand forecasting, segmentation, Alexa, dynamic pricing, fraud, recommendations), **Ginger.io** (predicting mental-health episodes from phone behaviour: fewer messages may signal depression, more may signal mania), **KIA Motors** (sensor data for quality control, predictive maintenance and supply chain).",
+          text: "**How it works (PDF p. 1067):** data collection → storage (e.g. HDFS) → processing (MapReduce, Spark) → analysis (statistics, ML, visualisation) → results for decisions. **Use cases (PDF pp. 1068–1070):** **Amazon** (demand forecasting, segmentation, Alexa, dynamic pricing, fraud, recommendations), **Ginger.io** (predicting mental-health episodes from phone behaviour: fewer messages may signal depression, more may signal mania), **KIA Motors** (sensor data for quality control, predictive maintenance and supply chain).",
         },
         {
           type: "callout",
           kind: "warn",
-          title: "What big data analytics is NOT (slide 16)",
+          title: "What big data analytics is NOT (PDF p. 1071)",
           text: "Not a one-size-fits-all RDBMS with shared disk and memory · not only for “big data companies” · not only about volume · not just about technology · **not meant to replace RDBMS or the data warehouse**.",
         },
         {
           type: "table",
-          caption: "Six challenges and how to address them (slides 17–25)",
+          caption: "Six challenges and how to address them (PDF pp. 1072–1080)",
           head: ["Challenge", "Response"],
           rows: [
             ["**Defining clear objectives and use cases**", "Align with strategy; prioritise by impact; involve stakeholders"],
@@ -522,7 +522,7 @@ export default {
         },
         {
           type: "p",
-          text: "Also: real-time processing where needed, **cost management** (cost-effective storage, lifecycle), and building a **data-driven culture** (slides 24–25).",
+          text: "Also: real-time processing where needed, **cost management** (cost-effective storage, lifecycle), and building a **data-driven culture** (PDF pp. 1079–1080).",
         },
         {
           type: "callout",
@@ -535,15 +535,15 @@ export default {
     {
       id: "distpar",
       heading: "Lesson 2: Distributed vs parallel computing",
-      slides: "26–35",
+      slides: "1081–1090",
       blocks: [
         {
           type: "p",
-          text: "**The story (slides 26–27):** data poured in faster than one machine could handle. Four ideas saved the day: **distributed storage** (split files into blocks, copy them across machines), **parallel processing** (split jobs, gather results, reassign work if a machine fails), **in-memory computing** (keep data in RAM for repeated questions) and **streaming** (process events the moment they arrive).",
+          text: "**The story (PDF pp. 1081–1082):** data poured in faster than one machine could handle. Four ideas saved the day: **distributed storage** (split files into blocks, copy them across machines), **parallel processing** (split jobs, gather results, reassign work if a machine fails), **in-memory computing** (keep data in RAM for repeated questions) and **streaming** (process events the moment they arrive).",
         },
         {
           type: "table",
-          caption: "Distributed vs parallel systems (slides 29–35)",
+          caption: "Distributed vs parallel systems (PDF pp. 1084–1090)",
           head: ["", "Distributed system", "Parallel system"],
           rows: [
             ["**What**", "Independent computers connected by a **network**", "Several processors in **one** computer (or tightly coupled cluster)"],
@@ -567,11 +567,11 @@ export default {
     {
       id: "inmem",
       heading: "Lesson 3: Disk vs in-memory computing",
-      slides: "36–39",
+      slides: "1091–1094",
       blocks: [
         {
           type: "table",
-          caption: "The chef analogy (slides 37–38)",
+          caption: "The chef analogy (PDF pp. 1092–1093)",
           head: ["", "Traditional (disk-based)", "In-memory computing"],
           rows: [
             ["**Where data lives**", "On disk (SSD/HDD), loaded into RAM only when needed", "Mainly in **RAM**"],
@@ -581,22 +581,22 @@ export default {
         },
         {
           type: "p",
-          text: "**For big data (slide 39):** RAM is used for processing, increasing speed, and falling RAM prices make it affordable. **Volume** is addressed by in-memory computing; **variety** (unstructured data) by NoSQL databases; structured data stays in relational databases.",
+          text: "**For big data (PDF p. 1094):** RAM is used for processing, increasing speed, and falling RAM prices make it affordable. **Volume** is addressed by in-memory computing; **variety** (unstructured data) by NoSQL databases; structured data stays in relational databases.",
         },
       ],
     },
     {
       id: "hadoop",
       heading: "Lesson 4: The Hadoop ecosystem",
-      slides: "40–45",
+      slides: "1095–1100",
       blocks: [
         {
           type: "p",
-          text: "**Hadoop** is an *open-source framework that stores and processes big data with distributed storage and parallel processing on clusters of commodity hardware*, handling structured, semi-structured and unstructured data (slide 41).",
+          text: "**Hadoop** is an *open-source framework that stores and processes big data with distributed storage and parallel processing on clusters of commodity hardware*, handling structured, semi-structured and unstructured data (PDF p. 1096).",
         },
         {
           type: "table",
-          caption: "Who does what in the ecosystem (slides 42–45)",
+          caption: "Who does what in the ecosystem (PDF pp. 1097–1100)",
           head: ["Job", "Tool(s)"],
           rows: [
             ["**Storage**", "**HDFS** (distributed file system); **HBase** (NoSQL database on HDFS)"],
@@ -615,12 +615,12 @@ export default {
     {
       id: "hdfs",
       heading: "Lesson 5: HDFS: storing one file on many machines",
-      slides: "46–49",
+      slides: "1101–1104",
       blocks: [
         {
           type: "callout",
           kind: "formula",
-          title: "HDFS architecture (slide 47): director / worker",
+          title: "HDFS architecture (PDF p. 1102): director / worker",
           text: "- **NameNode** (the director, one per cluster): tracks every file, its permissions and **where each block lives**; manages the namespace (open, close, rename).\n- **DataNodes** (workers, on commodity hardware): store blocks as local files; create, delete and **replicate** blocks; serve reads and writes.",
         },
         {
@@ -630,7 +630,7 @@ export default {
         {
           type: "callout",
           kind: "example",
-          title: "Use case (slide 49): a national phone directory",
+          title: "Use case (PDF p. 1104): a national phone directory",
           text: "Surnames A on server 1, B on server 2, and so on; rebuilding the whole directory needs blocks from every server. Each piece is **replicated to two more servers by default** (three copies), so a failed server loses nothing; a development cluster may use no redundancy. Replicas also let work run **in parallel** on all servers, with **data locality** (computation runs where the data is).",
         },
       ],
@@ -638,15 +638,15 @@ export default {
     {
       id: "mapreduce",
       heading: "Lesson 6: MapReduce: split the work, then combine",
-      slides: "50–56",
+      slides: "1105–1111",
       blocks: [
         {
           type: "p",
-          text: "**MapReduce** is *a programming model that uses parallel processing to speed up large-scale data processing* across hundreds or thousands of servers (slide 51). A job that takes **10 hours** on one processor might take **about an hour** split into 10 parallel tasks (slide 52).",
+          text: "**MapReduce** is *a programming model that uses parallel processing to speed up large-scale data processing* across hundreds or thousands of servers (PDF p. 1106). A job that takes **10 hours** on one processor might take **about an hour** split into 10 parallel tasks (PDF p. 1107).",
         },
         {
           type: "table",
-          caption: "The steps (slides 53–54)",
+          caption: "The steps (PDF pp. 1108–1109)",
           head: ["Step", "What happens"],
           rows: [
             ["**Input**", "Structured or unstructured data, usually from HDFS"],
@@ -660,7 +660,7 @@ export default {
         {
           type: "callout",
           kind: "example",
-          title: "Worked example (slides 55–56): maximum temperature per city",
+          title: "Worked example (PDF pp. 1110–1111): maximum temperature per city",
           text: "Many files of pairs like ⟨Toronto, 18⟩, cities repeated across files.\n```flow\nTemperature files -> Split -> Map: emit city, temp -> Shuffle: group by city -> Reduce: max per city -> Tokyo 38, London 27, New York 33, Toronto 32\n```",
         },
         {
@@ -674,19 +674,19 @@ export default {
     {
       id: "spark",
       heading: "Lesson 7: Spark: keep it in memory",
-      slides: "57–68",
+      slides: "1112–1123",
       blocks: [
         {
           type: "p",
-          text: "**Why not just MapReduce? (slide 58)** It writes to disk between steps for fault tolerance and does **one pass** per job, a poor fit for **low-latency** queries and **iterative** algorithms (machine learning, graph algorithms) that reread the same data many times. **In-memory computing** stores data in RAM across a cluster and processes it in parallel.",
+          text: "**Why not just MapReduce? (PDF p. 1113)** It writes to disk between steps for fault tolerance and does **one pass** per job, a poor fit for **low-latency** queries and **iterative** algorithms (machine learning, graph algorithms) that reread the same data many times. **In-memory computing** stores data in RAM across a cluster and processes it in parallel.",
         },
         {
           type: "p",
-          text: "**Spark enables (slide 59):** (a) **low-latency queries**: load once into distributed memory, then answer query 1, 2, 3… at memory speed; (b) **efficient iterations**: iteration 2 reads iteration 1's results from memory, not disk.",
+          text: "**Spark enables (PDF p. 1114):** (a) **low-latency queries**: load once into distributed memory, then answer query 1, 2, 3… at memory speed; (b) **efficient iterations**: iteration 2 reads iteration 1's results from memory, not disk.",
         },
         {
           type: "table",
-          caption: "The Spark ecosystem (slides 60–63)",
+          caption: "The Spark ecosystem (PDF pp. 1115–1118)",
           head: ["Component", "Purpose"],
           rows: [
             ["**Spark Core**", "Base engine: memory management, fault recovery, scheduling, distributing and monitoring jobs, storage access"],
@@ -698,7 +698,7 @@ export default {
         },
         {
           type: "table",
-          caption: "How Spark works (slides 64–68)",
+          caption: "How Spark works (PDF pp. 1119–1123)",
           head: ["Concept", "Meaning"],
           rows: [
             ["**RDD**", "Resilient Distributed Dataset: the basic **fault-tolerant**, partitioned data abstraction"],
@@ -718,11 +718,11 @@ export default {
     {
       id: "streaming",
       heading: "Lesson 8: Modern distributed and streaming frameworks",
-      slides: "69–78",
+      slides: "1124–1133",
       blocks: [
         {
           type: "table",
-          caption: "Five frameworks (slides 71–78)",
+          caption: "Five frameworks (PDF pp. 1126–1133)",
           head: ["Framework", "Primary focus", "Processing model", "Latency", "Typical uses"],
           rows: [
             ["**Spark (Streaming)**", "General distributed batch + streaming; **DStreams** = streams as small batches (built on RDDs)", "**Batch-first, micro-batches**", "Seconds", "ETL, analytics, ML, graphs"],
@@ -743,15 +743,15 @@ export default {
     {
       id: "cloud",
       heading: "Lesson 9: Cloud-native data platforms",
-      slides: "79–87",
+      slides: "1134–1142",
       blocks: [
         {
           type: "p",
-          text: "A **cloud data platform** is *an integrated suite of cloud services to collect, store, process, analyse and act on data at scale*: no physical infrastructure to manage, **elastic scaling**, **pay-as-you-go**, all data types, and one central hub (slide 80).",
+          text: "A **cloud data platform** is *an integrated suite of cloud services to collect, store, process, analyse and act on data at scale*: no physical infrastructure to manage, **elastic scaling**, **pay-as-you-go**, all data types, and one central hub (PDF p. 1135).",
         },
         {
           type: "table",
-          caption: "Three platforms (slides 82–87)",
+          caption: "Three platforms (PDF pp. 1137–1142)",
           head: ["", "Snowflake", "Google BigQuery", "Databricks"],
           rows: [
             ["**Core idea**", "Separates **storage from compute** (scale each independently); multi-cloud", "**Serverless**: pay per query; automatic scaling", "**Lakehouse**: Spark + **Delta Lake**"],
@@ -766,11 +766,11 @@ export default {
     {
       id: "batchstream",
       heading: "Lesson 10: Batch or streaming for ML?",
-      slides: "88–93",
+      slides: "1143–1148",
       blocks: [
         {
           type: "table",
-          caption: "Recap (slides 89–90)",
+          caption: "Recap (PDF pp. 1144–1145)",
           head: ["", "Batch", "Streaming"],
           rows: [
             ["**Input**", "Bounded (finite)", "Unbounded: continuous **events**"],
@@ -784,17 +784,23 @@ export default {
         {
           type: "callout",
           kind: "formula",
-          title: "Two questions to decide (slides 91–92)",
+          title: "Two questions to decide (PDF pp. 1146–1147)",
           text: "**Q1. What are the latency requirements?** If the data's business value **decays within minutes**, don't choose batch. But most decisions aren't second-by-second, so batch is everywhere (reports, dashboards, replication).\n**Q2. What resources do you have?** **Batch is generally cheaper** to build, run and maintain.",
         },
         {
           type: "table",
-          caption: "Batch and streaming together in ML (slide 93)",
+          caption: "Batch and streaming together in ML (PDF p. 1148)",
           head: ["Phase", "Batch", "Streaming"],
           rows: [
             ["**Training**", "**Initial training** on large historical data", "**Continual training** on real-time data → adaptive models"],
             ["**Inference**", "**Batch inference** on large sets: daily sales predictions, monthly risk assessments", "**Real-time inference**: anomaly detection, live recommendations"],
           ],
+        },
+        {
+          type: "callout",
+          kind: "tip",
+          title: "📌 Asked in the EC-3 paper (Q2): volume, throughput, partitions and the batch-vs-stream decision",
+          text: "Pattern: events/s × size → MB/s and GB/day; peak × headroom ÷ partition capacity → partitions (round **up**); worst-case micro-batch staleness = interval (+ processing) vs the freshness requirement; then pick streaming only where data loses value within minutes (PDF p. 1146), batch elsewhere (cheaper, PDF p. 1147). Worked answer: ✍️ Solved Questions → *QP Q2*. Similar practice: L7 *T1-N1*, L11 *T5-N4*.",
         },
       ],
     },
@@ -876,6 +882,34 @@ export default {
     "Comparison tables score well: distributed vs parallel; Spark vs Flink vs Ray vs Dask; Snowflake vs BigQuery vs Databricks.",
   ],
 
+  problems: [
+    {
+      title: "📌 QP Q2 · Food delivery: 20,000 events/s, partitions, micro-batch staleness, skew",
+      marks: 5,
+      qp: 2,
+      pyq: "EC-3 question paper (past week), Q2",
+      question: `A food-delivery company generates order and rider events at an average of 20,000 events/s (peak = 5 × average), each about 1 KB. Workloads: W1 feature "restaurant average preparation time in the last 15 minutes" for the ETA model, no more than 1 minute stale at prediction time; W2 daily revenue report for finance; W3 weekly retraining of the ETA model on 6 months of history.
+(a) Compute the daily data volume and the peak ingest throughput in MB/s. If one stream partition sustains 5 MB/s, how many partitions are needed at peak with 25% headroom? A colleague proposes running everything as 15-minute micro-batches; show whether this satisfies W1. (3)
+(b) Decide which of W1–W3 should be streaming and which batch, and explain how you would avoid training-serving skew for the W1 feature when the model is trained in W3. (2)`,
+      solution: `### (a) (1 MB = 1,000 KB, 1 GB = 1,000 MB)
+- Average = 20,000 × 1 KB = 20,000 KB/s = **20 MB/s**
+- Daily volume = 20 MB/s × 86,400 s = 1,728,000 MB = **1,728 GB ≈ 1.73 TB/day**
+- Peak = 5 × 20 = **100 MB/s**; with 25% headroom 100 × 1.25 = 125 MB/s → 125 ÷ 5 = **25 partitions**
+- 15-minute micro-batch: the feature is refreshed only every 15 minutes, so just before a refresh it is **up to 15 minutes old** (plus processing time). **15 min ≫ 1 min → W1 is not satisfied.**
+### (b)
+| Workload | Choice | Why (PDF pp. 1146–1148) |
+|---|---|---|
+| W1 prep-time feature | **Streaming** | Value decays within minutes; 1-minute freshness |
+| W2 daily revenue | **Batch** (daily) | Not time-critical; batch is cheaper |
+| W3 weekly retraining on 6 months | **Batch** | Large historical data; batch is ideal for training |
+
+**Avoiding training-serving skew for W1:**
+- **One feature definition and one code path:** the streaming job computes the 15-minute window and writes each value to the **online store** (serving) **and** the **offline store** (history). W3 trains on those logged values instead of re-deriving them with different batch code (feature store, PDF pp. 909, 912; reuse the same feature-engineering code, p. 611; log-and-wait reuse, p. 904).
+- Training rows use the feature value **as it was at prediction time** (point-in-time); never use later data.
+- **Monitor staleness** and distribution drift of the feature (PDF p. 917).`,
+    },
+  ],
+
   theory: [
     {
       title: "MapReduce with an example",
@@ -886,7 +920,7 @@ export default {
 The idea (split into parallel map and reduce tasks), every step, key/value pairs, shuffle by key, and a worked example with output.
 
 ### Model answer
-**MapReduce** is a programming model that uses **parallel processing** to speed up large-scale data processing across hundreds or thousands of servers in a Hadoop cluster (slide 51). A job taking 10 hours on one processor might take about an hour as 10 parallel tasks (slide 52).
+**MapReduce** is a programming model that uses **parallel processing** to speed up large-scale data processing across hundreds or thousands of servers in a Hadoop cluster (PDF p. 1106). A job taking 10 hours on one processor might take about an hour as 10 parallel tasks (PDF p. 1107).
 
 | Step | Role |
 |---|---|
@@ -903,7 +937,7 @@ Log files: Toronto 18, Tokyo 37, London 22, ... -> Split across mappers -> Map: 
 
 **Why it scales:** mappers run in parallel on the nodes that **already hold the blocks** (data locality); failed tasks are re-run elsewhere; reducers work independently per key.
 
-**Limitation:** MapReduce writes intermediate results to disk and is one-pass, so it is slow for **iterative ML** and interactive queries, where **Spark's in-memory** model is preferred (slide 58).`,
+**Limitation:** MapReduce writes intermediate results to disk and is one-pass, so it is slow for **iterative ML** and interactive queries, where **Spark's in-memory** model is preferred (PDF p. 1113).`,
     },
     {
       title: "Hadoop (HDFS + MapReduce) vs Spark",
@@ -911,9 +945,9 @@ Log files: Toronto 18, Tokyo 37, London 22, ... -> Split across mappers -> Map: 
       question: "Describe HDFS architecture and explain why Apache Spark is preferred over MapReduce for machine-learning workloads. Describe Spark's architecture.",
       solution: `
 ### Model answer
-**HDFS (slides 47–49):** a director/worker file system. The **NameNode** holds the namespace and the location of every block; **DataNodes** store blocks and handle replication and reads/writes. Files are split into blocks spread across nodes and **replicated to two more nodes by default**, giving fault tolerance, parallelism and **data locality**.
+**HDFS (PDF pp. 1102–1104):** a director/worker file system. The **NameNode** holds the namespace and the location of every block; **DataNodes** store blocks and handle replication and reads/writes. Files are split into blocks spread across nodes and **replicated to two more nodes by default**, giving fault tolerance, parallelism and **data locality**.
 
-**Why Spark for ML (slides 58–59):**
+**Why Spark for ML (PDF pp. 1113–1114):**
 
 | | MapReduce | Spark |
 |---|---|---|
@@ -923,7 +957,7 @@ Log files: Toronto 18, Tokyo 37, London 22, ... -> Split across mappers -> Map: 
 | Interactive queries | High latency | Load once, query at memory speed |
 | Workloads | Batch | Batch + streaming + SQL + ML + graphs |
 
-**Spark architecture (slides 64–68):** the **driver program** creates a **SparkContext** (gateway to Spark), which works with the **cluster manager** to split a job into **tasks** on **worker nodes** (executors) that process **RDD partitions** and **cache** data. Transformations are **lazy**: Spark builds a **DAG** and optimises it before an action runs. **DataFrames** use the Catalyst optimiser. Libraries: Core, Streaming, **MLlib**, SQL, GraphX.
+**Spark architecture (PDF pp. 1119–1123):** the **driver program** creates a **SparkContext** (gateway to Spark), which works with the **cluster manager** to split a job into **tasks** on **worker nodes** (executors) that process **RDD partitions** and **cache** data. Transformations are **lazy**: Spark builds a **DAG** and optimises it before an action runs. **DataFrames** use the Catalyst optimiser. Libraries: Core, Streaming, **MLlib**, SQL, GraphX.
 
 \`\`\`flow
 HDFS blocks -> Spark driver builds DAG -> Cluster manager -> Executors load partitions into memory -> Iterate ML training in memory -> Model
@@ -945,9 +979,9 @@ HDFS blocks -> Spark driver builds DAG -> Cluster manager -> Executors load part
 | Failures | Re-run the job | Harder: data keeps arriving |
 | Cost | **Cheaper** | More expensive to build and run |
 
-**Deciding (slides 91–92):** (1) **latency**: does the data's value decay within minutes? For fraud blocking, yes. (2) **resources**: batch is cheaper, so use streaming only where needed.
+**Deciding (PDF pp. 1146–1147):** (1) **latency**: does the data's value decay within minutes? For fraud blocking, yes. (2) **resources**: batch is cheaper, so use streaming only where needed.
 
-**In ML (slide 93):**
+**In ML (PDF p. 1148):**
 - **Training:** **batch** for the initial model on three years of history; **streaming** for continual updates as new fraud patterns appear.
 - **Inference:** **batch** for bulk scoring (nightly risk review of all accounts); **streaming** for **real-time** scoring of each card payment.
 
@@ -956,7 +990,7 @@ HDFS blocks -> Spark driver builds DAG -> Cluster manager -> Executors load part
 Live card payments -> Kafka -> Flink: features in ms -> Real-time scoring -> Block or allow
 \`\`\`
 
-**Frameworks:** **Spark** (batch training on history; Structured Streaming for near-real-time), **Flink** for millisecond, exactly-once, event-time stream processing (slide 74), **Kafka** as the event broker; a lakehouse such as **Databricks** to unify both.`,
+**Frameworks:** **Spark** (batch training on history; Structured Streaming for near-real-time), **Flink** for millisecond, exactly-once, event-time stream processing (PDF p. 1129), **Kafka** as the event broker; a lakehouse such as **Databricks** to unify both.`,
     },
     {
       title: "Distributed vs parallel computing and the big-data challenges",
@@ -979,26 +1013,28 @@ Live card payments -> Kafka -> Flink: features in ms -> Real-time scoring -> Blo
 Data too big for one machine -> Split into blocks on many nodes -> Process blocks in parallel near the data -> Combine results -> Survive node failures via replicas
 \`\`\`
 
-**Two challenges (slides 19–25):**
+**Two challenges (PDF pp. 1074–1080):**
 - **Infrastructure and scalability:** choose cloud, pay-as-you-go platforms (Snowflake, BigQuery, Databricks) that scale storage and compute elastically.
 - **Privacy, security and compliance:** encryption, access control, anonymisation, and keeping up with regulations (over a third of budgets go to compliance and defence).`,
     },
   ],
 
   quiz: [
-    { q: "Which V refers to the reliability and accuracy of data?", options: ["Volume", "Velocity", "Veracity", "Value"], answer: 2, why: "Slide 8." },
-    { q: "Big-data analytics differs from traditional analytics by:", options: ["Moving data to the analysis", "Moving analysis closer to the data", "Centralised computing", "Avoiding ELT"], answer: 1, why: "Principle of locality (slides 9, 11)." },
-    { q: "A distributed system typically scales:", options: ["Vertically", "Horizontally by adding machines", "Only with more cores", "Not at all"], answer: 1, why: "Slide 34." },
-    { q: "Which is a single point of failure?", options: ["A distributed system", "A parallel system on one machine", "HDFS with replication", "A Kafka cluster"], answer: 1, why: "Slide 35." },
-    { q: "In HDFS, which component knows where every block is stored?", options: ["DataNode", "NameNode", "YARN", "ZooKeeper"], answer: 1, why: "Slide 47." },
-    { q: "By default, HDFS replicates each block onto how many additional servers?", options: ["0", "1", "2", "5"], answer: 2, why: "Two more servers, i.e. three copies (slide 49)." },
-    { q: "In MapReduce, sending all values with the same key to the same reducer is:", options: ["Splitting", "Mapping", "Shuffling", "Reducing"], answer: 2, why: "Slide 54." },
-    { q: "Which tool transfers data between relational databases and Hadoop?", options: ["Flume", "Sqoop", "Oozie", "Pig"], answer: 1, why: "Slide 44." },
-    { q: "Spark is faster than MapReduce for iterative ML mainly because it:", options: ["Uses more disks", "Keeps working data in memory", "Has no fault tolerance", "Uses SQL only"], answer: 1, why: "Slides 58–59." },
-    { q: "In Spark, nothing is computed until an action is called. This is:", options: ["Eager evaluation", "Lazy evaluation", "Shuffling", "Replication"], answer: 1, why: "Slide 65." },
-    { q: "Which framework is streaming-first with millisecond latency and exactly-once state?", options: ["Spark (DStreams)", "Apache Flink", "Dask", "Hive"], answer: 1, why: "Slides 74, 78." },
-    { q: "Which framework scales existing Pandas and NumPy code?", options: ["Ray", "Dask", "Flink", "Storm"], answer: 1, why: "Slide 77." },
-    { q: "Which platform is serverless and charges per TB scanned?", options: ["Snowflake", "BigQuery", "Databricks", "HDFS"], answer: 1, why: "Slides 83, 87." },
-    { q: "Initial model training on years of historical data is best done with:", options: ["Stream processing", "Batch processing", "Real-time inference", "Sensors"], answer: 1, why: "Slide 93." },
+    { q: "Which V refers to the reliability and accuracy of data?", options: ["Volume", "Velocity", "Veracity", "Value"], answer: 2, why: "PDF p. 1063." },
+    { q: "Big-data analytics differs from traditional analytics by:", options: ["Moving data to the analysis", "Moving analysis closer to the data", "Centralised computing", "Avoiding ELT"], answer: 1, why: "Principle of locality (PDF pp. 1064, 1066)." },
+    { q: "A distributed system typically scales:", options: ["Vertically", "Horizontally by adding machines", "Only with more cores", "Not at all"], answer: 1, why: "PDF p. 1089." },
+    { q: "Which is a single point of failure?", options: ["A distributed system", "A parallel system on one machine", "HDFS with replication", "A Kafka cluster"], answer: 1, why: "PDF p. 1090." },
+    { q: "In HDFS, which component knows where every block is stored?", options: ["DataNode", "NameNode", "YARN", "ZooKeeper"], answer: 1, why: "PDF p. 1102." },
+    { q: "By default, HDFS replicates each block onto how many additional servers?", options: ["0", "1", "2", "5"], answer: 2, why: "Two more servers, i.e. three copies (PDF p. 1104)." },
+    { q: "In MapReduce, sending all values with the same key to the same reducer is:", options: ["Splitting", "Mapping", "Shuffling", "Reducing"], answer: 2, why: "PDF p. 1109." },
+    { q: "Which tool transfers data between relational databases and Hadoop?", options: ["Flume", "Sqoop", "Oozie", "Pig"], answer: 1, why: "PDF p. 1099." },
+    { q: "Spark is faster than MapReduce for iterative ML mainly because it:", options: ["Uses more disks", "Keeps working data in memory", "Has no fault tolerance", "Uses SQL only"], answer: 1, why: "PDF pp. 1113–1114." },
+    { q: "In Spark, nothing is computed until an action is called. This is:", options: ["Eager evaluation", "Lazy evaluation", "Shuffling", "Replication"], answer: 1, why: "PDF p. 1120." },
+    { q: "Which framework is streaming-first with millisecond latency and exactly-once state?", options: ["Spark (DStreams)", "Apache Flink", "Dask", "Hive"], answer: 1, why: "PDF pp. 1129, 1133." },
+    { q: "Which framework scales existing Pandas and NumPy code?", options: ["Ray", "Dask", "Flink", "Storm"], answer: 1, why: "PDF p. 1132." },
+    { q: "Which platform is serverless and charges per TB scanned?", options: ["Snowflake", "BigQuery", "Databricks", "HDFS"], answer: 1, why: "PDF pp. 1138, 1142." },
+    { q: "Initial model training on years of historical data is best done with:", options: ["Stream processing", "Batch processing", "Real-time inference", "Sensors"], answer: 1, why: "PDF p. 1148." },
+    { topic: "QP practice", type: "num", q: "20,000 events/s × 1 KB for one day. Volume in GB (1 GB = 1,000 MB)?", answer: 1728, tol: 0.5, why: "20 MB/s × 86,400 s = 1,728,000 MB." },
+    { topic: "QP practice", type: "num", q: "Peak 100 MB/s, 25% headroom, 5 MB/s per partition. Partitions?", answer: 25, tol: 0.01, why: "125/5 = 25." },
   ],
 };

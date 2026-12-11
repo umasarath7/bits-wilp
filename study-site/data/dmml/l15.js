@@ -4,9 +4,9 @@
 
 export default {
   title: "Data Privacy, Governance & Responsible ML",
-  source: "L15-Data Privacy, Governance  Responsible ML.pptx · 52 slides",
+  source: "Consolidated exam PDF (Final Curated Watermark DMML.pdf) pp. 1243–1294 · all page numbers on this page are PDF pages",
   overview:
-    "ML runs on data about **people**: health records, card transactions, locations. Get it wrong and you get headlines like *“Data of 81.5 crore Indians dumped on dark web”* or *“Morgan Stanley fined 60 million dollars for data-protection mishaps”* (slide 5). This lecture covers what **data privacy** means and its **six pillars** (slides 4–14), the main **laws**: India's **DPDPA 2023**, the EU's **GDPR**, California's **CPRA** and the US health law **HIPAA** (slides 15–26), **privacy-preserving ML**: technical, institutional and ML measures including **differential privacy, homomorphic encryption, multi-party computation and federated learning** (slides 27–40), and **pseudonymisation, anonymisation (k-anonymity) and synthetic data** (slides 41–50).",
+    "ML runs on data about **people**: health records, card transactions, locations. Get it wrong and you get headlines like *“Data of 81.5 crore Indians dumped on dark web”* or *“Morgan Stanley fined 60 million dollars for data-protection mishaps”* (PDF p. 1247). This lecture covers what **data privacy** means and its **six pillars** (PDF pp. 1246–1256), the main **laws**: India's **DPDPA 2023**, the EU's **GDPR**, California's **CPRA** and the US health law **HIPAA** (PDF pp. 1257–1268), **privacy-preserving ML**: technical, institutional and ML measures including **differential privacy, homomorphic encryption, multi-party computation and federated learning** (PDF pp. 1269–1282), and **pseudonymisation, anonymisation (k-anonymity) and synthetic data** (PDF pp. 1283–1292).",
 
   simpleIntro: "Your phone knows where you sleep, your bank knows what you buy, your hospital knows your blood test results. ML is hungry for exactly this kind of data, so the question is: **how do we learn from people's data without betraying them?** This lecture answers in three parts: the **rules of good behaviour** (privacy pillars), the **laws** that enforce them (India's DPDPA, Europe's GDPR, California's CPRA, US health law HIPAA), and the **techniques** that let ML learn while keeping people private (federated learning, differential privacy, encryption, anonymisation).",
 
@@ -14,7 +14,7 @@ export default {
     {
       "id": "s-big",
       "heading": "1. The big picture",
-      "slides": "4–7",
+      "slides": "1246–1249",
       "blocks": [
         {
           "type": "cards",
@@ -48,7 +48,7 @@ export default {
     {
       "id": "s-pillars",
       "heading": "2. Six pillars of privacy",
-      "slides": "8–14",
+      "slides": "1250–1256",
       "blocks": [
         {
           "type": "table",
@@ -101,7 +101,7 @@ export default {
     {
       "id": "s-laws",
       "heading": "3. Four laws to know",
-      "slides": "15–26",
+      "slides": "1257–1268",
       "blocks": [
         {
           "type": "table",
@@ -154,7 +154,7 @@ export default {
     {
       "id": "s-measures",
       "heading": "4. Everyday protections",
-      "slides": "27–31",
+      "slides": "1269–1273",
       "blocks": [
         {
           "type": "table",
@@ -190,7 +190,7 @@ export default {
     {
       "id": "s-tech",
       "heading": "5. Four privacy techniques for ML",
-      "slides": "32–40",
+      "slides": "1274–1282",
       "blocks": [
         {
           "type": "table",
@@ -243,7 +243,7 @@ export default {
     {
       "id": "s-anon",
       "heading": "6. Hiding identities: three levels",
-      "slides": "41–50",
+      "slides": "1283–1292",
       "blocks": [
         {
           "type": "table",
@@ -307,17 +307,17 @@ export default {
     {
       id: "privacy",
       heading: "Lesson 1: What is data privacy, and what must organisations do?",
-      slides: "4–14",
+      slides: "1246–1256",
       blocks: [
         {
           type: "callout",
           kind: "formula",
-          title: "Definitions (slides 6–7)",
+          title: "Definitions (PDF pp. 1248–1249)",
           text: "**Data privacy** (information privacy): *a person should control their personal data, including how organisations collect, store and use it.* For companies this means getting **consent**, **protecting** data from misuse and letting users **manage** their data.\n**Data privacy compliance**: following the **laws and standards** for collecting, processing, storing and sharing personal information: consent, security measures, letting users access or delete data, and **documenting what you collect, why, and how long you keep it**.",
         },
         {
           type: "table",
-          caption: "Six pillars of privacy compliance (slides 8–14)",
+          caption: "Six pillars of privacy compliance (PDF pp. 1250–1256)",
           head: ["Pillar", "Meaning", "Example"],
           rows: [
             ["**Consent**", "Explicit, not assumed: people choose whether to share", "**Opt-in** checkbox for marketing emails"],
@@ -334,16 +334,17 @@ export default {
           title: "Memory hook: “CT-MS-AR”",
           text: "**C**onsent, **T**ransparency, **M**inimisation, **S**ecurity, **A**ccountability, **R**ights: “**C**ats **T**hink **M**ice **S**mell **A**wfully **R**ich”.",
         },
+        { type: "callout", kind: "tip", title: "Sure-shot topic 2 links here", text: "The **transparency** (PDF p. 1252) and **accountability** (PDF p. 1255) pillars are the two impacts asked in **topic 2: explainable AI for a financial institution with data lineage and data contracts**. Full answer on **L7 Lesson 6**." },
       ],
     },
     {
       id: "laws",
       heading: "Lesson 2: The key privacy laws",
-      slides: "15–26",
+      slides: "1257–1268",
       blocks: [
         {
           type: "table",
-          caption: "India: DPDPA 2023 (Digital Personal Data Protection Act) (slides 17–19)",
+          caption: "India: DPDPA 2023 (Digital Personal Data Protection Act) (PDF pp. 1259–1261)",
           head: ["Area", "Provision"],
           rows: [
             ["**Rights**", "Access; correction and **erasure**; **revoke consent**; grievance redressal; nominate someone to act on your behalf (death/incapacity), plus **consent managers**"],
@@ -355,11 +356,11 @@ export default {
         },
         {
           type: "p",
-          text: "**A typical DPDPA journey (slide 19):** (1) design privacy policies and procedures → (2) serve a **privacy notice** at collection points where consent is obtained → (3) document the **legal grounds** for all processing → (4) obtain adequate consent and a mechanism to **manage** it → (5) procedures for **grievances** → (6) a mechanism to respond to **data-principal rights** requests → (7) **technical and organisational safeguards** → (8) revisit **data-processor contracts** → (9) a **breach-notification** template for the Board and data principals → (10) inform data principals about earlier processing.",
+          text: "**A typical DPDPA journey (PDF p. 1261):** (1) design privacy policies and procedures → (2) serve a **privacy notice** at collection points where consent is obtained → (3) document the **legal grounds** for all processing → (4) obtain adequate consent and a mechanism to **manage** it → (5) procedures for **grievances** → (6) a mechanism to respond to **data-principal rights** requests → (7) **technical and organisational safeguards** → (8) revisit **data-processor contracts** → (9) a **breach-notification** template for the Board and data principals → (10) inform data principals about earlier processing.",
         },
         {
           type: "table",
-          caption: "EU: GDPR (General Data Protection Regulation, since 25 May 2018) (slides 20–22)",
+          caption: "EU: GDPR (General Data Protection Regulation, since 25 May 2018) (PDF pp. 1262–1264)",
           head: ["Area", "Provision"],
           rows: [
             ["**Scope**", "Any organisation **anywhere** processing data of people in the EU/EEA"],
@@ -371,7 +372,7 @@ export default {
         },
         {
           type: "table",
-          caption: "GDPR's seven principles (slide 22)",
+          caption: "GDPR's seven principles (PDF p. 1264)",
           head: ["Principle", "Meaning"],
           rows: [
             ["**Lawfulness, fairness, transparency**", "Lawful, fair, transparent to the person"],
@@ -385,7 +386,7 @@ export default {
         },
         {
           type: "table",
-          caption: "USA: CPRA and HIPAA (slides 23–26)",
+          caption: "USA: CPRA and HIPAA (PDF pp. 1265–1268)",
           head: ["", "CPRA (California Privacy Rights Act, 2023)", "HIPAA (Health Insurance Portability and Accountability Act)"],
           rows: [
             ["**Protects**", "California residents' personal information", "**Protected Health Information (PHI)**: medical records, billing, lab results"],
@@ -405,11 +406,11 @@ export default {
     {
       id: "ppml",
       heading: "Lesson 3: Privacy-preserving ML",
-      slides: "27–40",
+      slides: "1269–1282",
       blocks: [
         {
           type: "table",
-          caption: "Technical and institutional measures (slides 29–30, from *Reliable Machine Learning*)",
+          caption: "Technical and institutional measures (PDF pp. 1271–1272, from *Reliable Machine Learning*)",
           head: ["Measure", "What it means"],
           rows: [
             ["**Access controls**", "Personal data is **need-to-know**: engineers request access for a purpose; review access periodically"],
@@ -423,11 +424,11 @@ export default {
         },
         {
           type: "p",
-          text: "**Why ML needs special measures (slide 31):** collecting data for ML threatens privacy, and an attacker can even **extract private information memorised by a model**.",
+          text: "**Why ML needs special measures (PDF p. 1273):** collecting data for ML threatens privacy, and an attacker can even **extract private information memorised by a model**.",
         },
         {
           type: "table",
-          caption: "Four ML techniques (slides 32–40)",
+          caption: "Four ML techniques (PDF pp. 1274–1282)",
           head: ["Technique", "Idea in plain words", "Protects", "Strength", "Weakness"],
           rows: [
             ["**Differential privacy (DP)**", "Add carefully calibrated noise so the result is **almost the same whether or not any one person is in the data**", "Identity, raw data, features, **model**", "**Provable** privacy guarantee", "**Lower accuracy**"],
@@ -444,7 +445,7 @@ export default {
           type: "callout",
           kind: "tip",
           title: "Note on the slide title",
-          text: "Slide 36 abbreviates multi-party computation as “MCP”; the standard abbreviation (used in the slide's own text) is **MPC**.",
+          text: "PDF p. 1278 abbreviates multi-party computation as “MCP”; the standard abbreviation (used in the slide's own text) is **MPC**.",
         },
         {
           type: "callout",
@@ -457,15 +458,15 @@ export default {
     {
       id: "anon",
       heading: "Lesson 4: Pseudonymisation, anonymisation and synthetic data",
-      slides: "41–50",
+      slides: "1283–1292",
       blocks: [
         {
           type: "p",
-          text: "Anonymisation techniques can be applied to any dataset in the ML process to protect individuals and resist **de-anonymisation attacks**, and they let teams use ordinary ML frameworks, but on their own they can **reduce model accuracy** (slide 42).",
+          text: "Anonymisation techniques can be applied to any dataset in the ML process to protect individuals and resist **de-anonymisation attacks**, and they let teams use ordinary ML frameworks, but on their own they can **reduce model accuracy** (PDF p. 1284).",
         },
         {
           type: "table",
-          caption: "Three approaches (slides 43–50)",
+          caption: "Three approaches (PDF pp. 1285–1292)",
           head: ["Method", "What it does", "Still personal data under GDPR?", "Use"],
           rows: [
             ["**Pseudonymisation**", "Replace direct identifiers (name, address, SSN) with **codes**; a **key** can map back (useful to re-contact study participants)", "**Yes**: rare combinations (occupation “President”) or outside information can re-identify people", "Medical research, regulated analysis"],
@@ -476,18 +477,18 @@ export default {
         {
           type: "callout",
           kind: "formula",
-          title: "k-anonymity (slides 45–47)",
+          title: "k-anonymity (PDF pp. 1287–1289)",
           text: "A dataset is **k-anonymous** if, for any combination of the identifying attributes, **at least k people** share it, so nobody stands out in a group smaller than k.\n*Example:* require at least **10 people** for every (zip code, age) bucket by reporting **birth month or year** instead of the full date and only the **first 4 digits** of a 5-digit zip code. In medicine **k ≥ 5** is recommended; values above 50 have been reported.",
         },
         {
           type: "callout",
           kind: "warn",
-          title: "Pitfalls of synthetic data (slide 48)",
+          title: "Pitfalls of synthetic data (PDF p. 1290)",
           text: "(1) The generative model may carry **hidden (“cryptic”) bias**. (2) Because it is random, a real person's information may occasionally be reproduced. Hence it suits **testing systems**, not scientific analysis.",
         },
         {
           type: "p",
-          text: "**Slide 49's picture:** *pseudonymised* = “44455, male” (a code replaces the name); *anonymised* = “male” (nothing identifying left); *synthetic* = “male, 35 y/o” generated from statistics of real data.",
+          text: "**PDF p. 1291's picture:** *pseudonymised* = “44455, male” (a code replaces the name); *anonymised* = “male” (nothing identifying left); *synthetic* = “male, 35 y/o” generated from statistics of real data.",
         },
       ],
     },
@@ -556,7 +557,7 @@ export default {
 
   examTips: [
     "For law questions, use a comparison table (scope, rights, consent, penalties, special groups) and name the law precisely: DPDPA 2023, GDPR 2018, CPRA 2023, HIPAA.",
-    "For privacy-preserving ML, state what each technique protects, its strength and its weakness (the slide-40 table) and pick one for the scenario.",
+    "For privacy-preserving ML, state what each technique protects, its strength and its weakness (the PDF p. 1282 table) and pick one for the scenario.",
     "Always contrast pseudonymised (still personal data, reversible) with anonymised (not personal data) and explain k-anonymity with the zip-code example.",
     "Tie answers back to the six pillars: consent, transparency, minimisation, security, accountability, rights.",
   ],
@@ -586,7 +587,7 @@ Global model -> Each hospital trains on local records -> Clip updates and add DP
 
 **Recommendation:** **federated learning + differential privacy** (and secure aggregation): data stays local, updates leak little, and the guarantee is provable. Use HE only for an external prediction service.
 
-**Supporting measures (slides 29–30):** need-to-know **access control** and **access logging**, data **minimisation** and **separation** (names apart from features), **ethics training**, written access guidelines, and **privacy by design**. Consent and transparency notices cover research use; breach-notification procedures are in place.`,
+**Supporting measures (PDF pp. 1271–1272):** need-to-know **access control** and **access logging**, data **minimisation** and **separation** (names apart from features), **ethics training**, written access guidelines, and **privacy by design**. Consent and transparency notices cover research use; breach-notification procedures are in place.`,
     },
     {
       title: "GDPR vs DPDPA for an ML product",
@@ -625,10 +626,10 @@ Consent with purpose and language -> Collect minimum data -> Pseudonymize and se
 | What | Replace names/IDs with codes; a key can reverse it | **Irreversibly** remove direct and indirect identifiers | Artificial records generated to mimic real statistics |
 | Re-identification | Possible (unique combinations, external data) | Practically impossible | Small chance real data leaks |
 | GDPR status | **Still personal data** | **Not** personal data | — |
-| Example (slide 49) | “44455, male” | “male” | “male, 35 years old” |
+| Example (PDF p. 1291) | “44455, male” | “male” | “male, 35 years old” |
 | Best use | Medical research needing re-contact | Secondary use: cross-border collaboration, AI development, hospital data lakes | **Testing** software/IT systems |
 
-**k-anonymity (slides 46–47):** every combination of identifying attributes must be shared by **at least k people**. Example: town data where each (zip code, age) bucket must contain ≥ 10 people: report **birth year or month** instead of date and only the **first 4 digits** of the zip code. In medicine **k ≥ 5** is recommended.
+**k-anonymity (PDF pp. 1288–1289):** every combination of identifying attributes must be shared by **at least k people**. Example: town data where each (zip code, age) bucket must contain ≥ 10 people: report **birth year or month** instead of date and only the **first 4 digits** of the zip code. In medicine **k ≥ 5** is recommended.
 
 \`\`\`flow
 Raw records -> Remove direct identifiers -> Generalize quasi-identifiers: age band, zip prefix -> Check every group has at least k people -> Release anonymized dataset
@@ -639,19 +640,19 @@ Raw records -> Remove direct identifiers -> Generalize quasi-identifiers: age ba
   ],
 
   quiz: [
-    { q: "A marketing-email checkbox the user must actively tick reflects which pillar?", options: ["Transparency", "Consent (opt-in)", "Security", "Accountability"], answer: 1, why: "Slide 9." },
-    { q: "A fitness app collecting only workout locations illustrates:", options: ["Data minimisation", "Portability", "Encryption", "Pseudonymisation"], answer: 0, why: "Slide 11." },
-    { q: "Minimum penalty for a breach under India's DPDPA 2023:", options: ["₹5 crore", "₹50 crore", "€20 million", "4% of turnover"], answer: 1, why: "Slide 17." },
-    { q: "Under DPDPA, collection notices must be available in:", options: ["English only", "Hindi and English", "All 22 languages of the 8th Schedule", "Any one regional language"], answer: 2, why: "Slide 17." },
-    { q: "Maximum GDPR fine:", options: ["€1 million", "€20 million or 4% of global turnover, whichever is higher", "2% of profit", "₹50 crore"], answer: 1, why: "Slide 21." },
-    { q: "Which GDPR principle says keep identifying data only as long as necessary?", options: ["Purpose limitation", "Storage limitation", "Accuracy", "Accountability"], answer: 1, why: "Slide 22." },
-    { q: "Under CPRA, consumers can:", options: ["Only view data", "Opt out of the sale or sharing of their data", "Fine companies directly", "Access others' data"], answer: 1, why: "Slide 23." },
-    { q: "HIPAA protects:", options: ["Card numbers", "Protected Health Information", "Social-media posts", "Source code"], answer: 1, why: "Slide 24." },
-    { q: "Which technique gives a provable privacy guarantee but reduces model accuracy?", options: ["Differential privacy", "Federated learning", "Pseudonymisation", "Access logging"], answer: 0, why: "Slides 33, 40." },
-    { q: "Training a model on encrypted data so the provider never sees plain text is:", options: ["Homomorphic encryption", "k-anonymity", "Federated learning", "Synthetic data"], answer: 0, why: "Slide 34." },
-    { q: "Training locally on each hospital's data and sharing only model updates is:", options: ["MPC", "Federated learning", "Anonymisation", "Differential privacy"], answer: 1, why: "Slide 38." },
-    { q: "Under GDPR, pseudonymised data is:", options: ["Not personal data", "Still personal data", "Synthetic data", "Always anonymous"], answer: 1, why: "Slide 44." },
-    { q: "Recommended minimum k for k-anonymity in the medical domain:", options: ["1", "2", "5", "1000"], answer: 2, why: "Slide 47." },
-    { q: "Synthetic data is best suited for:", options: ["Scientific analysis", "Testing software and IT systems", "Replacing consent", "Clinical diagnosis"], answer: 1, why: "Slides 48, 50." },
+    { q: "A marketing-email checkbox the user must actively tick reflects which pillar?", options: ["Transparency", "Consent (opt-in)", "Security", "Accountability"], answer: 1, why: "PDF p. 1251." },
+    { q: "A fitness app collecting only workout locations illustrates:", options: ["Data minimisation", "Portability", "Encryption", "Pseudonymisation"], answer: 0, why: "PDF p. 1253." },
+    { q: "Minimum penalty for a breach under India's DPDPA 2023:", options: ["₹5 crore", "₹50 crore", "€20 million", "4% of turnover"], answer: 1, why: "PDF p. 1259." },
+    { q: "Under DPDPA, collection notices must be available in:", options: ["English only", "Hindi and English", "All 22 languages of the 8th Schedule", "Any one regional language"], answer: 2, why: "PDF p. 1259." },
+    { q: "Maximum GDPR fine:", options: ["€1 million", "€20 million or 4% of global turnover, whichever is higher", "2% of profit", "₹50 crore"], answer: 1, why: "PDF p. 1263." },
+    { q: "Which GDPR principle says keep identifying data only as long as necessary?", options: ["Purpose limitation", "Storage limitation", "Accuracy", "Accountability"], answer: 1, why: "PDF p. 1264." },
+    { q: "Under CPRA, consumers can:", options: ["Only view data", "Opt out of the sale or sharing of their data", "Fine companies directly", "Access others' data"], answer: 1, why: "PDF p. 1265." },
+    { q: "HIPAA protects:", options: ["Card numbers", "Protected Health Information", "Social-media posts", "Source code"], answer: 1, why: "PDF p. 1266." },
+    { q: "Which technique gives a provable privacy guarantee but reduces model accuracy?", options: ["Differential privacy", "Federated learning", "Pseudonymisation", "Access logging"], answer: 0, why: "PDF pp. 1275, 1282." },
+    { q: "Training a model on encrypted data so the provider never sees plain text is:", options: ["Homomorphic encryption", "k-anonymity", "Federated learning", "Synthetic data"], answer: 0, why: "PDF p. 1276." },
+    { q: "Training locally on each hospital's data and sharing only model updates is:", options: ["MPC", "Federated learning", "Anonymisation", "Differential privacy"], answer: 1, why: "PDF p. 1280." },
+    { q: "Under GDPR, pseudonymised data is:", options: ["Not personal data", "Still personal data", "Synthetic data", "Always anonymous"], answer: 1, why: "PDF p. 1286." },
+    { q: "Recommended minimum k for k-anonymity in the medical domain:", options: ["1", "2", "5", "1000"], answer: 2, why: "PDF p. 1289." },
+    { q: "Synthetic data is best suited for:", options: ["Scientific analysis", "Testing software and IT systems", "Replacing consent", "Clinical diagnosis"], answer: 1, why: "PDF pp. 1290, 1292." },
   ],
 };
