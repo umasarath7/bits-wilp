@@ -171,6 +171,7 @@ export default {
       heading: "Lesson 5: How do we estimate the probabilities from a table?",
       slides: "20–24",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely as a short part tomorrow (Sessions 1–7 ≈ 20% of marks)", text: "The regular paper took only precision/recall and a model-choice question from Sessions 1–7, so expect about 8 marks from the rest of the pre-midsem syllabus, usually as a 2–3-mark (b) part. **Practise:** B-Q3(b) Naive Bayes spam posterior + Laplace smoothing in 🔮 Predicted Paper." },
         {
           type: "p",
           text: "Everything Naïve Bayes needs comes from counting in the training table (slide 21):",

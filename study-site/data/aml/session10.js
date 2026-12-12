@@ -14,6 +14,7 @@ export default {
       heading: "Lesson 1: Why combine learners?",
       slides: "3–8",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q1 (trees & ensembles)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** C-Q1(a) majority-vote ensemble error in 🔮 Predicted Paper." },
         { type: "callout", kind: "tip", title: "🔗 ML overlap: 🔀 partial (ML Module 9)", text: "**Shared:** why combine learners, bagging, random forests, AdaBoost. **AML only:** fusion/voting rules, polynomial committee illustration. **ML only (skip for AML):** gradient boosting, XGBoost, stacking." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "Would you rather trust **one** doctor's opinion or a **panel** of doctors? Each doctor has blind spots, but different doctors have *different* blind spots, so a panel's combined verdict is usually better than any single member's. That's an **ensemble**.\n\nThe panel only helps if the doctors are **different** (five copies of the same doctor add nothing) and each is **reasonably competent**. So we make models different on purpose: different algorithms, different settings, different inputs, or different samples of the data."},
         {
@@ -51,6 +52,7 @@ export default {
       heading: "Lesson 2: Combining the outputs: voting and fusion rules",
       slides: "9–11, 25–30",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q1 (trees & ensembles)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** B-Q1(b) sum/product/max/median fusion rules in 🔮 Predicted Paper." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "How does the panel reach a verdict? Several voting styles:\n- **Average (sum):** everyone's scores are averaged. Fair and smooth.\n- **Weighted average:** trust the better experts more.\n- **Median:** ignore the extremists.\n- **Max / min:** follow the most / least enthusiastic member.\n- **Product:** multiply scores, so **any one member saying 0 vetoes** that class.\n\nWhy averaging helps: each wiggly, over-excited model is wrong in its own random direction; averaging cancels the random wiggles (variance) while keeping the shared correct trend."},
         {
           type: "callout",
@@ -85,6 +87,7 @@ export default {
       heading: "Lesson 3: Bagging (bootstrap aggregating)",
       slides: "12–14",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q1 (trees & ensembles)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** A-Q1(b) bootstrap 632/368 and C-Q1(a) in 🔮 Predicted Paper." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "**Bagging** = make many slightly different training sets out of one, train a model on each, and let them vote.\n\nHow do you make “different” datasets from one? **Bootstrapping**: draw rows **with replacement**, like pulling names from a hat and putting each name back before the next draw. Some rows get picked twice, some not at all. Each bootstrap sample therefore contains about **63%** of the original rows (the rest, about 37%, are “out-of-bag”).\n\nBagging helps most with **jumpy** models (deep trees), whose predictions change a lot when the data changes slightly: their votes average out the jumpiness."},
         {
           type: "callout",
@@ -120,6 +123,7 @@ export default {
       heading: "Lesson 4: Random forests",
       slides: "15",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q1 (trees & ensembles)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** A-Q1(b) random forest vs bagging in 🔮 Predicted Paper." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "A **random forest** is bagging with decision trees, plus one more twist: at every split, each tree may only look at a **random handful of columns**. Why? If one column is very strong, every bagged tree would ask it first and they'd all look alike (a panel of clones). Forcing different columns makes the trees **disagree more**, and a panel that disagrees in random ways averages out better."},
         {
           type: "callout",
@@ -141,6 +145,7 @@ export default {
       heading: "Lesson 5: Boosting and AdaBoost",
       slides: "16–23, 31–42",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q1 (trees & ensembles)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** B-Q1(a) AdaBoost weights over two rounds in 🔮 Predicted Paper." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "Bagging trains its experts **independently, in parallel**. **Boosting** trains them **one after another, each one studying the previous ones' mistakes**, like a coaching session: after each mock test, the coach makes the next practice set focus on the questions you got wrong.\n\n**AdaBoost** does this with weights:\n1. Start with every example equally important.\n2. Train a simple model (often a one-question tree, a “stump”). Measure its **weighted error $\\epsilon$**.\n3. Give the model a **say $\\alpha$**: lower error → bigger say.\n4. **Increase** the weights of the examples it got wrong and **decrease** the ones it got right, so the next model focuses on the hard cases.\n5. Repeat. Final answer = **weighted vote** of all the models, each counting $\\alpha$ times.\n\nIf a model is worse than coin-flipping $(\\epsilon > 0.5)$, stop; it's no use."},
         {"type": "callout", "kind": "tip", "title": "Read the symbols aloud", "text": "- $\\epsilon_j$ “epsilon-j” = weighted error of model j (sum of the weights of the examples it got wrong).\n- $\\alpha_j = \\frac{1}{2}\\ln\\frac{1 - \\epsilon_j}{\\epsilon_j}$ = model j's say. $\\epsilon = 0.3$ → $\\alpha = 0.42$; $\\epsilon = 0.1$ → $\\alpha = 1.1$.\n- $p^t$ = weight (importance) of example t. Wrong: $\\times e^{\\alpha}$ (up); right: $\\times e^{-\\alpha}$ (down); then divide by the total so the weights sum to 1.\n- $H(x) = \\text{sign}(\\sum\\alpha_jh_j(x))$ = the weighted vote: add up ±1 votes times their $\\alpha$, then take the sign."},
         {

@@ -278,6 +278,7 @@ export default {
       heading: "Lesson 6: How is data fed in, and how are predictions made?",
       slides: "40–41",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely as a short part tomorrow (Sessions 1–7 ≈ 20% of marks)", text: "The regular paper took only precision/recall and a model-choice question from Sessions 1–7, so expect about 8 marks from the rest of the pre-midsem syllabus, usually as a 2–3-mark (b) part. **Practise:** C-Q6(b) batch vs online learning in 🔮 Predicted Paper." },
         {
           type: "p",
           text: "The type of feedback is only one way to describe an ML system. The slides add two more questions that are **completely separate** from the first. Think of them as two more labels you can stick on any system.",

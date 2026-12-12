@@ -183,6 +183,7 @@ export default {
       heading: "Lesson 5: How do we train it? Gradient descent (with the slide-20 example)",
       slides: "14, 20–23",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely as a short part tomorrow (Sessions 1–7 ≈ 20% of marks)", text: "The regular paper took only precision/recall and a model-choice question from Sessions 1–7, so expect about 8 marks from the rest of the pre-midsem syllabus, usually as a 2–3-mark (b) part. **Practise:** B-Q4(b) logistic-regression prediction, log-loss and boundary in 🔮 Predicted Paper." },
         {
           type: "p",
           text: "Now we minimise $J(\\theta)$ with gradient descent, exactly as in Session 4: start somewhere, step downhill, repeat (slide 14). When you work out the derivative of log-loss, something lovely happens: the messy sigmoid terms cancel, and the update has **exactly the same form as linear regression**.",

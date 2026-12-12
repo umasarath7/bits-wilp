@@ -1,6 +1,9 @@
 // AML — Contact Session 9: Decision Trees
 // Source: CourseFiles/AML/ContactSession9-DecisionTrees.ppt (44 slides). Every lesson cites its slides.
 
+import { forSession } from "./pyq-regular.js";
+const RQ = forSession(9);
+
 export default {
   title: "Decision Trees",
   source: "ContactSession9-DecisionTrees.ppt · 44 slides · consolidated exam PDF pp. 365–408",
@@ -61,6 +64,7 @@ export default {
       heading: "Lesson 2: Choosing the best split: impurity and gain",
       slides: "7–10",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q1(a): less likely tomorrow", text: "The regular paper examined this lesson: **Q1(a)**, entropy of the class and information gain for two attributes on 10 loan records. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "Which question is “best”? The one whose answers produce the **cleanest piles**.\n\nWe need a meter for “how mixed is this pile?”. Picture a bag of red and blue balls:\n- all red → perfectly clean (impurity 0);\n- half and half → as mixed as it gets (impurity at its maximum).\n\nThree meters, all agreeing on that idea:\n- **Entropy:** “how surprised am I when I draw a ball?” (0 to 1 for two classes).\n- **Gini:** “if I draw two balls, what's the chance they differ?” (0 to 0.5).\n- **Classification error:** “if I always guess the majority colour, how often am I wrong?” (0 to 0.5).\n\n**Gain** = mess before the question − (weighted) mess after it. Pick the question with the **biggest gain**."},
         {"type": "callout", "kind": "tip", "title": "Read the symbols aloud", "text": "- $p(i \\mid t)$ “p of i given t” = the fraction of the pile at node t that is class i.\n- $\\log_2$ = log base 2 ($\\ln x / \\ln 2$ on a calculator).\n- $\\frac{N(v_j)}{N}$ = the share of examples that go down branch j (the weight).\n- $\\Delta$ “delta” = the gain (the drop in mess)."},
         {
@@ -102,6 +106,7 @@ export default {
       heading: "Lesson 3: Gini splits for binary, nominal and continuous attributes",
       slides: "11–14",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q1 (trees)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** A-Q1(a) Gini with a continuous attribute in 🔮 Predicted Paper." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "For each candidate question: (1) split the data, (2) compute Gini for each piece, (3) **weight each piece by its size** and add up. The question with the **lowest weighted Gini** wins, which is the same as the biggest gain. For number columns, line the values up in order and try cutting between neighbours, mostly where the class changes."},
         {
           type: "callout",
@@ -136,6 +141,7 @@ export default {
       heading: "Lesson 4: Building a tree by information gain: the job-offer example",
       slides: "16–28",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q1(a): less likely tomorrow", text: "The regular paper examined this lesson: **Q1(a)**, choosing the root by information gain. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "This is the full exam routine on one story: 18 candidates, will each get a job offer?\n\nAt each step, ask: “**Which single question best separates the offered from the rejected?**”\n- At the top, **Aptitude** wins: everyone with Low aptitude was rejected (a perfectly clean pile, so that branch is finished).\n- Among the High-aptitude candidates, **Communication** wins: Good communicators were all offered.\n- Among High aptitude + Bad communication, **CGPA** settles it.\n\nNotice what never gets asked: Programming skill. Its gain was always tiny, so the tree simply ignores it. Trees pick their own important features."},
         {
           type: "callout",
@@ -201,6 +207,7 @@ export default {
       heading: "Lesson 5: Characteristics of decision-tree induction",
       slides: "29, 44",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q1(b): less likely tomorrow", text: "The regular paper examined this lesson: **Q1(b)**, one limitation of decision trees. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers. Data fragmentation and rectilinear boundaries are still fair game: see C-Q1(b)." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "Trees are **cheap, fast and explainable**, and they ignore useless columns on their own. Two weaknesses to remember:\n- **Data fragmentation:** after many questions, the piles at the bottom are tiny, too small to trust.\n- **Box-shaped boundaries:** each question looks at one column at a time, so the boundaries are always straight horizontal/vertical cuts, like a staircase. A diagonal border needs many steps."},
         {
           type: "table",
@@ -229,6 +236,7 @@ export default {
       heading: "Lesson 6: Overfitting in decision trees",
       slides: "30–40",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q1(b): less likely tomorrow", text: "The regular paper examined this lesson: **Q1(b)**, what overfitting in a decision tree is. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "A tree allowed to grow forever will create a special rule for every odd example, including **mistakes in the data**. It's like a student who memorises that “question 7 on last year's paper had answer C”: perfect on old papers, useless on new ones.\n\nThe mammal example shows it clearly: two animals were mislabelled in training, the big tree added a “four-legged?” question just to explain them, and then it got humans and dolphins wrong. The smaller tree did better on new animals."},
         {
           type: "callout",
@@ -271,6 +279,7 @@ export default {
       heading: "Lesson 7: Handling overfitting: pre-pruning and post-pruning",
       slides: "41–43",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q1(b): less likely tomorrow", text: "The regular paper examined this lesson: **Q1(b)**, two techniques to handle overfitting (pre- and post-pruning). The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "Pruning = **gardening**. Either you stop the plant growing in the wrong places early (**pre-pruning**: “don't split tiny groups, don't split if it barely helps”), or you let it grow and then **cut back** the branches that don't help on fresh validation data (**post-pruning**), replacing the cut branch with a single leaf holding its majority answer."},
         {
           type: "table",
@@ -408,6 +417,7 @@ export default {
       question: "Annual income (K) with class: 60 N, 70 N, 75 N, 85 Y, 90 Y, 95 Y, 100 N, 120 N, 125 N, 220 N. Find the best split.",
       solution: "*Exercise solution prepared for the website.*\nClass changes between 75 and 85 (midpoint 80) and between 95 and 100 (97.5).\n≤ 80: left (0Y, 3N) 0, right (3Y, 4N) 0.490 → (7/10)(0.490) = **0.343**.\n≤ 97.5: left (3Y, 3N) 0.5, right (0Y, 4N) 0 → (6/10)(0.5) = **0.300** ← best.\nSplit at **Income ≤ 97.5K**.",
     },
+    ...RQ.problems,
   ],
 
   theory: [
@@ -441,6 +451,7 @@ export default {
       question: "Describe ID3 and its inductive bias.",
       solution: "ID3 grows a tree with Hunt's algorithm, choosing at each step the attribute with the highest information gain. It keeps a single hypothesis, can't enumerate the alternative consistent trees, and never backtracks (greedy). Inductive bias: prefer shorter trees, and trees with high-gain attributes near the root (slide 44).",
     },
+    ...RQ.theory,
   ],
 
   quiz: [

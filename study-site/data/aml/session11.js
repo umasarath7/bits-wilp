@@ -1,6 +1,9 @@
 // AML — Contact Session 11: Unsupervised learning (hierarchical clustering, k-means, EM)
 // Source: CourseFiles/AML/ContactSession11-UnsupLearning.pptx (45 slides). Every lesson cites its slides.
 
+import { forSession } from "./pyq-regular.js";
+const RQ = forSession(11);
+
 export default {
   title: "Unsupervised Learning: Hierarchical Clustering, K-Means & EM",
   source: "ContactSession11-UnsupLearning.pptx · 45 slides · consolidated exam PDF pp. 451–495",
@@ -37,6 +40,7 @@ export default {
       heading: "Lesson 2: Agglomerative hierarchical clustering",
       slides: "4–14, 18",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q2(a): less likely tomorrow", text: "The regular paper examined this lesson: **Q2(a)**, single-linkage agglomerative clustering with Manhattan distance. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "**Agglomerative clustering = making friends at a party.** At first everyone stands alone. Then the two people who are **closest** pair up. Then the next closest pair (people or small groups) merge, and so on, until the whole party is one big group. Write down who merged when, and at what distance, and you get a family tree of groups called a **dendrogram**. Cut the tree at any height to get that many groups.\n\nThe one decision: how far apart are two *groups*?\n- **Single link (MIN):** the distance between their **closest** members (one friendly pair is enough).\n- **Complete link (MAX):** the distance between their **farthest** members (everyone must be fairly close).\n- **Group average:** the average over all pairs."},
         {
           type: "callout",
@@ -81,6 +85,7 @@ export default {
       heading: "Lesson 3: Worked example: six points, single link",
       slides: "15–17",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q2(a): less likely tomorrow", text: "The regular paper examined this lesson: **Q2(a)**, single-linkage merges step by step. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers. Complete and average linkage were **not** asked: see Session 14, Lesson 5." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "Exam routine: find the **smallest number** in the distance table → merge those two → rewrite the table with the new group's row (using MIN, MAX or average of the old rows) → repeat. Keep a list of “merged A + B at height h”; that list *is* the dendrogram."},
         {
           type: "table",
@@ -116,6 +121,7 @@ export default {
       heading: "Lesson 4: K-means: the objective and the two steps",
       slides: "21–39",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q3(a): less likely tomorrow", text: "The regular paper examined this lesson: **Q3(a)**, k-means with k = 2 to convergence and the distortion J. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "**k-means = placing K pizza shops in a city.** You want each customer to be close to *their* shop.\n1. Drop K shops anywhere.\n2. **Assign:** every customer goes to their **nearest** shop (the E-step).\n3. **Move:** each shop relocates to the **centre (average location)** of its customers (the M-step).\n4. Repeat steps 2–3 until no shop moves.\n\nEach round can only make the total travel distance smaller (never larger), so it always settles down. But where you drop the shops at the start can change the final answer, so in practice you try a few different starts."},
         {"type": "callout", "kind": "tip", "title": "Read the symbols aloud", "text": "- $\\mu_k$ “mu-k” = the centre (mean) of cluster k: the pizza shop.\n- $r_{nk}$ = 1 if point n belongs to cluster k, otherwise 0.\n- $\\|x_n - \\mu_k\\|^2$ = squared distance from point n to its centre.\n- $J = \\sum_n\\sum_k r_{nk}\\|x_n - \\mu_k\\|^2$ = total squared distance from points to their own centres. k-means makes J as small as it can.\n- $\\arg\\min_j$ “the j that gives the minimum” = the nearest centre."},
         {
@@ -167,6 +173,7 @@ export default {
       heading: "Lesson 5: Mixture models and the EM algorithm",
       slides: "40–44",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q2 (hierarchical & EM)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** C-Q2 one E-step and M-step in 🔮 Predicted Paper." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "k-means makes **hard** decisions: each point belongs 100% to one group. But a point halfway between two groups is honestly **uncertain**.\n\n**EM with Gaussian mixtures** makes **soft** decisions: “this point is 70% group A, 30% group B”. Each group is a bell curve with its own centre and width.\n- **E-step:** for every point, work out the probability it belongs to each bell curve.\n- **M-step:** move and resize each bell curve using those probabilities as partial votes.\n- Repeat until the curves stop changing.\n\nIt's k-means with **probabilities instead of yes/no**, and with groups allowed to be wide or narrow."},
         {
           type: "p",
@@ -292,6 +299,7 @@ export default {
       question: "Point $x = 5.0$ lies between two clusters with means 2.48 and 7.56. How would k-means and EM treat it differently?",
       solution: "*Exercise solution prepared for the website.*\nK-means assigns it entirely to the nearer centre (|$5 - 2.48$| = 2.52 < 2.56 → cluster 1). EM gives it a probability for each cluster based on both Gaussians (the wide left Gaussian gives it much more density than the narrow right one), so it contributes partially to each mean.",
     },
+    ...RQ.problems,
   ],
 
   theory: [
@@ -313,6 +321,7 @@ export default {
       question: "Why use a mixture of Gaussians? Describe EM clustering.",
       solution: "A single Gaussian is unimodal and can't fit multimodal data (e.g. Old Faithful). A mixture Σπₖ𝒩($\\mu_k$, $\\sigma_k^2$) can. EM estimates its parameters by maximum likelihood with unknown assignments: the E-step computes each point's probability of belonging to each component; the M-step re-estimates means, variances and weights using those probabilities; repeat until stable. K-means is the hard-assignment special case (slides 40–44).",
     },
+    ...RQ.theory,
   ],
 
   quiz: [

@@ -55,6 +55,7 @@ export default {
       heading: "Lesson 2: How do we measure the margin? The geometry",
       slides: "11–13",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely as a short part tomorrow (Sessions 1–7 ≈ 20% of marks)", text: "The regular paper took only precision/recall and a model-choice question from Sessions 1–7, so expect about 8 marks from the rest of the pre-midsem syllabus, usually as a 2–3-mark (b) part. **Practise:** C-Q3(b) SVM margin and support vectors in 🔮 Predicted Paper." },
         {
           type: "p",
           text: "To maximise the margin we need a formula for it. There's a subtlety first: the line $w^Tx + b = 0$ is the same line as $2w^Tx + 2b = 0$, because scaling w and b doesn't move it. So we fix the scale with a convenient convention (the **canonical form**): choose w and b so that the support vectors satisfy $w^Tx + b = +1$ (positive side) and $w^Tx + b = -1$ (negative side).",

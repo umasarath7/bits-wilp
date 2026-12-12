@@ -3,6 +3,9 @@
 // Source: CourseFiles/AML/Watermark_BITS_WILP_AML.pdf (consolidated open-book PDF), pages 526–595.
 // "page N" = page of that PDF. Every number was recomputed with numpy; PDF slips are flagged on the page.
 
+import { forSession } from "./pyq-regular.js";
+const RQ = forSession(13);
+
 export default {
   title: "Deep Learning II: CNNs & RNNs",
   source: "Consolidated PDF (Watermark_BITS_WILP_AML.pdf) · pages 526–595",
@@ -16,6 +19,7 @@ export default {
       heading: "Lesson 1: Why not use a plain neural network for images?",
       slides: "527–533",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q5 (CNN)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** A-Q5(b) dense vs conv parameter count in 🔮 Predicted Paper." },
         { type: "callout", kind: "tip", title: "🔗 ML overlap: none (AML only)", text: "CNNs and RNNs are taught only in AML. Spend full study time here; the ML course has nothing to reuse." },
         { type: "callout", kind: "idea", title: "In plain words", text: "A plain network looks at an image as one long list of numbers and gives **every pixel its own weight to every neuron**. That is like hiring a separate guard for every square centimetre of a museum. A CNN instead uses **one small detector** (say, an “edge finder”) and **walks it across the whole image**, so the same guard checks every room." },
         {
@@ -72,6 +76,7 @@ export default {
       heading: "Lesson 3: The convolution operation, by hand",
       slides: "545–549",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q5(a): less likely tomorrow", text: "The regular paper examined this lesson: **Q5(a)**, valid convolution of a 4×4 image with a 2×2 kernel. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         { type: "callout", kind: "idea", title: "In plain words", text: "Lay the 3×3 filter on the top-left corner of the image. **Multiply each pair of overlapping numbers and add the nine products**: that's one output number. Slide one step right and repeat. When you reach the edge, go down one row and start again." },
         {
           type: "callout",
@@ -100,6 +105,7 @@ export default {
       heading: "Lesson 4: Edge detectors: what a filter “sees”",
       slides: "550–552",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q5 (CNN)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** C-Q5(a) vertical-edge detector in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "In plain words", text: "The filter (1 0 −1) compares **left vs right**. On a flat region left and right are equal, so the answer is 0. Where bright meets dark, left − right is large, so the output lights up exactly at the **edge**. Turn the filter on its side, (1 1 1 / 0 0 0 / −1 −1 −1), and it finds **horizontal** edges instead." },
         {
           type: "callout",
@@ -125,6 +131,7 @@ export default {
       heading: "Lesson 5: Padding and stride",
       slides: "556–566",
       blocks: [
+        { type: "callout", kind: "exam", title: "Half asked: sizes with stride 1 and same padding were Q5", text: "The regular paper used padding and stride only inside **Q5(a)(2)** (stride 1, same padding). **Still likely:** sizes with stride 2 and other paddings. **Practise:** A-Q5(a) in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "In plain words", text: "**Padding** = put a frame of zeros around the picture so it doesn't shrink and the corner pixels get used as often as the middle ones. **Stride** = how many squares the filter jumps each time; a stride of 2 skips every other position and roughly halves the output size." },
         {
           type: "table",
@@ -174,6 +181,7 @@ export default {
       heading: "Lesson 6: Counting parameters, and pooling",
       slides: "567–572",
       blocks: [
+        { type: "callout", kind: "exam", title: "Half asked: conv parameters were Q5; a pooling numerical was not", text: "**Q5(a)(2)** asked for parameters per conv layer and the size after one max pool. **Still likely:** computing max/average pooling outputs by hand. **Practise:** B-Q5(a) in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "In plain words", text: "A filter's weights are what the network learns. A 3×3 filter on a colour image is really a **3×3×3 cube** (one 3×3 slice per colour channel): 27 weights plus 1 bias. **Pooling** is a summary step: in each 2×2 block keep the **biggest** number (max) or the **average**. It has nothing to learn." },
         {
           type: "callout",
@@ -226,6 +234,7 @@ export default {
       heading: "Lesson 8: Recurrent neural networks",
       slides: "578–592",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q5 (CNN & RNN)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** B-Q5(b) RNN unfolding and sequence types in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "In plain words", text: "To understand a sentence you remember the words you've already read. An **RNN** does the same: at every time step it takes the new input **and its own memory from the previous step** (the hidden state $h^{\\langle t-1 \\rangle}$), and passes an updated memory forward. The loop that feeds memory back is the **recurrent edge**." },
         {
           type: "p",
@@ -258,6 +267,7 @@ export default {
       heading: "Lesson 9: Preparing data for a character RNN",
       slides: "593–595",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q5 (CNN & RNN)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** C-Q5(b) char-RNN data for “neural net” in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "In plain words", text: "The RNN's job is to **guess the next character**. So the training input is the text, and the target is the **same text shifted one place to the left**." },
         {
           type: "list",
@@ -397,6 +407,7 @@ export default {
       question: "For the text “Hello world!”, write x and y, the number of distinct characters, and the one-hot vector length.",
       solution: "x = H e l l o ␣ w o r l d ! ; y = e l l o ␣ w o r l d ! EOS (shifted by one). Distinct characters: H, e, l, o, ␣, w, r, d, ! → **9** (10 including EOS), so one-hot vectors have length 9 (or 10). Each position is a training example: input ‘H’ → target ‘e’, …, input ‘!’ → target EOS.",
     },
+    ...RQ.problems,
   ],
 
   theory: [
@@ -418,6 +429,7 @@ export default {
       question: "Explain the structure of an RNN, what unfolding means, and the four sequence-modelling patterns with an example each.",
       solution: "A feedforward network maps one input to one output with no memory. An RNN (pages 579–580) has a **recurrent edge**: at time t it combines input $x^{\\langle t \\rangle}$ with the previous hidden state $h^{\\langle t-1 \\rangle}$ to produce $h^{\\langle t \\rangle}$ and output $y^{\\langle t \\rangle}$, so information from earlier steps is remembered. **Unfolding** draws the loop as a chain of identical copies, one per time step, sharing weights; it can be stacked into a multilayer RNN. **Patterns** (pages 584–587): many-to-one (sentiment analysis), one-to-many (image captioning), many-to-many direct (video captioning), many-to-many delayed (translation).",
     },
+    ...RQ.theory,
   ],
 
   quiz: [

@@ -3,6 +3,9 @@
 // (demographic parity, equalized odds, equal opportunity) with the PDF's hiring practice question.
 // Source: CourseFiles/AML/Watermark_BITS_WILP_AML.pdf (consolidated open-book PDF), pages 703–746.
 
+import { forSession } from "./pyq-regular.js";
+const RQ = forSession(15);
+
 export default {
   title: "FAccT ML: Fairness, Bias & Fairness Criteria",
   source: "Consolidated PDF (Watermark_BITS_WILP_AML.pdf) · pages 703–746",
@@ -16,6 +19,7 @@ export default {
       heading: "Lesson 1: The five FAccT concerns",
       slides: "703–709",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q6 (fairness)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** C-Q6(a) the five FAccT concerns in 🔮 Predicted Paper." },
         { type: "callout", kind: "tip", title: "🔗 ML overlap: partial", text: "**Shared with ML Module 11:** FAccT as a set of requirements, COMPAS, fairness through unawareness and proxy features. **AML only:** Simpson's paradox, the real-world examples on pages 715–717, and **computing demographic parity / equalized odds / equal opportunity**: practise these. **ML only:** interpretability and its trade-off with accuracy." },
         { type: "callout", kind: "idea", title: "In plain words", text: "Before trusting a model with people's lives (loans, jobs, bail), ask five questions: Is it **fair** to every group? **Who is responsible** if it fails? Can we **see why** it decided? Does it **protect personal data**? Can someone **trick or poison** it?" },
         {
@@ -42,6 +46,7 @@ export default {
       heading: "Lesson 2: How bias gets in: data, Simpson's paradox and real cases",
       slides: "710–719",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q6 (fairness)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** B-Q6(a) Simpson's paradox in numbers in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "In plain words", text: "A model is a mirror of its training data. If the data are lopsided (few dark-skinned faces, mostly male CVs, historical arrest records), the model copies the lopsidedness, and because it is applied to millions of people, it **amplifies** it." },
         {
           type: "p",
@@ -73,6 +78,7 @@ export default {
       heading: "Lesson 3: Fairness through unawareness, and why it fails",
       slides: "720–721",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q6 (fairness)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** C-Q6(a) why unawareness fails in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "In plain words", text: "“Let's just delete the race column.” The model can still **guess race from other columns** that go with it, such as postcode or shopping habits. Those stand-in columns are called **proxies**." },
         {
           type: "p",
@@ -96,6 +102,7 @@ export default {
       heading: "Lesson 4: Three fairness criteria you can calculate",
       slides: "722–725, 744–745",
       blocks: [
+        { type: "callout", kind: "exam", title: "Half asked: demographic parity vs equal opportunity was Q6(a)", text: "The comparison (theory) was examined. **Still likely:** *calculating* demographic parity, equal opportunity and equalised odds from a table. **Practise:** A-Q6(a) and Safety net S-Q6(a) in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "In plain words", text: "Split people by the protected group A (e.g. A = 1 protected, A = 0 not). **Demographic parity:** both groups get the good outcome equally often, full stop. **Equal opportunity:** among the people who **truly deserve** it (Y = 1), both groups get it equally often. **Equalized odds:** equal rates both for the deserving (Y = 1) **and** the undeserving (Y = 0)." },
         {
           type: "table",
@@ -129,6 +136,7 @@ export default {
       heading: "Lesson 5: The PDF's practice question: two hiring predictors",
       slides: "726–743",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q6 (fairness)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** A-Q6(a) fairness criteria from a table in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "What am I learning?", text: "To decide, for a given table, which fairness criteria each predictor satisfies: the AML exam-style question." },
         {
           type: "table",
@@ -252,6 +260,7 @@ export default {
       question: "Dept A: men 825 applicants (62% admitted), women 108 (82%). Dept C: men 325 (37%), women 593 (34%). Compute the combined admission rate for each sex over these two departments and explain the paradox.",
       solution: "Men admitted: 0.62 × 825 + 0.37 × 325 = 511.5 + 120.25 = 631.75 of 1150 → **54.9%**.\nWomen: 0.82 × 108 + 0.34 × 593 = 88.56 + 201.62 = 290.18 of 701 → **41.4%**.\nWomen do better in Dept A and nearly as well in C, yet worse overall, because 85% of the women applied to the harder Dept C. Combining groups with different base rates can reverse a trend. (Exercise solution prepared for the website.)",
     },
+    ...RQ.problems,
   ],
 
   theory: [
@@ -273,6 +282,7 @@ export default {
       question: "Define demographic parity, equal opportunity and equalized odds, and explain how they differ.",
       solution: "**Demographic parity** (page 723): $P(\\hat Y = 1 \\mid A = 0) = P(\\hat Y = 1 \\mid A = 1)$: the favourable outcome is distributed at the same rate across groups, regardless of qualification. **Equal opportunity** (page 725): $P(\\hat Y = 1 \\mid A = 0, Y = 1) = P(\\hat Y = 1 \\mid A = 1, Y = 1)$: qualified members get the favourable outcome at the same rate (equal TPR). **Equalized odds** (page 724): the same for both Y = 1 and Y = 0 (equal TPR and FPR), so it implies equal opportunity. Parity ignores the true label and can conflict with accuracy when base rates differ; the odds-based criteria condition on the true label. In the PDF's practice, Ŷ1 satisfies only parity and Ŷ2 only equal opportunity (pages 726–743).",
     },
+    ...RQ.theory,
   ],
 
   quiz: [

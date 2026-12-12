@@ -2,6 +2,9 @@
 // Source: CourseFiles/AML/ContactSession3-EndToEndML2.pptx (46 slides)
 // Teaching style: "Lesson N: Why …?" — the why first, a running example, then formulas with intuition.
 
+import { forSession } from "./pyq-regular.js";
+const RQ = forSession(3);
+
 export default {
   title: "Model Selection, Evaluation, Tuning & MLOps",
   source: "ContactSession3-EndToEndML2.pptx · 46 slides · consolidated exam PDF pp. 145–189",
@@ -81,6 +84,7 @@ export default {
       heading: "Lesson 3: Why isn't accuracy enough? The confusion matrix",
       slides: "8–13",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q3(b): less likely tomorrow", text: "The regular paper examined this lesson: **Q3(b)**, FP = 0 vs FN = 0 for airport baggage vs speeding fines. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         {
           type: "p",
           text: "The obvious way to judge a classifier is **accuracy**: the fraction of predictions it gets right. But look at slide 12. Suppose there are **9,990 genuine** transactions and only **10 frauds**. A lazy model that says “genuine” for *everything* is right 9,990 times out of 10,000: **99.9% accuracy**. And it catches **zero frauds**. It's useless, yet its accuracy looks spectacular.",
@@ -122,6 +126,7 @@ export default {
       heading: "Lesson 4: How do we measure what matters? Precision, recall and F1",
       slides: "13",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q3(b): less likely tomorrow", text: "The regular paper examined this lesson: **Q3(b)**, what FP = 0 / FN = 0 does to precision and recall. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         {
           type: "p",
           text: "Different people care about different mistakes. The fraud investigations team asks: *“Of all the actual frauds, how many did you catch?”* The customer-service team asks: *“When you raise an alert, how often is it real? Every false alarm is an angry customer on the phone.”* Each question gets its own metric.",
@@ -172,6 +177,7 @@ export default {
       heading: "Lesson 5: Why does the threshold matter? ROC curves and AUC",
       slides: "14–22",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely as a short part tomorrow (Sessions 1–7 ≈ 20% of marks)", text: "The regular paper took only precision/recall and a model-choice question from Sessions 1–7, so expect about 8 marks from the rest of the pre-midsem syllabus, usually as a 2–3-mark (b) part. **Practise:** A-Q3(b) ROC points at three thresholds in 🔮 Predicted Paper." },
         {
           type: "p",
           text: "Most classifiers don't output a hard yes/no. They output a **score**, often a probability like “P(fraud) = 0.73”. We turn it into a decision with a **threshold**: flag the transaction if the score ≥ t. Choose $t = 0.9$ and you flag only the most suspicious cases (few false alarms, many misses). Choose $t = 0.3$ and you flag lots (few misses, many false alarms). **Every threshold gives a different confusion matrix.** So which threshold, and how do we compare two models fairly when each could use any threshold?",
@@ -237,6 +243,7 @@ export default {
       heading: "Lesson 6: How do we get a reliable estimate of performance?",
       slides: "14–16",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely as a short part tomorrow (Sessions 1–7 ≈ 20% of marks)", text: "The regular paper took only precision/recall and a model-choice question from Sessions 1–7, so expect about 8 marks from the rest of the pre-midsem syllabus, usually as a 2–3-mark (b) part. **Practise:** B-Q6(b) 5-fold cross-validation + grid-search fit count in 🔮 Predicted Paper." },
         {
           type: "p",
           text: "A metric is only as trustworthy as the data it's computed on. Slide 14 notes that measured performance depends on more than the algorithm: on the **class distribution** (how rare fraud is), the **cost of each kind of mistake**, and the **sizes of the training and test sets**. So how do we get a number we can rely on?",
@@ -310,6 +317,7 @@ export default {
       heading: "Lesson 8: Why isn't a trained model the finish line? MLOps",
       slides: "31–38",
       blocks: [
+        { type: "callout", kind: "exam", title: "Half asked: model choice under daily retraining was Q6(b)", text: "The regular paper asked **Q6(b)**: a 12-h/97% vs 2-h/94% model for daily retraining (solved under ✍️ Solved Questions). **Still unasked:** MLOps levels 0/1/2 and data vs model validation. **Practise:** A-Q6(b) in 🔮 Predicted Paper." },
         {
           type: "p",
           text: "Your fraud model scores well in a notebook. Now it has to check millions of live transactions a day, keep working as fraudsters change tactics, and be updated without breaking anything. Slide 32 puts it bluntly: training a good model is the easy part. **The real challenge is building an integrated ML system and continuously operating it in production.** Slide 33 shows that the **ML code is a small fraction** of a real ML system; the rest is data collection, data checks, feature extraction, serving infrastructure, monitoring and more.",
@@ -797,6 +805,7 @@ Turn images into a data matrix (Lesson 1) and estimate its size.
 ### Takeaway
 Storing pixels as 1-byte integers instead of 8-byte floats saves 8× memory. That matters once datasets get large.`,
     },
+    ...RQ.problems,
   ],
 
   theory: [
@@ -945,6 +954,7 @@ The diagnosis, backed by the train/CV gap, and three or four concrete remedies.
 ### Takeaway
 Near-zero training error is a warning sign, not a success. Always judge by CV/validation error.`,
     },
+    ...RQ.theory,
   ],
 
   quiz: [

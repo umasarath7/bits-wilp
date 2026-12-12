@@ -203,6 +203,7 @@ export default {
       heading: "Lesson 7: Why gradient descent? Walking downhill",
       slides: "28–45",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely as a short part tomorrow (Sessions 1–7 ≈ 20% of marks)", text: "The regular paper took only precision/recall and a model-choice question from Sessions 1–7, so expect about 8 marks from the rest of the pre-midsem syllabus, usually as a 2–3-mark (b) part. **Practise:** A-Q4(b) one batch gradient-descent step in 🔮 Predicted Paper." },
         {
           type: "p",
           text: "For one feature, the OLS formula is quick. But with millions of examples and thousands of features, the exact formula gets slow, and many models (like logistic regression in Session 5) have **no formula at all**. So ML uses a general-purpose method: **gradient descent (GD)**.",
@@ -392,6 +393,7 @@ export default {
       heading: "Lesson 11: How do we tame complexity? Regularisation",
       slides: "11–14, 58–66",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q4(b): less likely tomorrow", text: "The regular paper examined this lesson: **Q4(b)**, name two regularisation techniques (with three deep-network hyperparameters). The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         {
           type: "p",
           text: "We saw that the overfitted $M = 9$ polynomial has **huge coefficients**: that's how it bends sharply to hit every point. So here's an idea: keep the flexible model, but **charge a penalty for large coefficients**. The model can still bend if the data truly demands it, but not just to chase noise. That's **regularisation** (slide 11).",

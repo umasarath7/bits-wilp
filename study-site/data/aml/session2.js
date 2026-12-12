@@ -265,6 +265,7 @@ export default {
       heading: "Lesson 7: How do we reshape data before modelling?",
       slides: "36–45",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely as a short part tomorrow (Sessions 1–7 ≈ 20% of marks)", text: "The regular paper took only precision/recall and a model-choice question from Sessions 1–7, so expect about 8 marks from the rest of the pre-midsem syllabus, usually as a 2–3-mark (b) part. **Practise:** C-Q4(b) min-max scaling and distance in 🔮 Predicted Paper." },
         {
           type: "p",
           text: "Clean data still isn't always in the right shape for a model. It may be too big, too detailed, on wildly different scales, or in the wrong form (text where the model needs numbers). Preprocessing fixes this. The slides cover these techniques.",

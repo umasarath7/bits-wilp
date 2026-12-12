@@ -3,6 +3,9 @@
 // Source: CourseFiles/AML/Watermark_BITS_WILP_AML.pdf (consolidated open-book PDF), pages 596–702.
 // "page N" = page of that PDF. Every number was recomputed in Python; PDF slips are flagged on the page.
 
+import { forSession } from "./pyq-regular.js";
+const RQ = forSession(14);
+
 export default {
   title: "Clustering in Depth: Linkage, DBSCAN & Cluster Evaluation",
   source: "Consolidated PDF (Watermark_BITS_WILP_AML.pdf) · pages 596–702",
@@ -46,6 +49,7 @@ export default {
       heading: "Lesson 2: K-means, worked on paper",
       slides: "614–627, 634–637",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q3(a): less likely tomorrow", text: "The regular paper examined this lesson: **Q3(a)**, k-means to convergence with distortion J. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         { type: "callout", kind: "idea", title: "In plain words", text: "Drop k flags on the map. Everyone walks to the nearest flag. Move each flag to the middle of its crowd. Repeat until nobody changes flag." },
         {
           type: "p",
@@ -87,6 +91,7 @@ export default {
       heading: "Lesson 3: How many clusters? The √(n/2) rule and the elbow method",
       slides: "628–633, 692",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q3 (clustering)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** B-Q3(a) elbow method vs √(n/2) in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "In plain words", text: "More clusters always lower the within-cluster error (with one cluster per point it's zero), so you can't just pick the smallest error. Plot error against k and look for the **elbow**: the point after which adding clusters stops helping much." },
         {
           type: "list",
@@ -117,6 +122,7 @@ export default {
       heading: "Lesson 4: Hierarchical clustering and the three linkages",
       slides: "639–651",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q2: less likely tomorrow", text: "The regular paper examined this lesson: **Q2**, single-linkage merges (a) and reading a dendrogram jump (b). The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         { type: "callout", kind: "idea", title: "In plain words", text: "Start with every point as its own little group. Repeatedly **merge the two closest groups** until one group remains, recording each merge and its distance in a tree, the **dendrogram**. Cut the tree at any height to get that many clusters. The only question is: *how far apart are two groups?* That's the **linkage**." },
         {
           type: "table",
@@ -146,6 +152,7 @@ export default {
       heading: "Lesson 5: Linkage problems, step by step",
       slides: "652–668",
       blocks: [
+        { type: "callout", kind: "exam", title: "Half asked: single linkage was Q2(a); complete and average linkage were not", text: "**Single linkage** (Manhattan, five points) was examined. **Complete** and **average** linkage are the obvious swaps for tomorrow. **Practise:** A-Q2 (complete) and B-Q2 (average) in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "What am I learning?", text: "The three exam-style linkage problems on the same five points A(2, 2), B(5, 8), C(2, 4), D(4, 3), E(3, 5)." },
         {
           type: "table",
@@ -192,6 +199,7 @@ export default {
       heading: "Lesson 6: DBSCAN: clusters as crowded regions",
       slides: "670–683",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q3 (clustering)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** A-Q3(a) DBSCAN core/border/noise in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "In plain words", text: "Draw a circle of radius ε around every point. A point with at least **MinPts** points inside its circle (itself included) is a **core** point: it stands in a crowd. Crowds that touch join into one cluster. A point inside a crowd's circle but not crowded itself is a **border** point. A point in nobody's circle is **noise**." },
         {
           type: "p",
@@ -232,6 +240,7 @@ export default {
       heading: "Lesson 7: Evaluating a clustering: Hopkins, BCubed and silhouette",
       slides: "685–701",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q3 (clustering)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** C-Q3(a) silhouette + BCubed and B-Q2(b) Hopkins in 🔮 Predicted Paper." },
         { type: "callout", kind: "idea", title: "In plain words", text: "Three questions, three tools. **Is there anything to cluster at all?** → Hopkins statistic. **If I know the true groups, how well did I recover them?** → BCubed precision and recall. **Without true groups, are my clusters tight and far apart?** → silhouette coefficient." },
         {
           type: "table",
@@ -401,6 +410,7 @@ export default {
       question: "True labels: o1, o2, o3 = X; o4, o5 = Y. Clusters: {o1, o2}, {o3, o4, o5}. Compute BCubed precision and recall.",
       solution: "### Precision (same cluster → same label?)\no1 1/1, o2 1/1, o3 0/2, o4 1/2, o5 1/2 → **0.6**.\n### Recall (same label → same cluster?)\no1 1/2, o2 1/2, o3 0/2, o4 1/1, o5 1/1 → **0.6**.\nPutting o3 with the Y objects costs both precision and recall. (Exercise solution prepared for the website.)",
     },
+    ...RQ.problems,
   ],
 
   theory: [
@@ -422,6 +432,7 @@ export default {
       question: "Describe the three cluster-evaluation tasks and one method for each.",
       solution: "(1) **Clustering tendency** (pages 686–691): is there non-random structure? Hopkins statistic H = Σy/(Σx + Σy); ≈ 0.5 uniform, near 0 clustered. (2) **Number of clusters** (page 692): √(n/2) rule, elbow method, cross-validation. (3) **Quality**: extrinsic (with ground truth; pages 694–696) using homogeneity, completeness, rag bag, small-cluster preservation, e.g. BCubed precision/recall; intrinsic (no ground truth; pages 697–698) using the silhouette coefficient s = (b − a)/max(a, b), where a measures compactness and b separation.",
     },
+    ...RQ.theory,
   ],
 
   quiz: [

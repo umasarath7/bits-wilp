@@ -1,6 +1,9 @@
 // AML — Contact Session 12: Artificial neural networks and an introduction to deep learning
 // Source: CourseFiles/AML/ContactSession12-ANN.pptx (30 slides). Every lesson cites its slides.
 
+import { forSession } from "./pyq-regular.js";
+const RQ = forSession(12);
+
 export default {
   title: "Artificial Neural Networks & Intro to Deep Learning",
   source: "ContactSession12-ANN.pptx · 30 slides · consolidated exam PDF pp. 496–525",
@@ -14,6 +17,7 @@ export default {
       heading: "Lesson 1: Linear classification and the perceptron",
       slides: "2–6",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q4(a): less likely tomorrow", text: "The regular paper examined this lesson: **Q4(a)**, designing a NOR perceptron. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers. Training a perceptron over an epoch, and XOR with a hidden layer, were not asked: see C-Q4." },
         { type: "callout", kind: "tip", title: "🔗 ML overlap: none (AML only)", text: "Neural networks are not in the ML course. Give this session full study time." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "A **perceptron** is a tiny decision-maker that works like a **voting committee with a threshold**. Each input gets a weight (how much its vote counts); the perceptron adds up input × weight, adds a bias (its starting mood), and if the total is above zero it says **Yes**, otherwise **No**.\n\nGeometrically, that's just **one straight line**: one side Yes, the other side No. So a perceptron can do AND, OR and NOT (each needs only one line), but **not XOR**, where the Yes corners sit diagonally opposite each other and no single line can separate them."},
         {
@@ -61,6 +65,7 @@ export default {
       heading: "Lesson 2: Learning the weights: perceptron rule and delta rule",
       slides: "4, 7–8",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q4(a): less likely tomorrow", text: "The regular paper examined this lesson: **Q4(a)**, one delta-rule update of a sigmoid neuron. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "How does a perceptron learn its weights? **Learn from mistakes, like a child learning to throw a ball at a target:**\n- If the throw is right, change nothing.\n- If it said “No” but the answer was “Yes”, nudge the weights **towards** that example.\n- If it said “Yes” but the answer was “No”, nudge them **away**.\nThat is exactly: **w ← $w + \\eta$ × (target − output) × input.**\n\nThe **delta rule** is the gentler, smarter version: instead of reacting only to outright mistakes, it measures *how far off* the raw score was on every example and uses gradient descent to reduce the total squared error. It settles on the best line even when no perfect line exists."},
         {"type": "callout", "kind": "tip", "title": "Read the symbols aloud", "text": "- $t$ = target (correct answer), $o$ = output (the perceptron's answer).\n- $\\eta$ “eta” = learning rate (nudge size).\n- $(t - o)$ = 0 when correct (no change), +2 or −2 (±1 with 0/1 outputs) when wrong.\n- $E = \\frac{1}{2}\\sum(t - o)^2$ = total squared error used by the delta rule."},
         {
@@ -98,6 +103,7 @@ export default {
       heading: "Lesson 3: Neurons, activation functions and networks",
       slides: "9–12, 30",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q4 (neural networks)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** B-Q4(a) MLP forward pass with ReLU and parameter count in 🔮 Predicted Paper." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "One perceptron = one straight line. To draw curves, use **teams of neurons in layers**. Each hidden neuron draws its own line, and the next layer **combines** those lines into shapes. XOR, for example, is “OR but not AND”: two hidden neurons (one OR, one AND) plus one output neuron.\n\nTwo ingredients are essential:\n- **Smooth activation functions** (sigmoid, tanh, ReLU) instead of a hard yes/no, so the network can be trained with gradients.\n- They must be **non-linear**. Stacking purely linear layers is pointless: a straight line of straight lines is still a straight line."},
         {
           type: "callout",
@@ -134,6 +140,7 @@ export default {
       heading: "Lesson 4: Backpropagation",
       slides: "14–24",
       blocks: [
+        { type: "callout", kind: "exam", title: "Likely tomorrow: not asked in the regular paper", text: "The regular paper skipped this, and it fits the **Q4 (neural networks)** slot of the same blueprint, so it is a strong candidate for the makeup paper. **Practise:** A-Q4(a) one backpropagation step on a 2-2-1 network in 🔮 Predicted Paper." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "**Backpropagation = sharing the blame.** A team loses a match (the output is wrong). Who's responsible? The coach starts at the final result and works **backwards**: the players who passed directly to the scorer get blamed in proportion to how much they influenced the play, then the players who passed to *them*, and so on. Each player then adjusts in proportion to their share of the blame.\n\nIn a network:\n1. **Forward pass:** push the input through every layer and get the output.\n2. **Output error:** $\\delta$ = (output − target) × (the activation's slope).\n3. **Pass the blame back:** a hidden neuron's error = Σ (the errors of the neurons it feeds × the connecting weight) × its own activation slope. Strong connections get more blame.\n4. **Update every weight:** weight −= $\\eta$ × (blame at its destination) × (signal at its source)."},
         {"type": "callout", "kind": "tip", "title": "Read the symbols aloud", "text": "- $a$ = a neuron's output (activation); $z$ = its input sum before the activation.\n- $\\delta$ “delta” = a neuron's share of the blame (error term).\n- For sigmoid neurons the slope is $a(1 - a)$, e.g. $a = 0.6$ → 0.24.\n- $\\Theta_{ji}$ “theta-j-i” = weight from neuron i into neuron j.\n- Update: $\\Theta_{ji} \\leftarrow \\Theta_{ji} - \\eta\\,\\delta_j\\,a_i$."},
         {
@@ -176,6 +183,7 @@ export default {
       heading: "Lesson 5: Introduction to deep learning",
       slides: "25–30",
       blocks: [
+        { type: "callout", kind: "remember", title: "Asked in the regular paper (6 Dec): Q4(b): less likely tomorrow", text: "The regular paper examined this lesson: **Q4(b)**, three hyperparameters of a deep network and two regularisation techniques. The full solution is in this session's **✍️ Solved Questions** (📌) and on **📌 Regular Paper (solved)**. A makeup paper rarely repeats the same question, so revise it lightly, but keep the method ready: the **Safety net** in 🔮 Predicted Paper has a version with new numbers." },
         {"type": "callout", "kind": "idea", "title": "In plain words", "text": "Deep learning = big, many-layered networks that **learn their own features**. Instead of a human hand-crafting “edge detectors”, the first layers discover edges by themselves, the middle layers discover shapes, and the deep layers discover objects. It took off only recently because we finally have **lots of data, GPUs and good software**."},
         {
           type: "list",
@@ -294,6 +302,7 @@ export default {
       question: "Sigmoid network, $x = (1, 0)$, $y = 1$, $\\eta = 0.5$. Hidden: $h_1$ (bias 0.1, 0.2, −0.1), $h_2$ (0, −0.3, 0.4). Output (bias 0.2, 0.5 from $h_1$, −0.4 from $h_2$). Do one forward and backward pass.",
       solution: "*Exercise solution prepared for the website.*\nForward: $a_1 = \\sigma(0.3) = 0.5744$, $a_2$ = σ(−0.3) = 0.4256, $z_o = 0.3170$, $o = 0.5786$, $E = 0.0888$.\n$\\delta$_o = $(0.5786 - 1) (0.5786) (0.4214)$ = −0.1027.\n$\\delta_1$ = −$0.1027 \\times 0.5 \\times 0.2445$ = −0.0126; $\\delta_2$ = −0.1027 × (−0.4) × 0.2445 = 0.0100.\nOutput weights: 0.2 + 0.0514 = **0.2514**, 0.5 + 0.0295 = **0.5295**, −0.4 + 0.0219 = **−0.3781**.\n$h_1$: (0.1063, 0.2063, −0.1); $h_2$: (−0.0050, −0.3050, 0.4).\nNew output 0.5980, error 0.0808 (decreased).",
     },
+    ...RQ.problems,
   ],
 
   theory: [
@@ -327,6 +336,7 @@ export default {
       question: "Summarise the key points about deep learning from the session.",
       solution: "It learns features directly from data instead of hand engineering; it became practical thanks to large datasets, GPUs and software frameworks; performance improves with more data; deeper layers learn a hierarchy of increasingly abstract features; it's not just more layers but trainable parameterised modules optimised by gradients; hyperparameters (layers, units, learning rate, activation) are tuned iteratively (slides 27–29).",
     },
+    ...RQ.theory,
   ],
 
   quiz: [
